@@ -30,6 +30,7 @@ jobs:
       packages: read
     uses: moritzbrantner/reusable-workflows/.github/workflows/fast-validation.yml@458c85c1a58cac26a5ab978e12ab8e9a27d4e0ee # workflow-standard-v1.2
     with:
+      bun_version: latest
       format_command: bun run format:check
       lint_command: bun run lint
       typecheck_command: bun run check-types
@@ -44,6 +45,7 @@ jobs:
       packages: read
     uses: moritzbrantner/reusable-workflows/.github/workflows/integration-validation.yml@458c85c1a58cac26a5ab978e12ab8e9a27d4e0ee # workflow-standard-v1.2
     with:
+      bun_version: latest
       integration_command: bun run test:coverage
       package_check_command: bun run build && bun run test:package && bun run verify:consumer && bun run verify:git-install && bun run pack:dry
       timeout_minutes: 45
@@ -57,6 +59,7 @@ jobs:
       packages: read
     uses: moritzbrantner/reusable-workflows/.github/workflows/storybook-validation.yml@458c85c1a58cac26a5ab978e12ab8e9a27d4e0ee # workflow-standard-v1.2
     with:
+      bun_version: latest
       pre_command: bunx playwright install chromium
       storybook_build_command: bun run build-storybook
       storybook_test_command: bun run test:storybook
@@ -78,6 +81,7 @@ jobs:
       packages: read
     uses: moritzbrantner/reusable-workflows/.github/workflows/performance-validation.yml@458c85c1a58cac26a5ab978e12ab8e9a27d4e0ee # workflow-standard-v1.2
     with:
+      bun_version: latest
       pre_command: bunx playwright install chromium
       build_command: bun run build
       unlighthouse_command: bun run test:unlighthouse
