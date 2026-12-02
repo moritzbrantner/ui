@@ -315,7 +315,7 @@
     "@types/react-dom": "19.3.0",
     "@vitest/browser-playwright": "4.1.12",
     "@vitest/coverage-v8": "4.1.12",
-    "coding-tooling": "github:moritzbrantner/coding-tooling#4c6ef1850f668a0f852292bbbe317fe867be37c6",
+    "coding-tooling": "github:moritzbrantner/coding-tooling#4754e14bce0ab4324e01e0024fe5c211cfe4a573",
     "jsdom": "26.1.0",
     "oxfmt": "0.80.0",
     "oxlint": "1.95.0",
