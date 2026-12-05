@@ -42,7 +42,7 @@
         "@types/react-dom": "19.3.0",
         "@vitest/browser-playwright": "4.1.12",
         "@vitest/coverage-v8": "4.1.12",
-        "coding-tooling": "github:moritzbrantner/coding-tooling#45ec848fda6f4d8798d6f1a5ed0fac04b9e18ac1",
+        "coding-tooling": "github:moritzbrantner/coding-tooling#5178a1829fbab2559bf68c4fe522a72733cd4a6c",
         "jsdom": "26.1.0",
         "oxfmt": "0.81.0",
         "oxlint": "1.96.0",
@@ -1029,7 +1029,7 @@
 
     "cmdk": ["cmdk@1.1.1", "", { "dependencies": { "@radix-ui/react-compose-refs": "^1.1.1", "@radix-ui/react-dialog": "^1.1.6", "@radix-ui/react-id": "^1.1.0", "@radix-ui/react-primitive": "^2.0.2" }, "peerDependencies": { "react": "^18 || ^19 || ^19.0.0-rc", "react-dom": "^18 || ^19 || ^19.0.0-rc" } }, "sha512-Vsv7kFaXm+ptHDMZ7izaRsP70GgrW9NBNGswt9OZaVBLlE0SNpDq8eu/VGXyF9r7M0azK3Wy7OlYXsuyYLFzHg=="],
 
-    "coding-tooling": ["coding-tooling@github:moritzbrantner/coding-tooling#45ec848", { "dependencies": { "markdown-it": "15.0.3" }, "bin": { "coding-tooling": "./src/router.ts", "daq": "./src/daq-cli.ts" } }, "moritzbrantner-coding-tooling-45ec848", "sha512-v9a+wxCtmuDBjL0wPrmo0EoP5XPzqxp/1qE6uJHFlqDTCOokYvkeRnZQs1szlvTStq6/AS6wugrnFJl1Ap5bQQ=="],
+    "coding-tooling": ["coding-tooling@github:moritzbrantner/coding-tooling#5178a18", { "dependencies": { "markdown-it": "15.0.3" }, "bin": { "coding-tooling": "./src/router.ts", "daq": "./src/daq-cli.ts" } }, "moritzbrantner-coding-tooling-5178a18", "sha512-P9opth+0vqebOscZ1J5nj9KX+ZktBQADGml1xOs2SX5kyNKNBAzIJ+aIaLHm0unapKZDtuNmTkL7T9aRyQN+uw=="],
 
     "color-convert": ["color-convert@2.0.1", "", { "dependencies": { "color-name": "~1.1.4" } }, "sha512-RRECPsj7iu/xb5oKYcsFHSppFNnsj/52OVTRKb4zP5onXwVF3zVmmToNcOfGC+CRDpfK/U584fMg38ZHCaElKQ=="],
 
