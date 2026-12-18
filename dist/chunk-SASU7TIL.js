@@ -1,0 +1,1 @@
+import{a as e}from"./chunk-OSOFZ5NO.js";import{jsx as n}from"react/jsx-runtime";function l({className:t,role:o="status","aria-label":a="Loading...",...r}){return n("div",{"data-slot":"skeleton",role:o,"aria-busy":"true","aria-label":a,className:e("animate-pulse rounded-md bg-muted",t),...r})}export{l as a};

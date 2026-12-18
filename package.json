@@ -1,0 +1,256 @@
+{
+  "name": "@moritzbrantner/ui",
+  "version": "1.1.0",
+  "private": false,
+  "description": "Shared Tailwind 4 React UI primitives, themes, and layout components for platform packages.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/moritzbrantner/ui.git"
+  },
+  "files": [
+    "dist",
+    "styles.css",
+    "base.css",
+    "component-sources.css",
+    "theme-scopes.css",
+    "zleek",
+    "bobba",
+    "atlas",
+    "studio",
+    "paper",
+    "scholia",
+    "pop",
+    "pulse",
+    "examples/editor-reference"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "import": "./dist/server.js"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "import": "./dist/client.js"
+    },
+    "./stable": {
+      "types": "./dist/stable.d.ts",
+      "import": "./dist/stable.js"
+    },
+    "./patterns": {
+      "types": "./dist/patterns.d.ts",
+      "import": "./dist/patterns.js"
+    },
+    "./data": {
+      "types": "./dist/data.d.ts",
+      "import": "./dist/data.js"
+    },
+    "./shell": {
+      "types": "./dist/shell.d.ts",
+      "import": "./dist/shell.js"
+    },
+    "./social": {
+      "types": "./dist/social.d.ts",
+      "import": "./dist/social.js"
+    },
+    "./collaboration": {
+      "types": "./dist/collaboration.d.ts",
+      "import": "./dist/collaboration.js"
+    },
+    "./media": {
+      "types": "./dist/media.d.ts",
+      "import": "./dist/media.js"
+    },
+    "./labs": {
+      "types": "./dist/labs.d.ts",
+      "import": "./dist/labs.js"
+    },
+    "./zleek": {
+      "types": "./dist/zleek.d.ts",
+      "import": "./dist/zleek.js"
+    },
+    "./zleek/server": {
+      "types": "./dist/zleek/server.d.ts",
+      "import": "./dist/zleek/server.js"
+    },
+    "./bobba": {
+      "types": "./dist/bobba.d.ts",
+      "import": "./dist/bobba.js"
+    },
+    "./bobba/server": {
+      "types": "./dist/bobba/server.d.ts",
+      "import": "./dist/bobba/server.js"
+    },
+    "./atlas": {
+      "types": "./dist/atlas.d.ts",
+      "import": "./dist/atlas.js"
+    },
+    "./atlas/server": {
+      "types": "./dist/atlas/server.d.ts",
+      "import": "./dist/atlas/server.js"
+    },
+    "./studio": {
+      "types": "./dist/studio.d.ts",
+      "import": "./dist/studio.js"
+    },
+    "./studio/server": {
+      "types": "./dist/studio/server.d.ts",
+      "import": "./dist/studio/server.js"
+    },
+    "./paper": {
+      "types": "./dist/paper.d.ts",
+      "import": "./dist/paper.js"
+    },
+    "./paper/server": {
+      "types": "./dist/paper/server.d.ts",
+      "import": "./dist/paper/server.js"
+    },
+    "./scholia": {
+      "types": "./dist/scholia.d.ts",
+      "import": "./dist/scholia.js"
+    },
+    "./scholia/server": {
+      "types": "./dist/scholia/server.d.ts",
+      "import": "./dist/scholia/server.js"
+    },
+    "./pop": {
+      "types": "./dist/pop.d.ts",
+      "import": "./dist/pop.js"
+    },
+    "./pop/server": {
+      "types": "./dist/pop/server.d.ts",
+      "import": "./dist/pop/server.js"
+    },
+    "./pulse": {
+      "types": "./dist/pulse.d.ts",
+      "import": "./dist/pulse.js"
+    },
+    "./pulse/server": {
+      "types": "./dist/pulse/server.d.ts",
+      "import": "./dist/pulse/server.js"
+    },
+    "./themes": {
+      "types": "./dist/themes.d.ts",
+      "import": "./dist/themes.js"
+    },
+    "./themes/zleek": {
+      "types": "./dist/themes/zleek.d.ts",
+      "import": "./dist/themes/zleek.js"
+    },
+    "./themes/bobba": {
+      "types": "./dist/themes/bobba.d.ts",
+      "import": "./dist/themes/bobba.js"
+    },
+    "./themes/atlas": {
+      "types": "./dist/themes/atlas.d.ts",
+      "import": "./dist/themes/atlas.js"
+    },
+    "./themes/studio": {
+      "types": "./dist/themes/studio.d.ts",
+      "import": "./dist/themes/studio.js"
+    },
+    "./themes/paper": {
+      "types": "./dist/themes/paper.d.ts",
+      "import": "./dist/themes/paper.js"
+    },
+    "./themes/scholia": {
+      "types": "./dist/themes/scholia.d.ts",
+      "import": "./dist/themes/scholia.js"
+    },
+    "./themes/pop": {
+      "types": "./dist/themes/pop.d.ts",
+      "import": "./dist/themes/pop.js"
+    },
+    "./themes/pulse": {
+      "types": "./dist/themes/pulse.d.ts",
+      "import": "./dist/themes/pulse.js"
+    },
+    "./lib/cn": {
+      "types": "./dist/lib/cn.d.ts",
+      "import": "./dist/lib/cn.js"
+    },
+    "./components/stable/*": {
+      "types": "./dist/components/stable/*.d.ts",
+      "import": "./dist/components/stable/*.js"
+    },
+    "./components/patterns/*": {
+      "types": "./dist/components/patterns/*.d.ts",
+      "import": "./dist/components/patterns/*.js"
+    },
+    "./components/data/*": {
+      "types": "./dist/components/data/*.d.ts",
+      "import": "./dist/components/data/*.js"
+    },
+    "./components/shell/*": {
+      "types": "./dist/components/shell/*.d.ts",
+      "import": "./dist/components/shell/*.js"
+    },
+    "./components/social/*": {
+      "types": "./dist/components/social/*.d.ts",
+      "import": "./dist/components/social/*.js"
+    },
+    "./components/collaboration/*": {
+      "types": "./dist/components/collaboration/*.d.ts",
+      "import": "./dist/components/collaboration/*.js"
+    },
+    "./components/media/*": {
+      "types": "./dist/components/media/*.d.ts",
+      "import": "./dist/components/media/*.js"
+    },
+    "./components/labs/*": {
+      "types": "./dist/components/labs/*.d.ts",
+      "import": "./dist/components/labs/*.js"
+    },
+    "./base.css": "./base.css",
+    "./styles.css": "./styles.css",
+    "./component-sources.css": "./component-sources.css",
+    "./theme-scopes.css": "./theme-scopes.css",
+    "./zleek/styles.css": "./zleek/styles.css",
+    "./bobba/styles.css": "./bobba/styles.css",
+    "./atlas/styles.css": "./atlas/styles.css",
+    "./studio/styles.css": "./studio/styles.css",
+    "./paper/styles.css": "./paper/styles.css",
+    "./scholia/styles.css": "./scholia/styles.css",
+    "./pop/styles.css": "./pop/styles.css",
+    "./pulse/styles.css": "./pulse/styles.css",
+    "./examples/editor-reference": {
+      "types": "./dist/examples/editor-reference.d.ts",
+      "import": "./dist/examples/editor-reference.js"
+    }
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.3.0",
+    "@dnd-kit/react": "^0.5.0",
+    "@tanstack/react-table": "^8.21.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "date-fns": "^4.1.0",
+    "embla-carousel-react": "^8.6.0",
+    "input-otp": "^1.4.2",
+    "lucide-react": "^1.7.0",
+    "motion": "^13.1.1",
+    "radix-ui": "^1.4.3",
+    "react-day-picker": "^9.14.0",
+    "react-resizable-panels": "^4.9.0",
+    "sonner": "^2.0.7",
+    "tailwind-merge": "^3.4.0",
+    "tailwindcss": "^4.1.14",
+    "tw-animate-css": "^1.4.0",
+    "vaul": "^1.1.2"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

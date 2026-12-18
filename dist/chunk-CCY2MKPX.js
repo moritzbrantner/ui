@@ -1,0 +1,1 @@
+import{Direction as o}from"radix-ui";import{jsx as n}from"react/jsx-runtime";function p({dir:i,direction:r,children:e,...t}){return n(o.DirectionProvider,{"data-slot":"direction-provider",dir:r??i,...t,children:e})}var d=o.useDirection;export{p as a,d as b};

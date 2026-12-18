@@ -1,0 +1,1 @@
+import{a as o}from"./chunk-OSOFZ5NO.js";import{jsx as e}from"react/jsx-runtime";function s({className:n,...a}){return e("span",{"data-slot":"visually-hidden",className:o("sr-only",n),...a})}export{s as a};

@@ -1,0 +1,1 @@
+"use client";import{a,b,c}from"../../chunk-G75FCUWK.js";import"../../chunk-IFYLR3EN.js";import"../../chunk-PRY6YHLV.js";import"../../chunk-I23R67HI.js";import"../../chunk-M36I3OLD.js";import"../../chunk-QU4ARI72.js";import"../../chunk-YBZICC4T.js";import"../../chunk-OSOFZ5NO.js";export{a as DetailsPanel,b as DetailsPanelBody,c as DetailsPanelDescriptionList};

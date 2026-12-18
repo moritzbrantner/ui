@@ -1,0 +1,1 @@
+"use client";import{a}from"../../chunk-WJ35BOIR.js";import"../../chunk-NXGI4DTQ.js";import"../../chunk-MWAOHK3M.js";import"../../chunk-5GFMCV7C.js";import"../../chunk-F42PCK5W.js";import"../../chunk-F7BRQSKH.js";import"../../chunk-QU4ARI72.js";import"../../chunk-YBZICC4T.js";import"../../chunk-OSOFZ5NO.js";export{a as CollaboratorPicker};

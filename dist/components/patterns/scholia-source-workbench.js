@@ -1,0 +1,1 @@
+"use client";import{a}from"../../chunk-N2RGX5TF.js";import"../../chunk-PNSUTJ3U.js";import"../../chunk-KN2IBTLY.js";import"../../chunk-XXJQ3ZMQ.js";import"../../chunk-OSOFZ5NO.js";export{a as ScholiaSourceWorkbench};

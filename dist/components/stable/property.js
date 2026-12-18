@@ -1,0 +1,1 @@
+"use client";import{a,b}from"../../chunk-KRBKYVG4.js";import"../../chunk-ZZPRSJ2X.js";import"../../chunk-AWYXQFDW.js";import"../../chunk-J5AZMNXW.js";import"../../chunk-SKWSMOUD.js";import"../../chunk-OSOFZ5NO.js";export{a as PropertyRow,b as PropertySection};

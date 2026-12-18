@@ -1,0 +1,1 @@
+"use client";import{a,b,c,d,e}from"../../chunk-YEL7NGD4.js";import"../../chunk-OSOFZ5NO.js";export{a as ComparisonMatrix,e as ComparisonMatrixBadge,d as ComparisonMatrixCell,b as ComparisonMatrixHeader,c as ComparisonMatrixRow};

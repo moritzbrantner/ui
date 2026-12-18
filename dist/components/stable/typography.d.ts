@@ -1,0 +1,43 @@
+import * as React from 'react';
+
+declare function TypographyH1({ className, ...props }: React.ComponentProps<"h1">): React.JSX.Element;
+declare function TypographyH2({ className, ...props }: React.ComponentProps<"h2">): React.JSX.Element;
+declare function TypographyH3({ className, ...props }: React.ComponentProps<"h3">): React.JSX.Element;
+declare function TypographyH4({ className, ...props }: React.ComponentProps<"h4">): React.JSX.Element;
+declare function TypographyP({ className, ...props }: React.ComponentProps<"p">): React.JSX.Element;
+declare function TypographyBlockquote({ className, ...props }: React.ComponentProps<"blockquote">): React.JSX.Element;
+declare function TypographyList({ className, ...props }: React.ComponentProps<"ul">): React.JSX.Element;
+declare function TypographyInlineCode({ className, ...props }: React.ComponentProps<"code">): React.JSX.Element;
+declare function TypographyLead({ className, ...props }: React.ComponentProps<"p">): React.JSX.Element;
+declare function TypographyLarge({ className, ...props }: React.ComponentProps<"div">): React.JSX.Element;
+declare function TypographySmall({ className, ...props }: React.ComponentProps<"small">): React.JSX.Element;
+declare function TypographyMuted({ className, ...props }: React.ComponentProps<"p">): React.JSX.Element;
+declare function TypographyTable({ className, ...props }: React.ComponentProps<"div">): React.JSX.Element;
+declare function TypographyTableElement({ className, ...props }: React.ComponentProps<"table">): React.JSX.Element;
+declare function TypographyTableHeader({ className, ...props }: React.ComponentProps<"thead">): React.JSX.Element;
+declare function TypographyTableBody({ className, ...props }: React.ComponentProps<"tbody">): React.JSX.Element;
+declare function TypographyTableRow({ className, ...props }: React.ComponentProps<"tr">): React.JSX.Element;
+declare function TypographyTableHead({ className, ...props }: React.ComponentProps<"th">): React.JSX.Element;
+declare function TypographyTableCell({ className, ...props }: React.ComponentProps<"td">): React.JSX.Element;
+
+type TypographyH1Props = React.ComponentProps<typeof TypographyH1>;
+type TypographyH2Props = React.ComponentProps<typeof TypographyH2>;
+type TypographyH3Props = React.ComponentProps<typeof TypographyH3>;
+type TypographyH4Props = React.ComponentProps<typeof TypographyH4>;
+type TypographyPProps = React.ComponentProps<typeof TypographyP>;
+type TypographyBlockquoteProps = React.ComponentProps<typeof TypographyBlockquote>;
+type TypographyListProps = React.ComponentProps<typeof TypographyList>;
+type TypographyInlineCodeProps = React.ComponentProps<typeof TypographyInlineCode>;
+type TypographyLeadProps = React.ComponentProps<typeof TypographyLead>;
+type TypographyLargeProps = React.ComponentProps<typeof TypographyLarge>;
+type TypographySmallProps = React.ComponentProps<typeof TypographySmall>;
+type TypographyMutedProps = React.ComponentProps<typeof TypographyMuted>;
+type TypographyTableProps = React.ComponentProps<typeof TypographyTable>;
+type TypographyTableElementProps = React.ComponentProps<typeof TypographyTableElement>;
+type TypographyTableHeaderProps = React.ComponentProps<typeof TypographyTableHeader>;
+type TypographyTableBodyProps = React.ComponentProps<typeof TypographyTableBody>;
+type TypographyTableRowProps = React.ComponentProps<typeof TypographyTableRow>;
+type TypographyTableHeadProps = React.ComponentProps<typeof TypographyTableHead>;
+type TypographyTableCellProps = React.ComponentProps<typeof TypographyTableCell>;
+
+export { TypographyBlockquote, type TypographyBlockquoteProps, TypographyH1, type TypographyH1Props, TypographyH2, type TypographyH2Props, TypographyH3, type TypographyH3Props, TypographyH4, type TypographyH4Props, TypographyInlineCode, type TypographyInlineCodeProps, TypographyLarge, type TypographyLargeProps, TypographyLead, type TypographyLeadProps, TypographyList, type TypographyListProps, TypographyMuted, type TypographyMutedProps, TypographyP, type TypographyPProps, TypographySmall, type TypographySmallProps, TypographyTable, TypographyTableBody, type TypographyTableBodyProps, TypographyTableCell, type TypographyTableCellProps, TypographyTableElement, type TypographyTableElementProps, TypographyTableHead, type TypographyTableHeadProps, TypographyTableHeader, type TypographyTableHeaderProps, type TypographyTableProps, TypographyTableRow, type TypographyTableRowProps };

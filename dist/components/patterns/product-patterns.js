@@ -1,0 +1,1 @@
+"use client";import{a,b,c,d,e,f}from"../../chunk-W6QG625Y.js";import"../../chunk-OSOFZ5NO.js";export{d as InlineEdit,b as ProductEmptyState,c as ProductFormActions,f as ResourceCard,e as ResponsiveToolbar,a as SettingsSection};

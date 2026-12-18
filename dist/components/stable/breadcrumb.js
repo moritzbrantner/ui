@@ -1,0 +1,1 @@
+"use client";import{a,b,c,d,e,f,g}from"../../chunk-26QQNUQK.js";import"../../chunk-OSOFZ5NO.js";export{a as Breadcrumb,g as BreadcrumbEllipsis,c as BreadcrumbItem,d as BreadcrumbLink,b as BreadcrumbList,e as BreadcrumbPage,f as BreadcrumbSeparator};

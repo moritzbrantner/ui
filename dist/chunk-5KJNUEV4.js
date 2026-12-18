@@ -1,0 +1,1 @@
+import{a as o}from"./chunk-OSOFZ5NO.js";import{jsx as n}from"react/jsx-runtime";function c(e){function p({className:m,...t}){return n("div",{"data-ui-theme":e.name,className:o(e.className,m),...t})}return p}export{c as a};

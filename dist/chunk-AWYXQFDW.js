@@ -1,0 +1,1 @@
+import{Collapsible as l}from"radix-ui";import{jsx as e}from"react/jsx-runtime";function p({...o}){return e(l.Root,{"data-slot":"collapsible",...o})}function i({...o}){return e(l.CollapsibleTrigger,{"data-slot":"collapsible-trigger",...o})}function r({...o}){return e(l.CollapsibleContent,{"data-slot":"collapsible-content",...o})}export{p as a,i as b,r as c};

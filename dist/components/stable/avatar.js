@@ -1,0 +1,1 @@
+"use client";import{b as a,c as b,d as c,e as d,f as e,g as f}from"../../chunk-F7BRQSKH.js";import"../../chunk-OSOFZ5NO.js";export{b as Avatar,e as AvatarBadge,d as AvatarFallback,c as AvatarImage,a as AvatarRoot,f as getAvatarInitials};
