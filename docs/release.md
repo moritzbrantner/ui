@@ -1,9 +1,17 @@
 # Release Runbook
 
 `@moritzbrantner/ui` is not published to npm for now; versions already on npm stay there. Consumers
-install a commit-pinned git dependency (`git+https://github.com/moritzbrantner/ui.git#<sha>`, listed
-in `trustedDependencies`), and `prepare` (`scripts/prepare-git-install.ts`) builds `dist/` during
-that install. `bun run verify:git-install` checks that path for the current pushed commit.
+pin an exact commit of the `dist/ui` branch (`github:moritzbrantner/ui#<dist commit>`). The
+`Package distribution` workflow (`.github/workflows/package-dist.yml`) runs `bun run dist:git --push`
+after every push to `main`: it builds, packs, commits the packed contents with an install-inert
+manifest (no lifecycle scripts, no devDependencies) as a fast-forward of `dist/ui`, verifies that
+the commit installs into a scratch consumer without scripts and that every export resolves, and
+only then pushes. Pull requests run the same steps without pushing; run `bun run dist:git` locally
+for the same dry run. See [Installing from git](../README.md#installing-from-git).
+
+Legacy source-commit pins (`git+https://github.com/moritzbrantner/ui.git#<sha>` in
+`trustedDependencies`) still build through `prepare` (`scripts/prepare-git-install.ts`);
+`bun run verify:git-install` checks that path for the current pushed commit.
 
 ## Prepare
 

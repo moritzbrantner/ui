@@ -36,7 +36,8 @@ Keep product workflows, routing, auth/session state, backend contracts, settings
 - CI/release confidence contract: `bun run verify:release`
 - Package dry run: `bun run pack:dry`
 - Consumer example verification: `bun run verify:consumer`
-- Git-pin install proof (clean clone of `HEAD` builds via `prepare`): `bun run verify:git-install`
+- Git distribution commit, dry run (build, pack, commit `dist/ui` locally, scratch install without scripts, every export resolves): `bun run dist:git`
+- Legacy git-pin install proof (clean clone of `HEAD` builds via `prepare`): `bun run verify:git-install`
 - Visual tests only: `bun run test:visual`
 - Storybook build: `bun run build-storybook`
 - Synchronize shadcn registry source: `bun run sync:registry`
@@ -49,7 +50,7 @@ Before running visual tests locally for the first time, install the Chromium bro
 
 ## Release Flow
 
-Consumers pin this package as a git source dependency on a commit SHA (`git+https://github.com/moritzbrantner/ui.git#<sha>`) and list `@moritzbrantner/ui` in `trustedDependencies`; `prepare` (`scripts/prepare-git-install.ts`) then builds `dist/` in an isolated copy with its own frozen install and copies it back. In a normal checkout `prepare` does nothing. Installing this repository needs no GitHub Packages token.
+Consumers pin an exact commit of the `dist/ui` branch (`github:moritzbrantner/ui#<dist commit>`). The `Package distribution` workflow (`.github/workflows/package-dist.yml`, `scripts/publish-git-dist.ts`) publishes the packed package there as a fast-forward commit after every push to `main`, with an install-inert manifest (no lifecycle scripts, no devDependencies), after proving it installs without scripts and every export resolves; pull requests only dry-run. Never push to `dist/*` by hand. Disable Renovate digest updates for dist-pinned packages. Legacy source-commit pins (`git+https://github.com/moritzbrantner/ui.git#<sha>` in `trustedDependencies`) still build through `prepare` (`scripts/prepare-git-install.ts`), which does nothing in a normal checkout. Installing this repository needs no GitHub Packages token.
 
 npm publishing is retired: there is no publish workflow or publish script, and no npm token. Do not publish to npm; versions already there stay as they are.
 
