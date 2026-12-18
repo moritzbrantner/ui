@@ -14,19 +14,59 @@ Generic visual affordances such as `AccountMenu` and `NotificationMenu` live in 
 
 ## Install
 
-The package is not published to npm for now (earlier versions stay on npm). Install it as a
-commit-pinned git dependency and trust it so its `prepare` script can build `dist`:
+The package is not published to npm for now (earlier versions stay on npm). Install it from git.
+
+### Installing from git
+
+Pin an exact commit of the `dist/ui` branch:
 
 ```json
 {
   "dependencies": {
-    "@moritzbrantner/ui": "git+https://github.com/moritzbrantner/ui.git#<commit-sha>"
-  },
-  "trustedDependencies": ["@moritzbrantner/ui"]
+    "@moritzbrantner/ui": "github:moritzbrantner/ui#<dist commit>"
+  }
 }
 ```
 
-Pin a commit from `main`; bump the SHA to upgrade.
+After every push to `main`, the `Package distribution` workflow packs the built package and
+commits exactly the packed contents to the root of `dist/ui`. A distribution commit installs
+like a registry tarball: its `package.json` has no lifecycle scripts and no `devDependencies`,
+so nothing builds during install, no `trustedDependencies` entry is needed, and it works as a
+transitive dependency. `exports`, `types`, `sideEffects`, `dependencies` and
+`peerDependencies` are unchanged. The branch only fast-forwards and gets a new commit only
+when the packed contents change, so pinned commits stay reachable. The commit message names the
+source commit; the workflow run summary lists source commit → distribution commit.
+
+Pin the commit, never the branch name. To upgrade, pick a newer commit from
+`git ls-remote https://github.com/moritzbrantner/ui refs/heads/dist/ui` (or the latest workflow
+run summary) and bump the SHA.
+
+Renovate must not update dist-pinned packages by digest: its digest lookups follow the default
+branch, which would move the pin to a source commit that needs a build. Disable digest updates for
+them in the consumer's Renovate config:
+
+```json
+{
+  "packageRules": [
+    {
+      "matchPackageNames": ["@moritzbrantner/ui"],
+      "matchUpdateTypes": ["digest"],
+      "enabled": false
+    }
+  ]
+}
+```
+
+Source-commit pins (`git+https://github.com/moritzbrantner/ui.git#<main commit>` plus
+`trustedDependencies`) still build through `prepare` for existing consumers, but they need a
+toolchain at install time and fail as transitive dependencies; new pins use `dist/ui`.
+
+To prepare and verify the distribution commit locally without pushing, run `bun run dist:git`.
+It builds, packs (`bun run pack:packages`), commits the packed tree into the local object store,
+then installs that commit into a scratch consumer with scripts disabled and checks that every
+export (JavaScript and CSS) resolves and every JavaScript entry imports. The result is in
+`target/npm/git-dist.json`. The scripts are repository-agnostic; `git-dist.config.json` holds
+the repository, package roots and any exports to resolve without importing.
 
 ## Development Workflow
 
@@ -559,7 +599,8 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md), [docs/design-system.md](./docs/design-
 
 ## Release Checks
 
-npm publishing is retired; a commit on `main` is the release and consumers pin its SHA. Before
+npm publishing is retired; a commit on `main` is the release, and the `dist/ui` commit built
+from it is what consumers pin (see [Installing from git](#installing-from-git)). Before
 merging a version bump or public API change, run:
 
 ```sh

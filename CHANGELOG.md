@@ -4,6 +4,7 @@
 
 ### Patch Changes
 
+- Install from git by pinning a commit of the new `dist/ui` branch (`github:moritzbrantner/ui#<dist commit>`). After every push to `main`, the `Package distribution` workflow commits the packed package there as a fast-forward, with no lifecycle scripts or devDependencies, so installs need no build, no `trustedDependencies` entry, and work transitively. Disable Renovate digest updates for the dist-pinned package. Source-commit pins keep building through `prepare`.
 - `FilterChip`'s accessible name is now its visible text with an action prefix, for example "Clear filter: Status Ready". Before, it was "Clear status filter", which axe-core 4.14 reports as `label-content-name-mismatch`. Locators that used the old name need updating.
 - More accessible names now contain their visible text, for axe-core 4.14's `label-content-name-mismatch`. Locators that used the old names need updating:
   - **FilterBar control trigger:** "Filter Status" becomes "Filter Status Active" when a summary is shown.

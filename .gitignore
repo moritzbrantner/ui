@@ -12,6 +12,7 @@ storybook-static/
 public/r/
 unlighthouse-report/
 *.tgz
+target/
 *.log
 *.tsbuildinfo
 .env
