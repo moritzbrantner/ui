@@ -68,9 +68,9 @@ declare const uiThemeProfiles: {
     readonly scholia: {
         readonly name: "scholia";
         readonly label: "Scholarly archive style";
-        readonly description: "Serif-led, archival, and comfortable for historical sources, scholarly editions, citations, and research workbenches.";
+        readonly description: "Serif-led, archival, and compact for historical sources, scholarly editions, citations, and research workbenches.";
         readonly surface: "document";
-        readonly density: "comfortable";
+        readonly density: "compact";
         readonly motion: "quiet";
         readonly bestFor: readonly ["Historical sources", "Scholarly editions", "Reference workbenches"];
     };
