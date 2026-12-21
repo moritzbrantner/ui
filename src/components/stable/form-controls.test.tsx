@@ -171,9 +171,8 @@ describe("stable form controls", () => {
     );
 
     expect(screen.getByRole("slider", { name: "Volume handle" })).toBeTruthy();
-    expect(
-      screen.getByRole("group", { name: "Text alignment" }).style.getPropertyValue("--gap"),
-    ).toBe("0.5rem");
+    // radix-ui 1.9 exposes single-select toggle groups as role="radiogroup" (earlier: "group").
+    expect(screen.getByLabelText("Text alignment").style.getPropertyValue("--gap")).toBe("0.5rem");
     fireEvent.click(screen.getByRole("button", { name: "Bold" }));
     fireEvent.click(screen.getByRole("radio", { name: "Align left" }));
 

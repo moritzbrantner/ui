@@ -72,9 +72,10 @@ describe("ActionSheet", () => {
     fireEvent.click(screen.getByRole("menuitem", { name: "Archive" }));
 
     await waitFor(() => {
+      // Closed content may stay mounted with data-state="closed" or unmount, depending on Radix.
       expect(
-        document.querySelector('[data-slot="action-sheet-content"]')?.getAttribute("data-state"),
-      ).toBe("closed");
+        document.querySelector('[data-slot="action-sheet-content"][data-state="open"]'),
+      ).toBeNull();
     });
     expect(onItemSelect).toHaveBeenCalledWith("pin", expect.objectContaining({ id: "pin" }));
     expect(onItemSelect).toHaveBeenCalledWith(
@@ -102,9 +103,10 @@ describe("ActionSheet", () => {
 
     fireEvent.click(screen.getByRole("menuitem", { name: "Done" }));
     await waitFor(() => {
+      // Closed content may stay mounted with data-state="closed" or unmount, depending on Radix.
       expect(
-        document.querySelector('[data-slot="action-sheet-content"]')?.getAttribute("data-state"),
-      ).toBe("closed");
+        document.querySelector('[data-slot="action-sheet-content"][data-state="open"]'),
+      ).toBeNull();
     });
   });
 

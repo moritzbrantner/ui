@@ -375,11 +375,10 @@ describe("pattern layout and navigation", () => {
       expect.objectContaining({ id: "workspace" }),
     );
     await waitFor(() => {
+      // Closed content may stay mounted with data-state="closed" or unmount, depending on Radix.
       expect(
-        document
-          .querySelector('[data-slot="mobile-app-navigation-drawer"]')
-          ?.getAttribute("data-state"),
-      ).toBe("closed");
+        document.querySelector('[data-slot="mobile-app-navigation-drawer"][data-state="open"]'),
+      ).toBeNull();
     });
   });
 
