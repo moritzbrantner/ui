@@ -61,9 +61,9 @@ const uiThemeProfiles = {
     name: "scholia",
     label: "Scholarly archive style",
     description:
-      "Serif-led, archival, and comfortable for historical sources, scholarly editions, citations, and research workbenches.",
+      "Serif-led, archival, and compact for historical sources, scholarly editions, citations, and research workbenches.",
     surface: "document",
-    density: "comfortable",
+    density: "compact",
     motion: "quiet",
     bestFor: ["Historical sources", "Scholarly editions", "Reference workbenches"],
   },
