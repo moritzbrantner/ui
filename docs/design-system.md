@@ -61,7 +61,7 @@ Use `bobba` for default platform apps, `zleek` for polished glass shells, `atlas
 | Atlas   | Dense operational style     | Maps, analytics, tables, dashboards                                     | Compact     | Quiet      | Public marketing or celebratory flows                        |
 | Studio  | Creative production style   | Media, generation, editing tools                                        | Comfortable | Expressive | Dense back-office dashboards                                 |
 | Paper   | Document and research style | OCR, translation, text-heavy tools                                      | Comfortable | Quiet      | Kinetic or showcase experiences                              |
-| Scholia | Scholarly archive style     | Source editions, citations, reference workbenches                       | Comfortable | Quiet      | Generic document apps without archival needs                 |
+| Scholia | Scholarly archive style     | Source editions, citations, reference workbenches                       | Compact     | Quiet      | Generic document apps without archival needs                 |
 | Pop     | Studio public expression    | Creator onboarding, public creator surfaces, showcases                  | Comfortable | Expressive | Operational admin or dense data pages                        |
 | Pulse   | Kinetic interaction style   | Expand and collapse flows, selection-heavy controls, spatial interfaces | Comfortable | Energetic  | Long reading, quiet admin, reduced-motion-critical workflows |
 
