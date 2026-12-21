@@ -37,7 +37,6 @@ type TreeViewProps = Omit<React.ComponentProps<"div">, "onSelect"> & {
 type TreeViewNodeEntry = {
   node: TreeViewNode;
   depth: number;
-  parentId?: string;
 };
 
 type TreeViewNodeProps = {
@@ -65,9 +64,8 @@ function TreeView({
   className,
   ...props
 }: TreeViewProps) {
-  const defaultExpandedNodeIds = React.useMemo(() => collectDefaultExpandedIds(nodes), [nodes]);
-  const [internalExpandedIds, setInternalExpandedIds] = React.useState<string[]>([
-    ...defaultExpandedNodeIds,
+  const [internalExpandedIds, setInternalExpandedIds] = React.useState<string[]>(() => [
+    ...collectDefaultExpandedIds(nodes),
     ...defaultExpandedIds,
   ]);
   const [internalSelectedId, setInternalSelectedId] = React.useState(defaultSelectedId);
@@ -76,26 +74,22 @@ function TreeView({
     [expandedIds, internalExpandedIds],
   );
   const currentSelectedId = selectedId ?? internalSelectedId;
-  const visibleEntries = React.useMemo(
-    () => flattenVisibleNodes(nodes, currentExpandedIds),
+  const navigation = React.useMemo(
+    () => indexTreeNavigation(nodes, currentExpandedIds),
     [currentExpandedIds, nodes],
   );
-  const firstFocusableId = visibleEntries.find((entry) => !entry.node.disabled)?.node.id;
-  const [activeId, setActiveId] = React.useState(currentSelectedId ?? firstFocusableId);
+  const [focusedId, setFocusedId] = React.useState(currentSelectedId);
   const nodeRefs = React.useRef(new Map<string, HTMLDivElement>());
 
+  // A new selection changes the entry point. Expanding a branch or receiving
+  // a fresh nodes array must not undo arrow-key navigation.
   React.useEffect(() => {
-    if (currentSelectedId && visibleEntries.some((entry) => entry.node.id === currentSelectedId)) {
-      setActiveId(currentSelectedId);
-      return;
-    }
+    setFocusedId(currentSelectedId);
+  }, [currentSelectedId]);
 
-    setActiveId((currentActiveId) =>
-      currentActiveId && visibleEntries.some((entry) => entry.node.id === currentActiveId)
-        ? currentActiveId
-        : firstFocusableId,
-    );
-  }, [currentSelectedId, firstFocusableId, visibleEntries]);
+  const activeId =
+    [focusedId, currentSelectedId].find((id) => id !== undefined && navigation.indices.has(id)) ??
+    navigation.entries[0]?.node.id;
 
   const registerNode = React.useCallback((nodeId: string, element: HTMLDivElement | null) => {
     if (element) {
@@ -107,7 +101,7 @@ function TreeView({
   }, []);
 
   const focusNode = React.useCallback((nodeId: string) => {
-    setActiveId(nodeId);
+    setFocusedId(nodeId);
     nodeRefs.current.get(nodeId)?.focus();
   }, []);
 
@@ -155,12 +149,14 @@ function TreeView({
 
   const handleKeyDown = React.useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>, entry: TreeViewNodeEntry) => {
-      const focusableEntries = visibleEntries.filter((visibleEntry) => !visibleEntry.node.disabled);
-      const currentIndex = focusableEntries.findIndex(
-        (visibleEntry) => visibleEntry.node.id === entry.node.id,
-      );
-      const nextEntry = focusableEntries[currentIndex + 1];
-      const previousEntry = focusableEntries[currentIndex - 1];
+      const { entries, indices } = navigation;
+      const currentIndex = indices.get(entry.node.id);
+      if (currentIndex === undefined) {
+        return;
+      }
+      const current = entries[currentIndex];
+      const nextEntry = entries[currentIndex + 1];
+      const previousEntry = entries[currentIndex - 1];
 
       if (event.key === "ArrowDown" && nextEntry) {
         event.preventDefault();
@@ -172,22 +168,21 @@ function TreeView({
         focusNode(previousEntry.node.id);
       }
 
-      if (event.key === "Home" && focusableEntries[0]) {
+      if (event.key === "Home" && entries[0]) {
         event.preventDefault();
-        focusNode(focusableEntries[0].node.id);
+        focusNode(entries[0].node.id);
       }
 
-      if (event.key === "End" && focusableEntries.at(-1)) {
+      if (event.key === "End") {
         event.preventDefault();
-        focusNode(focusableEntries.at(-1)!.node.id);
+        focusNode(entries[entries.length - 1].node.id);
       }
 
       if (event.key === "ArrowRight" && isExpandableNode(entry.node)) {
         event.preventDefault();
         if (currentExpandedIds.has(entry.node.id)) {
-          const firstChild = entry.node.children?.find((childNode) => !childNode.disabled);
-          if (firstChild) {
-            focusNode(firstChild.id);
+          if (nextEntry?.parentId === entry.node.id) {
+            focusNode(nextEntry.node.id);
           }
           return;
         }
@@ -201,9 +196,9 @@ function TreeView({
           return;
         }
 
-        if (entry.parentId) {
+        if (current.parentId !== undefined) {
           event.preventDefault();
-          focusNode(entry.parentId);
+          focusNode(current.parentId);
         }
       }
 
@@ -212,7 +207,7 @@ function TreeView({
         selectNode(entry.node);
       }
     },
-    [currentExpandedIds, focusNode, selectNode, toggleNode, visibleEntries],
+    [currentExpandedIds, focusNode, selectNode, toggleNode, navigation],
   );
 
   if (nodes.length === 0) {
@@ -244,7 +239,7 @@ function TreeView({
           expandedIds={currentExpandedIds}
           selectedId={currentSelectedId}
           activeId={activeId}
-          onFocusNode={setActiveId}
+          onFocusNode={setFocusedId}
           onSelectNode={selectNode}
           onToggleNode={toggleNode}
           onKeyDown={handleKeyDown}
@@ -292,7 +287,7 @@ function TreeViewNodeItem({
         )}
         style={{ paddingInlineStart: `${0.5 + depth * 1}rem` }}
         onClick={() => onSelectNode(node)}
-        onFocus={() => onFocusNode(node.id)}
+        onFocus={node.disabled ? undefined : () => onFocusNode(node.id)}
         onKeyDown={(event) => onKeyDown(event, entry)}
       >
         <span
@@ -347,7 +342,7 @@ function TreeViewNodeItem({
           {node.children?.map((childNode) => (
             <TreeViewNodeItem
               key={childNode.id}
-              entry={{ node: childNode, depth: depth + 1, parentId: node.id }}
+              entry={{ node: childNode, depth: depth + 1 }}
               expandedIds={expandedIds}
               selectedId={selectedId}
               activeId={activeId}
@@ -380,39 +375,56 @@ function getDefaultNodeIcon(node: TreeViewNode, expanded: boolean) {
   return <FileIcon />;
 }
 
-function collectDefaultExpandedIds(nodes: readonly TreeViewNode[]) {
-  const expandedNodeIds: string[] = [];
-
-  for (const node of nodes) {
-    if (node.defaultExpanded && isExpandableNode(node)) {
-      expandedNodeIds.push(node.id);
+// A cursor per level keeps traversal independent of the JavaScript call stack.
+// With no expansion filter, visit even collapsed descendants for initial defaults.
+function* walkTree(nodes: readonly TreeViewNode[], expandedIds?: ReadonlySet<string>) {
+  type Level = { siblings: Iterator<TreeViewNode, undefined>; parentId?: string };
+  const visited = new Set<string>();
+  const levels: Level[] = [{ siblings: nodes.values() }];
+  while (levels.length > 0) {
+    const { siblings, parentId } = levels[levels.length - 1];
+    const next = siblings.next();
+    if (next.done) {
+      levels.pop();
+      continue;
     }
-
-    if (node.children) {
-      expandedNodeIds.push(...collectDefaultExpandedIds(node.children));
+    const node = next.value;
+    if (visited.has(node.id)) {
+      throw new Error(`Duplicate TreeView node id "${node.id}".`);
+    }
+    visited.add(node.id);
+    yield { node, parentId };
+    if (node.children?.length && (!expandedIds || expandedIds.has(node.id))) {
+      // Disabled groups can contain enabled rows. Link those rows directly
+      // to the nearest ancestor that can actually receive keyboard focus.
+      levels.push({
+        siblings: node.children.values(),
+        parentId: node.disabled ? parentId : node.id,
+      });
     }
   }
-
-  return expandedNodeIds;
 }
 
-function flattenVisibleNodes(
-  nodes: readonly TreeViewNode[],
-  expandedIds: Set<string>,
-  depth = 0,
-  parentId?: string,
-) {
-  const entries: TreeViewNodeEntry[] = [];
-
-  for (const node of nodes) {
-    entries.push({ node, depth, parentId });
-
-    if (node.children && expandedIds.has(node.id)) {
-      entries.push(...flattenVisibleNodes(node.children, expandedIds, depth + 1, node.id));
+function collectDefaultExpandedIds(nodes: readonly TreeViewNode[]) {
+  const ids: string[] = [];
+  for (const { node } of walkTree(nodes)) {
+    if (node.defaultExpanded && isExpandableNode(node)) {
+      ids.push(node.id);
     }
   }
+  return ids;
+}
 
-  return entries;
+function indexTreeNavigation(nodes: readonly TreeViewNode[], expandedIds: ReadonlySet<string>) {
+  const entries: Array<{ node: TreeViewNode; parentId?: string }> = [];
+  const indices = new Map<string, number>();
+  for (const entry of walkTree(nodes, expandedIds)) {
+    if (!entry.node.disabled) {
+      indices.set(entry.node.id, entries.length);
+      entries.push(entry);
+    }
+  }
+  return { entries, indices };
 }
 
 export { TreeView };

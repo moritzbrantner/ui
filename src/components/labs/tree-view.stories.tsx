@@ -76,3 +76,39 @@ export const Empty: Story = {
     nodes: [],
   },
 };
+
+export const KeyboardOutliner: Story = {
+  args: {
+    "aria-label": "Scene objects",
+    selectedId: "locked",
+    nodes: [
+      {
+        id: "scene",
+        label: "Scene",
+        defaultExpanded: true,
+        children: [
+          {
+            id: "locked",
+            label: "Locked layer",
+            disabled: true,
+            defaultExpanded: true,
+            children: [{ id: "camera", label: "Camera" }],
+          },
+        ],
+      },
+      { id: "lights", label: "Lights" },
+    ],
+  },
+  play: async ({ canvas, userEvent }) => {
+    const scene = canvas.getByRole("treeitem", { name: "Scene" });
+    const camera = canvas.getByRole("treeitem", { name: "Camera" });
+    await expect(scene).toHaveAttribute("tabindex", "0");
+    scene.focus();
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(camera).toHaveFocus();
+    await userEvent.keyboard("{ArrowLeft}");
+    await expect(scene).toHaveFocus();
+    await userEvent.keyboard("{End}");
+    await expect(canvas.getByRole("treeitem", { name: "Lights" })).toHaveFocus();
+  },
+};
