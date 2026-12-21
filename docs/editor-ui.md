@@ -105,6 +105,15 @@ With `presentation="auto"`, a horizontal layout narrower than `narrowBreakpoint`
 
 Use the existing `Toolbar`, `Command`, and `TreeView` primitives for domain-independent action, command discovery, and outliner presentation. Consumers provide commands, selection, object identities, and tree contents.
 
+Give every `TreeView` node a stable ID unique across the tree. Duplicate IDs
+make selection and focus ambiguous and are rejected during traversal. Selection
+and keyboard focus are independent. If the selection is hidden or disabled,
+the tree still provides a tab stop on an enabled visible row. Arrow keys
+skip disabled groups while keeping their expanded children reachable.
+Traversal uses an explicit stack and indexes visible enabled rows whenever
+the nodes or expansion state change. Rendering still creates a DOM row for
+each visible node. Collapse large branches before mounting an outliner.
+
 ## Inspector And Property Model
 
 An inspector presents app-owned selection and property state. The UI package may own reusable property rows, sections, units, validation presentation, reset affordances, and exact input behavior.
