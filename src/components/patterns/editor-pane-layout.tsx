@@ -287,6 +287,7 @@ function EditorPane({
   children,
   onKeyDown,
   onBlur,
+  onFocus,
   ...props
 }: EditorPaneProps) {
   const layout = useEditorPaneLayoutContext("EditorPane");
@@ -380,6 +381,24 @@ function EditorPane({
         (railButtonRef.current ?? resizerRef.current)?.focus({ preventScroll: true });
       }
     }
+  }, [open, overlay]);
+
+  // Focus that leaves the drawer's DOM may still be inside it in React terms: menus, selects, and
+  // dialogs opened from the pane render in portals. React bubbles their focus event to the pane, so
+  // decide once that event had its chance to arrive.
+  const pendingDismissRef = React.useRef(false);
+  React.useEffect(() => {
+    if (!overlay || !open) return;
+    const handleFocusIn = () => {
+      if (!pendingDismissRef.current) return;
+      pendingDismissRef.current = false;
+      setOpenRef.current(false);
+    };
+    window.addEventListener("focusin", handleFocusIn);
+    return () => {
+      window.removeEventListener("focusin", handleFocusIn);
+      pendingDismissRef.current = false;
+    };
   }, [open, overlay]);
 
   const paneContext = React.useMemo<EditorPaneContextValue>(
@@ -479,7 +498,15 @@ function EditorPane({
         if (!overlay || !open || !(next instanceof Element)) return;
         if (event.currentTarget.contains(next)) return;
         if (next.closest(`[aria-controls="${paneId}"]`)) return;
-        setOverlayOpen(false);
+        if (event.currentTarget.closest('[data-slot="editor-pane-layout"]')?.contains(next)) {
+          setOverlayOpen(false);
+        } else {
+          pendingDismissRef.current = true;
+        }
+      }}
+      onFocus={(event) => {
+        onFocus?.(event);
+        pendingDismissRef.current = false;
       }}
       onKeyDown={(event) => {
         onKeyDown?.(event);
