@@ -1,4 +1,5 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import * as React from "react";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { SearchField } from "./search-field";
@@ -46,6 +47,45 @@ describe("search field", () => {
 
     vi.advanceTimersByTime(1);
     expect(onDebouncedValueChange).toHaveBeenCalledWith("query");
+  });
+
+  test("does not repeat the debounced callback when only the parent re-renders", () => {
+    vi.useFakeTimers();
+
+    const search = vi.fn();
+    function Results() {
+      const [results, setResults] = React.useState<string[]>([]);
+
+      return (
+        <SearchField
+          value="query"
+          resultCount={results.length}
+          onDebouncedValueChange={(query) => {
+            search(query);
+            setResults([query]);
+          }}
+          debounceMs={100}
+        />
+      );
+    }
+
+    render(<Results />);
+
+    for (let round = 0; round < 5; round += 1) {
+      act(() => vi.advanceTimersByTime(100));
+    }
+
+    expect(search).toHaveBeenCalledTimes(1);
+  });
+
+  test("keeps focus in the field after clearing", () => {
+    render(<SearchField defaultValue="old" />);
+
+    const clear = screen.getByRole("button", { name: "Clear search" });
+    clear.focus();
+    fireEvent.click(clear);
+
+    expect(document.activeElement).toBe(screen.getByLabelText("Search"));
   });
 
   test("renders loading, result count, and shortcut", () => {
