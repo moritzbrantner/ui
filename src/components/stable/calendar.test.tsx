@@ -32,6 +32,8 @@ import {
   ContextMenuTrigger,
   cn,
   CopyButton,
+  DatePicker,
+  DateRangePicker,
   DescriptionList,
   DescriptionListDetail,
   DescriptionListItem,
@@ -331,6 +333,55 @@ function createRect({
 }
 
 describe("@moritzbrantner/ui calendar", () => {
+  test("keeps its DOM and focus when the parent re-renders", () => {
+    function ControlledCalendar() {
+      const [selected, setSelected] = React.useState<Date | undefined>();
+      const [month, setMonth] = React.useState(new Date(2026, 3, 1));
+
+      return (
+        <Calendar
+          mode="single"
+          month={month}
+          onMonthChange={setMonth}
+          selected={selected}
+          onSelect={setSelected}
+          showWeekNumber
+        />
+      );
+    }
+
+    const { container } = render(<ControlledCalendar />);
+    const root = container.querySelector("[data-slot='calendar']");
+    const nextMonth = screen.getByRole("button", { name: /next month/i });
+
+    nextMonth.focus();
+    fireEvent.click(nextMonth);
+
+    expect(screen.getByText("May 2026")).toBeTruthy();
+    expect(container.querySelector("[data-slot='calendar']")).toBe(root);
+    expect(document.activeElement).toBe(nextMonth);
+
+    const day = container.querySelector<HTMLButtonElement>("[data-day='2026-05-15'] button");
+    fireEvent.click(day!);
+
+    expect(container.querySelector("[data-day='2026-05-15'] button")).toBe(day);
+  });
+
+  test("date pickers open on the month of the selected value", () => {
+    render(
+      <>
+        <DatePicker defaultValue={new Date(1990, 4, 17)} />
+        <DateRangePicker defaultValue={{ from: new Date(1991, 6, 3), to: new Date(1991, 6, 9) }} />
+      </>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: /May 17th, 1990/ }));
+    expect(screen.getByRole("grid", { name: "May 1990" })).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: /Jul 03, 1991/, hidden: true }));
+    expect(screen.getByRole("grid", { name: "July 1991" })).toBeTruthy();
+  });
+
   test("renders a custom calendar cell component", () => {
     function CustomCell({ children, events = [], ...props }: CalendarCellComponentProps) {
       return (
