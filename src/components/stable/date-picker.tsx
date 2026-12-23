@@ -96,6 +96,7 @@ function DatePicker({
       >
         <Calendar
           mode="single"
+          defaultMonth={selected}
           selected={selected}
           onSelect={handleSelect}
           disabled={disabled}
@@ -170,6 +171,7 @@ function DateRangePicker({
       >
         <Calendar
           mode="range"
+          defaultMonth={selected?.from}
           numberOfMonths={numberOfMonths ?? 1}
           selected={selected}
           onSelect={handleSelect}
