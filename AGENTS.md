@@ -81,13 +81,6 @@ Do not hand-edit generated source under `registry/default/lib/`, `registry/defau
 - `bun run verify:release` is expensive: it type-checks, runs package checks, unit tests, build, package tests, Storybook tests, coverage, visual tests, consumer build, build-size checks, benchmarks, and a Bun package dry run.
 - `bun run test:visual` starts Storybook and is slower than unit tests.
 
-## Search And Orientation
-
-- Prefer `rg --files` to list files and `rg "<pattern>"` for text search.
-- Use focused reads such as `sed -n '1,220p' <file>` after search results.
-- Use `git status --short --branch` before edits and before final reporting.
-- When semantic search is available, use `semble search "<query>"` from the repo root, or the Semble MCP search tool with `repo: "."`.
-
 ## Design for reuse from the start
 
 Build reusable solutions by default, even when the request names only one example. Before implementing, identify the underlying problem and a materially different next use case. Design the first implementation so both use the same entry point, core logic and validation. Reuse existing tools and contracts. Keep case-specific choices in data, configuration or small, replaceable strategies. Adding a related case should not require copying the workflow or rebuilding its foundations.
