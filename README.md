@@ -182,6 +182,10 @@ Use `@moritzbrantner/ui/theme-scopes.css` only when multiple built-in themes mus
 
 Token metadata and built-in theme token values live in `src/token-metadata.ts`. Run `bun run generate:tokens` after token changes to update generated CSS and [token docs](./docs/tokens.md).
 
+## Project sites
+
+`ShowcaseShell`, `labCatalog` and the `@moritzbrantner/ui/vite` preset give the public lab sites one header, directory, theme and build. See [project sites](./docs/project-sites.md).
+
 ## Components
 
 Components are organized into support tiers:

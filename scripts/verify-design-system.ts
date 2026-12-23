@@ -193,6 +193,7 @@ function verifyPackageMetadata() {
       `./dist/themes/${themeName}.d.ts`,
     );
   }
+  expectExport("./vite", "./dist/vite.js", "./dist/vite.d.ts");
   expectExport("./lib/cn", "./dist/lib/cn.js", "./dist/lib/cn.d.ts");
   expectExport(
     "./components/stable/*",

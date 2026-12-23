@@ -993,6 +993,17 @@ const componentRegistry = [
       "State-light critical-apparatus presentation for source editions and textual comparison.",
   },
   {
+    name: "showcase-shell",
+    fileName: "showcase-shell",
+    tier: "shell",
+    rootExport: false,
+    publicSubpath: "@moritzbrantner/ui/components/shell/showcase-shell",
+    storyFiles: ["src/components/shell/showcase-shell.stories.tsx"],
+    testFiles: ["src/components/shell/showcase-shell.test.tsx"],
+    status: "shell",
+    reason: "Header, project directory and footer that connect the sites of one project family.",
+  },
+  {
     name: "app-layout",
     fileName: "app-layout",
     tier: "shell",
