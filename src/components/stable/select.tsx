@@ -47,6 +47,7 @@ function SelectDropdown({
   contentClassName,
   defaultValue,
   id,
+  name,
   onValueChange,
   options,
   placeholder,
@@ -54,6 +55,7 @@ function SelectDropdown({
   value,
   ...props
 }: SelectDropdownProps) {
+  const [internalValue, setInternalValue] = React.useState(defaultValue);
   const emptyOptionValues = new Set(
     options
       .map((option, index) => (option.value === "" ? encodeEmptySelectDropdownValue(index) : null))
@@ -61,14 +63,19 @@ function SelectDropdown({
   );
   const selectedValue = encodeSelectDropdownValue(value, options);
   const selectedDefaultValue = encodeSelectDropdownValue(defaultValue, options);
+  // Radix would submit the placeholder that stands in for an empty option value.
+  const submitsOwnValue = name !== undefined && emptyOptionValues.size > 0;
 
-  return (
+  const select = (
     <Select
+      name={submitsOwnValue ? undefined : name}
       value={selectedValue}
       defaultValue={selectedDefaultValue}
-      onValueChange={(nextValue) =>
-        onValueChange?.(emptyOptionValues.has(nextValue) ? "" : nextValue)
-      }
+      onValueChange={(nextValue) => {
+        const decodedValue = emptyOptionValues.has(nextValue) ? "" : nextValue;
+        setInternalValue(decodedValue);
+        onValueChange?.(decodedValue);
+      }}
       {...props}
     >
       <SelectTrigger
@@ -95,6 +102,23 @@ function SelectDropdown({
         ))}
       </SelectContent>
     </Select>
+  );
+
+  if (!submitsOwnValue) {
+    return select;
+  }
+
+  return (
+    <>
+      {select}
+      <input
+        type="hidden"
+        name={name}
+        form={props.form}
+        disabled={props.disabled}
+        value={value ?? internalValue ?? ""}
+      />
+    </>
   );
 }
 

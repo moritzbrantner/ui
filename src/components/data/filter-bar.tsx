@@ -1132,8 +1132,11 @@ function coerceFilterDateTimestamp(value: unknown, endOfDay = false) {
     return undefined;
   }
 
+  // Date.parse reads a bare date as UTC midnight; a calendar day here means the user's local day.
   const timestamp = Date.parse(
-    endOfDay && /^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T23:59:59.999` : value,
+    /^\d{4}-\d{2}-\d{2}$/.test(value)
+      ? `${value}T${endOfDay ? "23:59:59.999" : "00:00:00"}`
+      : value,
   );
 
   return Number.isFinite(timestamp) ? timestamp : undefined;

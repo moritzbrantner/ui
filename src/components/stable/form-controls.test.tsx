@@ -12,6 +12,7 @@ import {
   Label,
   NativeSelect,
   NativeSelectOption,
+  SelectDropdown,
   RadioGroup,
   RadioGroupItem,
   Slider,
@@ -23,6 +24,7 @@ import {
 } from "../../index";
 
 beforeAll(() => {
+  Element.prototype.scrollIntoView ??= () => {};
   globalThis.ResizeObserver ??= class ResizeObserver {
     observe() {}
     unobserve() {}
@@ -31,6 +33,36 @@ beforeAll(() => {
 });
 
 describe("stable form controls", () => {
+  test("SelectDropdown submits an empty option as an empty value", async () => {
+    const options = [
+      { label: "Any status", value: "" },
+      { label: "Active", value: "active" },
+    ];
+
+    const { container } = render(
+      <form>
+        <SelectDropdown aria-label="Status" name="status" defaultValue="" options={options} />
+        <SelectDropdown
+          aria-label="Other"
+          name="other"
+          defaultValue="active"
+          options={[options[1]!]}
+        />
+      </form>,
+    );
+    const form = container.querySelector("form")!;
+
+    expect([...new FormData(form)]).toEqual([
+      ["status", ""],
+      ["other", "active"],
+    ]);
+
+    fireEvent.keyDown(screen.getByRole("combobox", { name: "Status" }), { key: "ArrowDown" });
+    fireEvent.keyDown(await screen.findByRole("option", { name: "Active" }), { key: "Enter" });
+
+    expect(new FormData(form).get("status")).toBe("active");
+  });
+
   test("forwards props and classes to text controls", () => {
     render(
       <div>
