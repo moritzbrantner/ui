@@ -92,7 +92,7 @@ function ProjectLink({ project, current }: { project: ShowcaseProject; current: 
     <a
       href={project.href ?? project.sourceHref}
       aria-current={current ? "true" : undefined}
-      className="grid gap-0.5 rounded-md px-2 py-1.5 outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-[current=true]:bg-accent"
+      className="grid gap-0.5 rounded-md px-2 py-1.5 outline-none hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-[current=true]:bg-muted"
     >
       <span className="text-sm font-medium">{project.name}</span>
       <span className="text-xs leading-5 text-muted-foreground">{project.summary}</span>
@@ -179,7 +179,7 @@ export function ShowcaseShell({
                   key={item.href}
                   href={item.href}
                   aria-current={item.active ? "page" : undefined}
-                  className="flex min-h-10 shrink-0 items-center rounded-md px-3 text-sm text-muted-foreground hover:text-foreground aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground"
+                  className="flex min-h-10 shrink-0 items-center rounded-md px-3 text-sm text-muted-foreground hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground"
                 >
                   {item.label}
                 </a>
@@ -188,7 +188,7 @@ export function ShowcaseShell({
           ) : null}
           <div className="ml-auto flex items-center gap-2">
             <Popover>
-              <PopoverTrigger className="flex min-h-10 items-center gap-1 rounded-md px-3 text-sm hover:bg-accent">
+              <PopoverTrigger className="flex min-h-10 items-center gap-1 rounded-md px-3 text-sm hover:bg-muted">
                 {familyLabel}
                 <ChevronDownIcon aria-hidden="true" className="size-4" />
               </PopoverTrigger>
@@ -202,7 +202,7 @@ export function ShowcaseShell({
             </Popover>
             <a
               href={current.sourceHref}
-              className="flex min-h-10 items-center gap-1 rounded-md px-3 text-sm hover:bg-accent"
+              className="flex min-h-10 items-center gap-1 rounded-md px-3 text-sm hover:bg-muted"
             >
               Source
               <ExternalLinkIcon aria-hidden="true" className="size-3.5" />
@@ -224,7 +224,7 @@ export function ShowcaseShell({
                   <li key={link.href}>
                     <a
                       href={link.href}
-                      className="grid gap-0.5 rounded-md px-2 py-1.5 hover:bg-accent"
+                      className="grid gap-0.5 rounded-md px-2 py-1.5 hover:bg-muted"
                     >
                       <span className="text-sm font-medium">{link.label}</span>
                       {link.description ? (
