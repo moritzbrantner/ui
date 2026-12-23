@@ -109,6 +109,15 @@ const submenuSizeConfig = {
 
 const navbarOpenEvent = "navbar:open";
 
+const tabbableSelector =
+  "a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]";
+
+function getTabbableElements(container: HTMLElement | null) {
+  return Array.from(container?.querySelectorAll<HTMLElement>(tabbableSelector) ?? []).filter(
+    (element) => element.tabIndex >= 0,
+  );
+}
+
 function clamp(value: number, min: number, max: number) {
   return Math.min(Math.max(value, min), max);
 }
@@ -246,6 +255,7 @@ export function Navbar({
   const navRef = React.useRef<HTMLElement>(null);
   const submenuRef = React.useRef<HTMLDivElement>(null);
   const triggerRefs = React.useRef(new Map<string, HTMLButtonElement>());
+  const mobileMenuTriggerRef = React.useRef<HTMLButtonElement>(null);
   const [portalContainer, setPortalContainer] = React.useState<HTMLElement | null>(null);
   const [submenuStyle, setSubmenuStyle] = React.useState<React.CSSProperties>();
   const [uncontrolledOpenGroupId, setUncontrolledOpenGroupId] = React.useState<string | null>(() =>
@@ -303,6 +313,46 @@ export function Navbar({
 
     return Boolean(containerRef.current?.contains(target) || submenuRef.current?.contains(target));
   }, []);
+
+  const openGroupTriggerId = openGroup?.id;
+  const getOpenTrigger = React.useCallback(
+    () =>
+      openGroupTriggerId === undefined
+        ? mobileMenuTriggerRef.current
+        : (triggerRefs.current.get(openGroupTriggerId) ?? null),
+    [openGroupTriggerId],
+  );
+
+  // The floating menu is portaled to the end of the document, so the browser's own tab order would
+  // skip it. These handlers splice it in right after the trigger that opened it.
+  const handleTriggerTab = (event: React.KeyboardEvent) => {
+    if (event.key !== "Tab" || event.shiftKey || event.defaultPrevented) {
+      return;
+    }
+
+    const firstItem = getTabbableElements(submenuRef.current)[0];
+
+    if (firstItem && event.target === getOpenTrigger()) {
+      event.preventDefault();
+      firstItem.focus();
+    }
+  };
+
+  const handleSubmenuTab = (event: React.KeyboardEvent) => {
+    if (event.key !== "Tab" || event.defaultPrevented) {
+      return;
+    }
+
+    const items = getTabbableElements(submenuRef.current);
+
+    if (event.shiftKey && event.target === items[0]) {
+      event.preventDefault();
+      getOpenTrigger()?.focus();
+    } else if (!event.shiftKey && event.target === items.at(-1)) {
+      // Not prevented: the browser then tabs from the trigger to whatever follows it.
+      getOpenTrigger()?.focus();
+    }
+  };
 
   const handleBlurCapture = React.useCallback(
     (event: React.FocusEvent) => {
@@ -437,6 +487,9 @@ export function Navbar({
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
+        if (submenuRef.current?.contains(document.activeElement)) {
+          getOpenTrigger()?.focus();
+        }
         setOpenGroupId(null);
         setIsMobileMenuOpen(false);
       }
@@ -449,7 +502,7 @@ export function Navbar({
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [containsNavbarTarget, isMobileMenuOpen, openGroup, setOpenGroupId]);
+  }, [containsNavbarTarget, getOpenTrigger, isMobileMenuOpen, openGroup, setOpenGroupId]);
 
   const submenu = openGroup ? (
     <div
@@ -465,6 +518,7 @@ export function Navbar({
       )}
       style={submenuStyle}
       onBlurCapture={handleBlurCapture}
+      onKeyDown={handleSubmenuTab}
     >
       {openGroup.eyebrow || openGroup.description ? (
         <div className="mb-2 px-2 py-1">
@@ -563,6 +617,7 @@ export function Navbar({
         )}
         style={submenuStyle}
         onBlurCapture={handleBlurCapture}
+        onKeyDown={handleSubmenuTab}
       >
         <div className="mb-2 px-2 py-1">
           <p className="text-xs font-medium uppercase text-muted-foreground">Navigation</p>
@@ -662,6 +717,7 @@ export function Navbar({
   const floatingContent = mobileMenu ?? submenu;
   const mobileMenuTrigger = shouldCollapseMobileGroups ? (
     <button
+      ref={mobileMenuTriggerRef}
       type="button"
       id={mobileMenuTriggerId}
       data-slot="navbar-mobile-menu-trigger"
@@ -690,6 +746,7 @@ export function Navbar({
         ref={containerRef}
         className="relative overflow-visible"
         onBlurCapture={handleBlurCapture}
+        onKeyDown={handleTriggerTab}
       >
         <nav
           ref={navRef}
