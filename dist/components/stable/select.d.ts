@@ -23,7 +23,7 @@ type SelectDropdownProps = Omit<React.ComponentProps<typeof Select$1.Root>, "chi
     value?: string;
 };
 declare function Select({ ...props }: React.ComponentProps<typeof Select$1.Root>): React.JSX.Element;
-declare function SelectDropdown({ "aria-describedby": ariaDescribedBy, "aria-invalid": ariaInvalid, "aria-label": ariaLabel, "aria-labelledby": ariaLabelledBy, className, contentClassName, defaultValue, id, onValueChange, options, placeholder, size, value, ...props }: SelectDropdownProps): React.JSX.Element;
+declare function SelectDropdown({ "aria-describedby": ariaDescribedBy, "aria-invalid": ariaInvalid, "aria-label": ariaLabel, "aria-labelledby": ariaLabelledBy, className, contentClassName, defaultValue, id, name, onValueChange, options, placeholder, size, value, ...props }: SelectDropdownProps): React.JSX.Element;
 declare function SelectGroup({ className, ...props }: React.ComponentProps<typeof Select$1.Group>): React.JSX.Element;
 declare function SelectValue({ ...props }: React.ComponentProps<typeof Select$1.Value>): React.JSX.Element;
 declare function SelectTrigger({ className, size, children, ...props }: React.ComponentProps<typeof Select$1.Trigger> & {
