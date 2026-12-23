@@ -4,6 +4,10 @@ import * as React from "react";
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 
 import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
   EditorPane,
   EditorPaneContent,
   EditorPaneHeader,
@@ -292,6 +296,39 @@ describe("EditorPaneLayout overlay panes", () => {
     expect(pane.getAttribute("data-state")).toBe("open");
     fireEvent.focusOut(width, { relatedTarget: screen.getByRole("button", { name: "Canvas" }) });
     expect(pane.getAttribute("data-state")).toBe("closed");
+  });
+
+  test("stays open while a menu opened from the drawer has focus", async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <EditorPaneLayout presentation="overlay">
+          <EditorPaneMain>Canvas</EditorPaneMain>
+          <EditorPane id="inspector" side="end" label="Inspector">
+            <DropdownMenu>
+              <DropdownMenuTrigger>Blend mode</DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuItem>Multiply</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </EditorPane>
+        </EditorPaneLayout>
+        <button type="button">Outside</button>
+      </>,
+    );
+    await user.click(screen.getByRole("button", { name: "Show Inspector" }));
+    const pane = document.getElementById("inspector");
+
+    await user.click(screen.getByRole("button", { name: "Blend mode" }));
+    expect(screen.getByRole("menu").contains(document.activeElement)).toBe(true);
+    expect(pane?.getAttribute("data-state")).toBe("open");
+
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("menu")).toBeNull();
+    expect(pane?.getAttribute("data-state")).toBe("open");
+
+    act(() => screen.getByRole("button", { name: "Outside" }).focus());
+    expect(pane?.getAttribute("data-state")).toBe("closed");
   });
 
   test("closes from the scrim and the header close button", async () => {
