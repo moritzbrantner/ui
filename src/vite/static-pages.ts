@@ -179,10 +179,11 @@ export async function render(route, params) {
             const pathname = `/${url.pathname.slice(base.length)}`;
             const match = matchRoute(pages, pathname);
             if (!match) return next();
+            // Vite prepends the base path when it transforms the document.
             const index = pages.findIndex(({ route }) => route === match.route);
             const module = (await server.ssrLoadModule(serverId)) as ServerModule;
             const page = await module.render(match.route, match.params);
-            const script = `<script type="module">import ${JSON.stringify(`${base}@id/__x00__${clientPrefix}${index}`)}</script>`;
+            const script = `<script type="module" src="/@id/__x00__${clientPrefix}${index}"></script>`;
             const html = toDocument(page, pathname, match.params, "", script);
             response.setHeader("content-type", "text/html");
             response.end(await server.transformIndexHtml(url.pathname, html));

@@ -118,7 +118,8 @@ export default { base: "/demo/", plugins: [staticPages({ siteName: "Demo", style
         expect(await item.text()).toContain("one · Demo");
       }
       const page = await (await fetch(`${devServer.resolvedUrls?.local[0]}item/one/`)).text();
-      const entry = /import "([^"]+client-[^"]+)"/.exec(page)?.[1] ?? "";
+      const entry = /src="([^"]+client-[^"]+)"/.exec(page)?.[1] ?? "";
+      expect(entry).toMatch(/^\/demo\/@id\//);
       const script = await fetch(new URL(entry, devServer.resolvedUrls?.local[0]));
       expect(script.headers.get("content-type")).toContain("javascript");
     } finally {
