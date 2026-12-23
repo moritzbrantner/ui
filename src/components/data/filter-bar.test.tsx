@@ -11,6 +11,7 @@ import {
   type NumberFilterValue,
   TagFilterControl,
   TextFilterControl,
+  coerceFilterDateTimestamp,
   isEmptyFilterValue,
 } from "./filter-bar";
 
@@ -271,6 +272,24 @@ describe("FilterBar", () => {
 
     expect(onValueChange).not.toHaveBeenCalled();
   });
+
+  test.each(["Europe/Berlin", "America/New_York"])(
+    "reads date-only values as local calendar days in %s",
+    (timeZone) => {
+      vi.stubEnv("TZ", timeZone);
+
+      try {
+        const from = coerceFilterDateTimestamp("2026-06-10")!;
+        const to = coerceFilterDateTimestamp("2026-06-10", true)!;
+
+        expect(from).toBe(new Date(2026, 5, 10).getTime());
+        expect(to).toBe(new Date(2026, 5, 10, 23, 59, 59, 999).getTime());
+        expect(coerceFilterDateTimestamp("2026-06-11")!).toBeGreaterThan(to);
+      } finally {
+        vi.unstubAllEnvs();
+      }
+    },
+  );
 
   test("detects empty filter values", () => {
     expect(isEmptyFilterValue(undefined)).toBe(true);

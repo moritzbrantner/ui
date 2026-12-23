@@ -42,17 +42,22 @@ function SearchField({
   const [internalValue, setInternalValue] = React.useState(defaultValue);
   const searchValue = controlled ? value : internalValue;
 
-  React.useEffect(() => {
-    if (!onDebouncedValueChange) {
-      return;
-    }
+  const controlRef = React.useRef<HTMLDivElement>(null);
+  const onDebouncedValueChangeRef = React.useRef(onDebouncedValueChange);
 
+  React.useEffect(() => {
+    onDebouncedValueChangeRef.current = onDebouncedValueChange;
+  }, [onDebouncedValueChange]);
+
+  // Only a new value restarts the delay. An inline callback changes on every parent render, and
+  // reporting again for that would loop when the callback itself updates the parent.
+  React.useEffect(() => {
     const timeout = window.setTimeout(() => {
-      onDebouncedValueChange(searchValue);
+      onDebouncedValueChangeRef.current?.(searchValue);
     }, debounceMs);
 
     return () => window.clearTimeout(timeout);
-  }, [debounceMs, onDebouncedValueChange, searchValue]);
+  }, [debounceMs, searchValue]);
 
   const setSearchValue = (nextValue: string) => {
     if (!controlled) {
@@ -68,7 +73,7 @@ function SearchField({
       className={cn("flex min-w-0 flex-wrap items-center gap-2", className)}
       {...props}
     >
-      <div className="relative min-w-0 flex-1">
+      <div ref={controlRef} className="relative min-w-0 flex-1">
         <SearchIcon
           aria-hidden="true"
           className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
@@ -89,7 +94,11 @@ function SearchField({
               variant="ghost"
               size="icon-xs"
               aria-label={clearLabel}
-              onClick={() => setSearchValue("")}
+              onClick={() => {
+                setSearchValue("");
+                // This button unmounts with the value, so keep focus in the field.
+                controlRef.current?.querySelector("input")?.focus();
+              }}
             >
               <XIcon />
             </Button>
