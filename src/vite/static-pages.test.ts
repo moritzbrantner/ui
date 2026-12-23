@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { build } from "vite";
+import { build, createServer, preview } from "vite";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 
 import { staticPages } from "./static-pages";
@@ -93,4 +93,37 @@ export default { base: "/demo/", plugins: [staticPages({ siteName: "Demo", style
     expect(read("item/two/index.html")).toContain('data-at="/item/two/"');
     expect(read("live/index.html")).toContain('data-client-only="true"></div>');
   });
+
+  test("serves the same routes in preview and in development", async () => {
+    const configFile = path.join(root, "vite.config.ts");
+    const previewServer = await preview({
+      root,
+      configFile,
+      logLevel: "error",
+      preview: { port: 0 },
+    });
+    const devServer = await createServer({
+      root,
+      configFile,
+      logLevel: "error",
+      server: { port: 0 },
+    });
+    try {
+      await devServer.listen();
+      for (const origin of [previewServer, devServer].map(
+        (server) => server.resolvedUrls?.local[0],
+      )) {
+        const item = await fetch(`${origin}item/one/`);
+        expect(item.status).toBe(200);
+        expect(await item.text()).toContain("one · Demo");
+      }
+      const page = await (await fetch(`${devServer.resolvedUrls?.local[0]}item/one/`)).text();
+      const entry = /import "([^"]+client-[^"]+)"/.exec(page)?.[1] ?? "";
+      const script = await fetch(new URL(entry, devServer.resolvedUrls?.local[0]));
+      expect(script.headers.get("content-type")).toContain("javascript");
+    } finally {
+      await previewServer.close();
+      await devServer.close();
+    }
+  }, 30_000);
 });

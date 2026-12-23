@@ -33,7 +33,8 @@ type ServerModule = {
   ): Promise<{ html: string; metadata: PageMetadata; clientOnly: boolean }>;
 };
 
-const clientPrefix = "virtual:static-pages/client/";
+// Vite ignores module URLs that end in a slash, so entries use the page index, not the route.
+const clientPrefix = "virtual:static-pages/client-";
 const serverId = "virtual:static-pages/server";
 const ssrDir = "node_modules/.static-pages";
 
@@ -94,8 +95,9 @@ export function staticPages(options: StaticPagesOptions): Plugin {
     name: "moritzbrantner:static-pages",
 
     config(user, env) {
-      const root = path.resolve(user.root ?? ".");
-      scan(root);
+      // The preview server only serves the finished files.
+      if (env.isPreview) return { appType: "mpa" };
+      scan(path.resolve(user.root ?? "."));
       ssrBuild = Boolean(env.isSsrBuild);
       if (env.command !== "build" || ssrBuild) return { appType: "custom" };
       return {
@@ -104,7 +106,7 @@ export function staticPages(options: StaticPagesOptions): Plugin {
           manifest: true,
           rollupOptions: {
             input: Object.fromEntries(
-              pages.map((page, index) => [`page-${index}`, clientPrefix + page.route]),
+              pages.map((_, index) => [`page-${index}`, `${clientPrefix}${index}`]),
             ),
           },
         },
@@ -122,9 +124,8 @@ export function staticPages(options: StaticPagesOptions): Plugin {
 
     load(id) {
       if (id.startsWith(`\0${clientPrefix}`)) {
-        const route = id.slice(clientPrefix.length + 1);
-        const page = pages.find((candidate) => candidate.route === route);
-        if (!page) throw new Error(`static-pages: unknown route ${route}`);
+        const page = pages[Number(id.slice(clientPrefix.length + 1))];
+        if (!page) throw new Error(`static-pages: unknown entry ${id}`);
         const styles = options.styles
           ? `import ${JSON.stringify(path.join(config.root, options.styles))};`
           : "";
@@ -178,9 +179,10 @@ export async function render(route, params) {
             const pathname = `/${url.pathname.slice(base.length)}`;
             const match = matchRoute(pages, pathname);
             if (!match) return next();
+            const index = pages.findIndex(({ route }) => route === match.route);
             const module = (await server.ssrLoadModule(serverId)) as ServerModule;
             const page = await module.render(match.route, match.params);
-            const script = `<script type="module">import ${JSON.stringify(`${base}@id/__x00__${clientPrefix}${match.route}`)}</script>`;
+            const script = `<script type="module">import ${JSON.stringify(`${base}@id/__x00__${clientPrefix}${index}`)}</script>`;
             const html = toDocument(page, pathname, match.params, "", script);
             response.setHeader("content-type", "text/html");
             response.end(await server.transformIndexHtml(url.pathname, html));
