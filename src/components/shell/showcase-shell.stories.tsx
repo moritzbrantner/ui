@@ -1,0 +1,71 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, within } from "storybook/test";
+
+import { PageContent, PageDescription, PageHeader, PageShell, PageTitle } from "./app-layout";
+import { labCatalog } from "../../lib/lab-catalog";
+import { ShowcaseShell } from "./showcase-shell";
+
+const meta = {
+  title: "Shell/Showcase Shell",
+  component: ShowcaseShell,
+  tags: ["autodocs", "test"],
+  parameters: { layout: "fullscreen" },
+} satisfies Meta<typeof ShowcaseShell>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Labs: Story = {
+  args: {
+    projects: labCatalog,
+    currentId: "crdt-lab",
+    familyLabel: "Labs",
+    nav: [
+      { label: "Lists", href: "#lists", active: true },
+      { label: "Scenarios", href: "#scenarios" },
+    ],
+    builtWith: [
+      {
+        label: "ui",
+        href: "https://github.com/moritzbrantner/ui",
+        description: "Components, themes and this shell.",
+      },
+    ],
+    children: (
+      <PageShell background="none">
+        <PageContent>
+          <PageHeader>
+            <PageTitle>Reorder one list on two replicas</PageTitle>
+            <PageDescription>Deliver the moves later and see which one wins.</PageDescription>
+          </PageHeader>
+          <p>Experiment</p>
+        </PageContent>
+      </PageShell>
+    ),
+  },
+  play: async ({ canvasElement, userEvent }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Labs" }));
+    const directory = await within(document.body).findByRole("dialog", { name: "Labs" });
+    await expect(within(directory).getByRole("link", { name: /Cloth Lab/ })).toBeVisible();
+    await userEvent.keyboard("{Escape}");
+  },
+};
+
+export const OtherFamily: Story = {
+  args: {
+    projects: [
+      {
+        id: "scrabble",
+        name: "Scrabble",
+        topic: "Board games",
+        summary: "Word game with custom boards.",
+        href: "https://moritzbrantner.github.io/scrabble/",
+        sourceHref: "https://github.com/moritzbrantner/scrabble",
+      },
+    ],
+    currentId: "scrabble",
+    familyLabel: "Games",
+    children: <main className="p-6">Board</main>,
+  },
+};
