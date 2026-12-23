@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
+import type * as React from "react";
 import { renderToString } from "react-dom/server";
 import { beforeEach, describe, expect, test } from "vitest";
 
@@ -39,6 +40,21 @@ describe("showcase shell", () => {
     expect(footer.getByRole("link", { name: /^Cloth Lab/ }).getAttribute("aria-current")).toBe(
       "true",
     );
+  });
+
+  test("renders home and page links with the given component, other sites as plain links", () => {
+    const Link = (props: React.ComponentProps<"a">) => <a data-router="" {...props} />;
+    const { container } = render(
+      <ShowcaseShell
+        projects={labCatalog}
+        currentId="crdt-lab"
+        homeHref="/"
+        linkComponent={Link}
+        nav={[{ label: "Scenarios", href: "/scenarios/" }]}
+      />,
+    );
+    const routed = [...container.querySelectorAll("[data-router]")];
+    expect(routed.map((link) => link.getAttribute("href"))).toEqual(["/", "/scenarios/"]);
   });
 
   test("keeps the chosen theme for the other sites on this origin", () => {

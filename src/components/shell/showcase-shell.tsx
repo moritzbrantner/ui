@@ -4,6 +4,7 @@ import * as React from "react";
 import { ChevronDownIcon, ExternalLinkIcon } from "lucide-react";
 
 import { cn } from "../../lib/cn";
+import { showcaseThemeStorageKey } from "../../lib/showcase-theme";
 import { Popover, PopoverContent, PopoverTrigger } from "../stable/popover";
 import { ThemeModeSwitch, type ThemeMode } from "../stable/theme-mode-switch";
 
@@ -40,17 +41,11 @@ export type ShowcaseShellProps = React.ComponentPropsWithoutRef<"div"> & {
   nav?: readonly ShowcaseNavItem[];
   /** Own packages and projects this one is built with. */
   builtWith?: readonly ShowcaseLink[];
+  /** Renders the home and page links, for example a router link. Defaults to `a`. */
+  linkComponent?: React.ElementType;
   /** Plural name of the family, used for the directory. */
   familyLabel?: string;
 };
-
-export const showcaseThemeStorageKey = "moritzbrantner-theme";
-
-/**
- * Inline script that applies the stored or system theme before first paint.
- * Static sites on one origin share the stored choice.
- */
-export const showcaseThemeScript = `(()=>{let t;try{t=localStorage.getItem(${JSON.stringify(showcaseThemeStorageKey)})}catch{}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";const r=document.documentElement;r.classList.toggle("dark",t==="dark");r.style.colorScheme=t})()`;
 
 function subscribeToTheme(onChange: () => void) {
   const observer = new MutationObserver(onChange);
@@ -140,6 +135,7 @@ export function ShowcaseShell({
   homeHref,
   nav = [],
   builtWith = [],
+  linkComponent: LinkComponent = "a",
   familyLabel = "Projects",
   className,
   children,
@@ -163,26 +159,26 @@ export function ShowcaseShell({
       </a>
       <header className="border-b border-border">
         <div className="mx-auto flex w-full max-w-[90rem] flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 md:px-6">
-          <a
+          <LinkComponent
             href={homeHref ?? current.href ?? current.sourceHref}
             className="flex min-h-10 items-center font-semibold"
           >
             {current.name}
-          </a>
+          </LinkComponent>
           {nav.length > 0 ? (
             <nav
               aria-label={current.name}
               className="order-last flex w-full min-w-0 gap-1 overflow-x-auto md:order-none md:w-auto md:flex-1"
             >
               {nav.map((item) => (
-                <a
+                <LinkComponent
                   key={item.href}
                   href={item.href}
                   aria-current={item.active ? "page" : undefined}
                   className="flex min-h-10 shrink-0 items-center rounded-md px-3 text-sm text-muted-foreground hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground"
                 >
                   {item.label}
-                </a>
+                </LinkComponent>
               ))}
             </nav>
           ) : null}

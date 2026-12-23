@@ -40,7 +40,6 @@ const componentEntries = Object.fromEntries(
 export default defineConfig({
   clean: true,
   dts: true,
-  external: ["vite"],
   entry: {
     index: "src/index.ts",
     "examples/editor-reference": "examples/editor-reference/EditorReference.tsx",
@@ -80,7 +79,6 @@ export default defineConfig({
     "themes/pop": "src/themes/pop.tsx",
     "themes/pulse": "src/themes/pulse.tsx",
     "lib/cn": "src/lib/cn.ts",
-    vite: "src/vite.ts",
     ...componentEntries,
   },
   format: ["esm"],

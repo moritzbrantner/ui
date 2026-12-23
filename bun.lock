@@ -61,11 +61,7 @@
       "peerDependencies": {
         "react": "^19.0.0",
         "react-dom": "^19.0.0",
-        "vite": "^8.0.0",
       },
-      "optionalPeers": [
-        "vite",
-      ],
     },
   },
   "packages": {

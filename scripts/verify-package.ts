@@ -61,11 +61,7 @@ assert.equal(typeof data.FilterBar, "function", "data entry should expose Filter
 const shell = await importPackage("@moritzbrantner/ui/shell");
 assert.equal(typeof shell.PageShell, "function", "shell entry should expose PageShell");
 assert.equal(typeof shell.Navbar, "function", "shell entry should expose Navbar");
-
 assert.equal(typeof shell.ShowcaseShell, "function", "shell entry should expose ShowcaseShell");
-
-const vitePreset = await importPackage("@moritzbrantner/ui/vite");
-assert.equal(typeof vitePreset.staticPages, "function", "vite entry should expose staticPages");
 
 const social = await importPackage("@moritzbrantner/ui/social");
 assert.equal(typeof social.Chat, "function", "social entry should expose Chat");

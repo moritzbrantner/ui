@@ -226,10 +226,6 @@
     "./examples/editor-reference": {
       "types": "./dist/examples/editor-reference.d.ts",
       "import": "./dist/examples/editor-reference.js"
-    },
-    "./vite": {
-      "types": "./dist/vite.d.ts",
-      "import": "./dist/vite.js"
     }
   },
   "scripts": {
@@ -341,12 +337,6 @@
   },
   "peerDependencies": {
     "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "vite": "^8.0.0"
-  },
-  "peerDependenciesMeta": {
-    "vite": {
-      "optional": true
-    }
+    "react-dom": "^19.0.0"
   }
 }

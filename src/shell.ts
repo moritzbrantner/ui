@@ -8,3 +8,4 @@ export * from "./components/shell/navbar-actions";
 export * from "./components/shell/navbar";
 export * from "./components/shell/showcase-shell";
 export * from "./lib/lab-catalog";
+export * from "./lib/showcase-theme";

@@ -184,7 +184,7 @@ Token metadata and built-in theme token values live in `src/token-metadata.ts`. 
 
 ## Project sites
 
-`ShowcaseShell`, `labCatalog` and the `@moritzbrantner/ui/vite` preset give the public lab sites one header, directory, theme and build. See [project sites](./docs/project-sites.md).
+`ShowcaseShell` and `labCatalog` give the public lab sites one header, directory and theme. See [project sites](./docs/project-sites.md).
 
 ## Components
 
