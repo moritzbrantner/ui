@@ -66,7 +66,7 @@ type EditorPaneProps = Omit<React.ComponentProps<"section">, "aria-label"> & {
     keyboardStep?: number;
     largeKeyboardStep?: number;
 };
-declare function EditorPane({ side, label, id, size: sizeProp, defaultSize, onSizeChange, onResizeEnd, minSize, maxSize, resizable, collapsible, collapsed: collapsedProp, defaultCollapsed, onCollapsedChange, overlayOpen: overlayOpenProp, defaultOverlayOpen, onOverlayOpenChange, rail, keyboardStep, largeKeyboardStep, className, style, children, onKeyDown, onBlur, ...props }: EditorPaneProps): React.JSX.Element;
+declare function EditorPane({ side, label, id, size: sizeProp, defaultSize, onSizeChange, onResizeEnd, minSize, maxSize, resizable, collapsible, collapsed: collapsedProp, defaultCollapsed, onCollapsedChange, overlayOpen: overlayOpenProp, defaultOverlayOpen, onOverlayOpenChange, rail, keyboardStep, largeKeyboardStep, className, style, children, onKeyDown, onBlur, onFocus, ...props }: EditorPaneProps): React.JSX.Element;
 type EditorPaneHeaderProps = Omit<React.ComponentProps<"div">, "title"> & {
     title: React.ReactNode;
     actions?: React.ReactNode;
