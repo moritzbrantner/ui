@@ -33,11 +33,13 @@ export const Labs: Story = {
     ],
     children: (
       <PageShell background="none">
-        <PageHeader>
-          <PageTitle>Reorder one list on two replicas</PageTitle>
-          <PageDescription>Deliver the moves later and see which one wins.</PageDescription>
-        </PageHeader>
-        <PageContent>Experiment</PageContent>
+        <PageContent>
+          <PageHeader>
+            <PageTitle>Reorder one list on two replicas</PageTitle>
+            <PageDescription>Deliver the moves later and see which one wins.</PageDescription>
+          </PageHeader>
+          <p>Experiment</p>
+        </PageContent>
       </PageShell>
     ),
   },

@@ -39,6 +39,8 @@ export default defineConfig({
 
 A page exports a default component and may export `metadata` or `generateMetadata({ params })` with `title` and `description`. `params` is a plain object. Export `clientOnly = true` only for a page that cannot render without a browser.
 
+Each page renders one `main`, for example `PageContent`, with its `PageHeader` inside it; the shell already provides the page banner.
+
 Prefix internal links with `import.meta.env.BASE_URL`. Code that needs `window`, WebAssembly or WebGPU belongs in an effect, so the page still prerenders.
 
 Why Vite with prerendering: on one page with the same `ui` components (2026-12-23, 4x CPU slowdown, 10 Mbit/s, 40 ms latency, median of 5 loads), it shipped 93 kB of JavaScript and painted after 268 ms. A static Next.js export shipped 162 kB and painted after 340 ms; Vite without prerendering painted after 468 ms.
