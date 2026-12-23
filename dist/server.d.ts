@@ -1,5 +1,6 @@
 export { buttonVariants } from './components/stable/button-variants.js';
 export { cn } from './lib/cn.js';
+export { l as labCatalog, s as showcaseThemeScript, a as showcaseThemeStorageKey } from './showcase-theme-C--_iEPo.js';
 export { U as UiThemeProfile, b as builtInUiThemeNames, c as createUiTheme, a as customTheme, d as defaultUiThemeName, t as themeConfig, u as uiThemeLabels, e as uiThemeNames, f as uiThemeProfiles } from './index-LtBSE4-Y.js';
 export { B as BuiltInUiThemeName, U as UiThemeConfig, a as UiThemeName } from './types-DkYZqCxU.js';
 export { U as UiThemeManifest, a as UiThemeRegistryItem, b as UiThemeRegistryItemRole, c as UiThemeTokens, d as UiTokenName, g as popThemeManifest, h as pulseThemeManifest, s as scholiaThemeManifest, u as uiThemeManifests, j as uiTokenNames } from './manifests-D3uelQCT.js';
@@ -13,4 +14,6 @@ export { s as studioTheme } from './studio-DY3jPvbe.js';
 export { z as zleekTheme } from './zleek-ChphMObE.js';
 import 'class-variance-authority/types';
 import 'clsx';
+import './components/shell/showcase-shell.js';
 import 'react';
+import './components/stable/theme-mode-switch.js';

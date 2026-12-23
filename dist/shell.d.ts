@@ -4,6 +4,8 @@ export { MobileAppNavigation, MobileAppNavigationBar, MobileAppNavigationBarProp
 export { NotificationMenu, NotificationMenuItem, NotificationMenuProps } from './components/shell/notification-menu.js';
 export { NavbarActions, NavbarActionsProps } from './components/shell/navbar-actions.js';
 export { Navbar, NavbarActionGroup, NavbarActionGroupProps, NavbarGroup, NavbarItem, NavbarProps, NavbarRenderLinkProps, NavbarResponsiveVariant, NavbarVariant } from './components/shell/navbar.js';
+export { ShowcaseDirectory, ShowcaseDirectoryProps, ShowcaseLink, ShowcaseNavItem, ShowcaseProject, ShowcaseShell, ShowcaseShellProps, useShowcaseTheme } from './components/shell/showcase-shell.js';
+export { l as labCatalog, s as showcaseThemeScript, a as showcaseThemeStorageKey } from './showcase-theme-C--_iEPo.js';
 import 'react';
 import './components/stable/dropdown-menu.js';
 import 'radix-ui';

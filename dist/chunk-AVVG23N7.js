@@ -1,0 +1,1 @@
+var t="moritzbrantner-theme",e=`(()=>{let t;try{t=localStorage.getItem(${JSON.stringify(t)})}catch{}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";const r=document.documentElement;r.classList.toggle("dark",t==="dark");r.style.colorScheme=t})()`;export{t as a,e as b};
