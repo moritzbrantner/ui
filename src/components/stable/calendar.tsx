@@ -57,6 +57,82 @@ type CalendarCardDaysProps = CalendarProps;
 
 type CalendarEventSegment = "single" | "start" | "middle" | "end";
 
+type CalendarDayButtonContextValue = {
+  component: React.ComponentType<CalendarCellComponentProps>;
+  eventsByDay: ReadonlyMap<string, CalendarEvent[]>;
+  locale?: Partial<Locale>;
+  maxEventsPerDay: number;
+};
+
+const CalendarDayButtonContext = React.createContext<CalendarDayButtonContextValue | null>(null);
+
+// DayPicker renders these as component types, so they must keep one identity for the lifetime of
+// the module: a type created during render would remount the whole calendar on every parent render.
+const calendarComponents = {
+  Root: CalendarRoot,
+  Chevron: CalendarChevron,
+  DayButton: CalendarDayButtonSlot,
+  WeekNumber: CalendarWeekNumber,
+} satisfies React.ComponentProps<typeof DayPicker>["components"];
+
+function CalendarRoot({
+  className,
+  rootRef,
+  ...props
+}: React.ComponentProps<"div"> & { rootRef?: React.Ref<HTMLDivElement> }) {
+  return <div data-slot="calendar" ref={rootRef} className={cn(className)} {...props} />;
+}
+
+function CalendarChevron({
+  className,
+  orientation,
+  size: _size,
+  disabled: _disabled,
+  ...props
+}: {
+  className?: string;
+  size?: number;
+  disabled?: boolean;
+  orientation?: "up" | "down" | "left" | "right";
+}) {
+  const Icon =
+    orientation === "left"
+      ? ChevronLeftIcon
+      : orientation === "right"
+        ? ChevronRightIcon
+        : ChevronDownIcon;
+
+  return <Icon className={cn("size-4", className)} {...props} />;
+}
+
+function CalendarWeekNumber({
+  children,
+  week: _week,
+  ...props
+}: React.ComponentProps<"th"> & { week: unknown }) {
+  return (
+    <td {...props}>
+      <div className="flex size-(--cell-size) items-center justify-center text-center">
+        {children}
+      </div>
+    </td>
+  );
+}
+
+function CalendarDayButtonSlot(props: React.ComponentProps<typeof DayButton>) {
+  const context = React.useContext(CalendarDayButtonContext);
+  const Component = context?.component ?? CalendarDayButton;
+
+  return (
+    <Component
+      locale={context?.locale}
+      events={context?.eventsByDay.get(getDayKey(props.day.date)) ?? []}
+      maxEventsPerDay={context?.maxEventsPerDay}
+      {...props}
+    />
+  );
+}
+
 function Calendar({
   className,
   classNames,
@@ -80,22 +156,20 @@ function Calendar({
   const resolvedMaxEventsPerDay = maxEventsPerDay ?? (isCardVariant ? 4 : 2);
   const calendarEvents = React.useMemo(() => getCalendarEventsFromIcsData(icsData), [icsData]);
   const eventsByDay = React.useMemo(() => getEventsByDay(calendarEvents), [calendarEvents]);
-  const defaultDayButton = (dayButtonProps: React.ComponentProps<typeof DayButton>) => {
-    const DayButtonComponent =
-      DayComponent ?? CellComponent ?? (isCardVariant ? CalendarCardDayButton : CalendarDayButton);
-    const dayEvents = eventsByDay.get(getDayKey(dayButtonProps.day.date)) ?? [];
+  const dayButtonContext = React.useMemo<CalendarDayButtonContextValue>(
+    () => ({
+      component:
+        DayComponent ??
+        CellComponent ??
+        (isCardVariant ? CalendarCardDayButton : CalendarDayButton),
+      eventsByDay,
+      locale,
+      maxEventsPerDay: resolvedMaxEventsPerDay,
+    }),
+    [CellComponent, DayComponent, eventsByDay, isCardVariant, locale, resolvedMaxEventsPerDay],
+  );
 
-    return (
-      <DayButtonComponent
-        locale={locale}
-        events={dayEvents}
-        maxEventsPerDay={resolvedMaxEventsPerDay}
-        {...dayButtonProps}
-      />
-    );
-  };
-
-  return (
+  const calendar = (
     <DayPicker
       showOutsideDays={showOutsideDays}
       defaultMonth={defaultMonth ?? month ?? calendarEvents[0]?.start}
@@ -212,34 +286,17 @@ function Calendar({
         ...classNames,
       }}
       components={{
-        Root: ({ className, rootRef, ...props }) => {
-          return <div data-slot="calendar" ref={rootRef} className={cn(className)} {...props} />;
-        },
-        Chevron: ({ className, orientation, ...props }) => {
-          if (orientation === "left") {
-            return <ChevronLeftIcon className={cn("size-4", className)} {...props} />;
-          }
-
-          if (orientation === "right") {
-            return <ChevronRightIcon className={cn("size-4", className)} {...props} />;
-          }
-
-          return <ChevronDownIcon className={cn("size-4", className)} {...props} />;
-        },
-        DayButton: defaultDayButton,
-        WeekNumber: ({ children, ...props }) => {
-          return (
-            <td {...props}>
-              <div className="flex size-(--cell-size) items-center justify-center text-center">
-                {children}
-              </div>
-            </td>
-          );
-        },
+        ...calendarComponents,
         ...components,
       }}
       {...props}
     />
+  );
+
+  return (
+    <CalendarDayButtonContext.Provider value={dayButtonContext}>
+      {calendar}
+    </CalendarDayButtonContext.Provider>
   );
 }
 
