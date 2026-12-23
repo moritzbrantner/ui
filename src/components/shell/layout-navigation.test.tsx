@@ -1,4 +1,5 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import * as React from "react";
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 
@@ -179,6 +180,55 @@ describe("pattern layout and navigation", () => {
     expect(submenu).not.toBeNull();
     expect(submenu?.getAttribute("aria-labelledby")).toBe(trigger.id);
   });
+
+  test("tab order runs from the navbar trigger through its portaled submenu", async () => {
+    const user = userEvent.setup();
+
+    render(<Navbar brand="Platform" groups={groups} defaultOpenGroupId={null} />);
+
+    const trigger = screen.getByRole("button", { name: "Workspace" });
+
+    await user.click(trigger);
+    await user.tab();
+
+    const links = within(
+      document.getElementById(trigger.getAttribute("aria-controls")!)!,
+    ).getAllByRole("link");
+
+    expect(document.activeElement).toBe(links[0]);
+
+    await user.tab({ shift: true });
+    expect(document.activeElement).toBe(trigger);
+
+    // Leaving the last item hands focus to the trigger and lets the browser continue from there.
+    links.at(-1)!.focus();
+    expect(fireEvent.keyDown(links.at(-1)!, { key: "Tab" })).toBe(true);
+    expect(document.activeElement).toBe(trigger);
+  });
+
+  test.each([
+    ["submenu", "web", "Workspace"],
+    ["mobile menu", "mobile", "Menu"],
+  ] as const)(
+    "Escape inside the navbar %s returns focus to its trigger",
+    async (_, variant, name) => {
+      const user = userEvent.setup();
+
+      render(
+        <Navbar brand="Platform" groups={manyGroups} variant={variant} defaultOpenGroupId={null} />,
+      );
+
+      const trigger = screen.getByRole("button", { name });
+
+      await user.click(trigger);
+      await user.tab();
+      expect(document.activeElement?.closest("[data-open]")).not.toBeNull();
+
+      await user.keyboard("{Escape}");
+      expect(trigger.getAttribute("aria-expanded")).toBe("false");
+      expect(document.activeElement).toBe(trigger);
+    },
+  );
 
   test("auto variant resolves to mobile below the shared breakpoint", () => {
     setViewportWidth(MOBILE_BREAKPOINT - 1);
