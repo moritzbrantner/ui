@@ -10,7 +10,7 @@ declare function FieldLegend({ className, variant, ...props }: React.ComponentPr
 }): React.JSX.Element;
 declare function FieldGroup({ className, ...props }: React.ComponentProps<"div">): React.JSX.Element;
 declare const fieldVariants: (props?: ({
-    orientation?: "horizontal" | "vertical" | "responsive" | null | undefined;
+    orientation?: "vertical" | "horizontal" | "responsive" | null | undefined;
 } & class_variance_authority_types.ClassProp) | undefined) => string;
 declare function Field({ className, orientation, ...props }: React.ComponentProps<"div"> & VariantProps<typeof fieldVariants>): React.JSX.Element;
 declare function FieldContent({ className, ...props }: React.ComponentProps<"div">): React.JSX.Element;

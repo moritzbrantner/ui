@@ -1,6 +1,6 @@
 import { B as BuiltInUiThemeName } from './types-DkYZqCxU.js';
 import * as React from 'react';
-import { c as UiThemeTokens } from './manifests-D3uelQCT.js';
+import { c as UiThemeTokens } from './manifests-Bgm5Kh9T.js';
 
 declare const customTheme: {
     readonly name: "custom";
