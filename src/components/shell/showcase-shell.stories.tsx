@@ -52,6 +52,27 @@ export const Labs: Story = {
   },
 };
 
+export const ManyPages: Story = {
+  args: {
+    projects: labCatalog,
+    currentId: "3d-lab",
+    familyLabel: "Labs",
+    nav: [
+      "Lessons",
+      "Editor",
+      "Materials",
+      "Normal maps",
+      "Model files",
+      "Level of detail",
+      "Skeletons",
+      "Timing",
+      "Renderers",
+      "Benchmarks",
+    ].map((label) => ({ label, href: `#${label}`, active: label === "Timing" })),
+    children: <main className="p-6">Playback timing</main>,
+  },
+};
+
 export const OtherFamily: Story = {
   args: {
     projects: [

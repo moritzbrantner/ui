@@ -3,7 +3,8 @@
 Shared parts for the public sites of one project family, such as the labs.
 
 - `ShowcaseShell` (`@moritzbrantner/ui/shell`): header, project directory, theme switch and footer. The family is data, so labs, games or tools use the same component with their own `projects`.
-- `labCatalog` (`@moritzbrantner/ui/shell` and `/server`): the public labs. Add a lab in `src/lib/lab-catalog.ts`; other labs list it after their next `ui` update. Omit the published site until one exists; the entry then links to the source.
+- `labCatalog` (`@moritzbrantner/ui/shell` and `/server`): the public labs. Add a lab in `src/lib/lab-catalog.ts`; other labs list it after their next `ui` update. A project without `href` links to its source.
+- `showcaseMetadata` (`/server`): tab title, tab icon and link preview (`og:` and `twitter:` tags) for the root layout.
 - `showcaseThemeScript` (`/server`): inline script that applies the stored or system theme before first paint. The choice is shared by all sites on the same origin.
 
 ## Next.js static export
@@ -12,7 +13,9 @@ The labs use a Next.js static export, which prerenders every page.
 
 ```tsx
 // app/layout.tsx
-import { showcaseThemeScript } from "@moritzbrantner/ui/server";
+import { labCatalog, showcaseMetadata, showcaseThemeScript } from "@moritzbrantner/ui/server";
+
+export const metadata: Metadata = showcaseMetadata(labCatalog, "3d-lab");
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -29,5 +32,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 ```
 
 `SiteFrame` is a client component that renders `ShowcaseShell` with `linkComponent={Link}` and marks the current page with `usePathname()`. `next/link` then adds the base path to the home and page links.
+
+Pages export their own `title` and `description`; the title becomes "Skeletons · 3D Lab". Next.js does not apply the layout's title template to `app/page.tsx`, so the home page either omits `title` or sets the whole one: `title: { absolute: "Lessons · 3D Lab" }`. A page that sets its own `openGraph` replaces the shared one.
 
 Each page renders one `main`, for example `PageContent`, with its `PageHeader` inside it; the shell already provides the page banner.
