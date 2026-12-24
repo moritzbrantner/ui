@@ -87,7 +87,7 @@ function ProjectLink({ project, current }: { project: ShowcaseProject; current: 
     <a
       href={project.href ?? project.sourceHref}
       aria-current={current ? "true" : undefined}
-      className="grid gap-0.5 rounded-md px-2 py-1.5 outline-none hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-[current=true]:bg-muted"
+      className="grid gap-0.5 rounded-md px-2 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-muted aria-[current=true]:bg-muted"
     >
       <span className="text-sm font-medium">{project.name}</span>
       <span className="text-xs leading-5 text-muted-foreground">{project.summary}</span>
@@ -122,6 +122,75 @@ export function ShowcaseDirectory({
         </section>
       ))}
     </div>
+  );
+}
+
+/**
+ * Page links in one row. On narrow screens the row scrolls: it opens at the
+ * current page and fades where more pages follow.
+ */
+function ShowcaseNav({
+  label,
+  items,
+  linkComponent: LinkComponent,
+}: {
+  label: string;
+  items: readonly ShowcaseNavItem[];
+  linkComponent: React.ElementType;
+}) {
+  const ref = React.useRef<HTMLElement>(null);
+  const [hidden, setHidden] = React.useState({ before: false, after: false });
+  const activeHref = items.find((item) => item.active)?.href;
+
+  React.useEffect(() => {
+    const nav = ref.current;
+    if (!nav) return;
+    const update = () => {
+      const before = nav.scrollLeft > 1;
+      const after = nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 1;
+      setHidden((previous) =>
+        previous.before === before && previous.after === after ? previous : { before, after },
+      );
+    };
+    update();
+    nav.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      nav.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [items.length]);
+
+  React.useEffect(() => {
+    const nav = ref.current;
+    const active = nav?.querySelector("[aria-current=page]");
+    if (!nav || !active) return;
+    const navBox = nav.getBoundingClientRect();
+    const activeBox = active.getBoundingClientRect();
+    // Scrolls the row only; scrollIntoView would also move the page.
+    nav.scrollLeft += activeBox.left - navBox.left - (navBox.width - activeBox.width) / 2;
+  }, [activeHref]);
+
+  return (
+    <nav
+      ref={ref}
+      aria-label={label}
+      data-slot="showcase-nav"
+      data-more-before={hidden.before || undefined}
+      data-more-after={hidden.after || undefined}
+      className="order-last flex w-full min-w-0 scroll-px-10 gap-1 overflow-x-auto data-more-after:mask-r-from-85% data-more-before:mask-l-from-85% md:order-none md:w-auto md:flex-1"
+    >
+      {items.map((item) => (
+        <LinkComponent
+          key={item.href}
+          href={item.href}
+          aria-current={item.active ? "page" : undefined}
+          className="flex min-h-10 shrink-0 items-center rounded-md px-3 text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset aria-[current=page]:bg-muted aria-[current=page]:text-foreground"
+        >
+          {item.label}
+        </LinkComponent>
+      ))}
+    </nav>
   );
 }
 
@@ -161,34 +230,25 @@ export function ShowcaseShell({
         <div className="mx-auto flex w-full max-w-[90rem] flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 md:px-6">
           <LinkComponent
             href={homeHref ?? current.href ?? current.sourceHref}
-            className="flex min-h-10 items-center font-semibold"
+            className="flex min-h-10 items-center rounded-md font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {current.name}
           </LinkComponent>
           {nav.length > 0 ? (
-            <nav
-              aria-label={current.name}
-              className="order-last flex w-full min-w-0 gap-1 overflow-x-auto md:order-none md:w-auto md:flex-1"
-            >
-              {nav.map((item) => (
-                <LinkComponent
-                  key={item.href}
-                  href={item.href}
-                  aria-current={item.active ? "page" : undefined}
-                  className="flex min-h-10 shrink-0 items-center rounded-md px-3 text-sm text-muted-foreground hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground"
-                >
-                  {item.label}
-                </LinkComponent>
-              ))}
-            </nav>
+            <ShowcaseNav label={current.name} items={nav} linkComponent={LinkComponent} />
           ) : null}
           <div className="ml-auto flex items-center gap-2">
             <Popover>
-              <PopoverTrigger className="flex min-h-10 items-center gap-1 rounded-md px-3 text-sm hover:bg-muted">
+              <PopoverTrigger className="flex min-h-10 items-center gap-1 rounded-md px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-muted">
                 {familyLabel}
                 <ChevronDownIcon aria-hidden="true" className="size-4" />
               </PopoverTrigger>
-              <PopoverContent align="end" className="w-[44rem]" aria-label={familyLabel}>
+              <PopoverContent
+                align="end"
+                collisionPadding={16}
+                className="w-[44rem]"
+                aria-label={familyLabel}
+              >
                 <ShowcaseDirectory
                   projects={projects}
                   currentId={currentId}
@@ -198,7 +258,7 @@ export function ShowcaseShell({
             </Popover>
             <a
               href={current.sourceHref}
-              className="flex min-h-10 items-center gap-1 rounded-md px-3 text-sm hover:bg-muted"
+              className="flex min-h-10 items-center gap-1 rounded-md px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-muted"
             >
               Source
               <ExternalLinkIcon aria-hidden="true" className="size-3.5" />
@@ -220,7 +280,7 @@ export function ShowcaseShell({
                   <li key={link.href}>
                     <a
                       href={link.href}
-                      className="grid gap-0.5 rounded-md px-2 py-1.5 hover:bg-muted"
+                      className="grid gap-0.5 rounded-md px-2 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-muted"
                     >
                       <span className="text-sm font-medium">{link.label}</span>
                       {link.description ? (
