@@ -9,4 +9,10 @@ const brand = {
 
 const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 
-addons.setConfig({ theme: create({ base: dark ? "dark" : "light", ...brand }) });
+addons.setConfig({
+  theme: create({ base: dark ? "dark" : "light", ...brand }),
+  layoutCustomisations: {
+    // The overview has no controls to show below it.
+    showPanel: ({ storyId }, defaultValue) => !storyId?.startsWith("overview--") && defaultValue,
+  },
+});
