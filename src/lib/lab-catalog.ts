@@ -2,20 +2,14 @@ import type { ShowcaseProject } from "../components/shell/showcase-shell";
 
 const site = (id: string) => `https://moritzbrantner.github.io/${id}/`;
 
-function lab(
-  id: string,
-  name: string,
-  topic: string,
-  summary: string,
-  published = true,
-): ShowcaseProject {
+function lab(id: string, name: string, topic: string, summary: string): ShowcaseProject {
   return {
     id,
     name,
     topic,
     summary,
     sourceHref: `https://github.com/moritzbrantner/${id}`,
-    ...(published ? { href: site(id) } : {}),
+    href: site(id),
   };
 }
 
@@ -46,13 +40,7 @@ export const labCatalog: readonly ShowcaseProject[] = [
     "Chunks, buffers and loss between producer and consumer.",
   ),
   lab("crdt-lab", "CRDT Lab", "Systems", "Concurrent edits on replicas that reconnect later."),
-  lab(
-    "compiler-lab",
-    "Compiler Lab",
-    "Systems",
-    "From source text to syntax trees and code.",
-    false,
-  ),
+  lab("compiler-lab", "Compiler Lab", "Systems", "From source text to syntax trees and code."),
   lab(
     "philosophy-lab",
     "Philosophy Lab",
@@ -60,12 +48,6 @@ export const labCatalog: readonly ShowcaseProject[] = [
     "Arguments and thought experiments you can take a side in.",
   ),
   lab("belief-lab", "Belief Lab", "Reasoning", "Who holds which belief, traced to the source."),
-  lab(
-    "agent-lab",
-    "Agent Lab",
-    "Reasoning",
-    "What coding agents solve, and at what compute cost.",
-    false,
-  ),
-  lab("test-lab", "Test Lab", "Reasoning", "Test methods judged by the defects they catch.", false),
+  lab("agent-lab", "Agent Lab", "Reasoning", "What coding agents solve, and at what compute cost."),
+  lab("test-lab", "Test Lab", "Reasoning", "Test methods judged by the defects they catch."),
 ];

@@ -1,6 +1,7 @@
 export { buttonVariants } from "./lib/button-variants";
 export { cn } from "./lib/cn";
 export { labCatalog } from "./lib/lab-catalog";
+export { showcaseMetadata } from "./lib/showcase-metadata";
 export { showcaseThemeScript, showcaseThemeStorageKey } from "./lib/showcase-theme";
 export {
   atlasTheme,

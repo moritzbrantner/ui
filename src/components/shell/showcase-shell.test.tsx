@@ -1,10 +1,11 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import type * as React from "react";
 import { renderToString } from "react-dom/server";
-import { beforeEach, describe, expect, test } from "vitest";
+import { beforeEach, describe, expect, test, vi } from "vitest";
 
 import {
   labCatalog,
+  showcaseMetadata,
   ShowcaseShell,
   showcaseThemeScript,
   showcaseThemeStorageKey,
@@ -76,6 +77,51 @@ describe("showcase shell", () => {
     expect(() => renderToString(<ShowcaseShell projects={labCatalog} currentId="nope" />)).toThrow(
       /Unknown showcase project/,
     );
+  });
+
+  test("opens a scrolling page row at the current page and marks hidden pages", () => {
+    const box = (left: number, width: number) => new DOMRect(left, 0, width, 40);
+    const rect = vi
+      .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+      .mockImplementation(function (this: HTMLElement) {
+        return this.tagName === "NAV" ? box(0, 300) : box(600, 100);
+      });
+    const client = vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(300);
+    const scroll = vi.spyOn(HTMLElement.prototype, "scrollWidth", "get").mockReturnValue(900);
+    try {
+      render(
+        <ShowcaseShell
+          projects={labCatalog}
+          currentId="3d-lab"
+          nav={[
+            { label: "Lessons", href: "/" },
+            { label: "Timing", href: "/timing/", active: true },
+          ]}
+        />,
+      );
+      const nav = screen.getByRole("navigation", { name: "3D Lab" });
+      expect(nav.scrollLeft).toBe(500);
+      fireEvent.scroll(nav);
+      expect(nav.hasAttribute("data-more-before")).toBe(true);
+      expect(nav.hasAttribute("data-more-after")).toBe(true);
+    } finally {
+      rect.mockRestore();
+      client.mockRestore();
+      scroll.mockRestore();
+    }
+  });
+
+  test("describes a site for its tab and link previews", () => {
+    const metadata = showcaseMetadata(labCatalog, "3d-lab");
+    expect(metadata.title).toEqual({ default: "3D Lab", template: "%s · 3D Lab" });
+    expect(metadata.metadataBase?.href).toBe("https://moritzbrantner.github.io/3d-lab/");
+    expect(metadata.openGraph.siteName).toBe("3D Lab");
+    const svg = decodeURIComponent(metadata.icons.icon.url.replace("data:image/svg+xml,", ""));
+    const icon = new DOMParser().parseFromString(svg, "image/svg+xml");
+    expect(icon.querySelector("text")?.textContent).toBe("3D");
+    const icons = labCatalog.map(({ id }) => showcaseMetadata(labCatalog, id).icons.icon.url);
+    expect(new Set(icons).size).toBe(labCatalog.length);
+    expect(() => showcaseMetadata(labCatalog, "nope")).toThrow(/Unknown showcase project/);
   });
 
   test("the lab catalogue has unique ids and only https links", () => {
