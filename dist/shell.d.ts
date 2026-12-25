@@ -5,7 +5,7 @@ export { NotificationMenu, NotificationMenuItem, NotificationMenuProps } from '.
 export { NavbarActions, NavbarActionsProps } from './components/shell/navbar-actions.js';
 export { Navbar, NavbarActionGroup, NavbarActionGroupProps, NavbarGroup, NavbarItem, NavbarProps, NavbarRenderLinkProps, NavbarResponsiveVariant, NavbarVariant } from './components/shell/navbar.js';
 export { ShowcaseDirectory, ShowcaseDirectoryProps, ShowcaseLink, ShowcaseNavItem, ShowcaseProject, ShowcaseShell, ShowcaseShellProps, useShowcaseTheme } from './components/shell/showcase-shell.js';
-export { l as labCatalog, s as showcaseMetadata, a as showcaseThemeScript, b as showcaseThemeStorageKey } from './showcase-theme-CRTkVCTv.js';
+export { l as labCatalog, s as showcaseMetadata, c as showcasePreviewSize, a as showcaseThemeScript, b as showcaseThemeStorageKey, d as showcaseTopicColor } from './showcase-theme-BCimtM5N.js';
 import 'react';
 import './components/stable/dropdown-menu.js';
 import 'radix-ui';

@@ -10,6 +10,8 @@ type ShowcaseProject = {
     topic: string;
     /** Published site. Projects without one link to their source. */
     href?: string;
+    /** Absolute URL of a 1200 by 630 image for link previews. */
+    previewHref?: string;
     sourceHref: string;
 };
 type ShowcaseLink = {
@@ -41,9 +43,11 @@ declare function useShowcaseTheme(): ThemeMode;
 type ShowcaseDirectoryProps = React.ComponentPropsWithoutRef<"div"> & {
     projects: readonly ShowcaseProject[];
     currentId?: string;
+    /** On phones, lists the names only, two per row. */
+    compact?: boolean;
 };
 /** Lists a project family grouped by topic. */
-declare function ShowcaseDirectory({ projects, currentId, className, ...props }: ShowcaseDirectoryProps): React.JSX.Element;
+declare function ShowcaseDirectory({ projects, currentId, compact, className, ...props }: ShowcaseDirectoryProps): React.JSX.Element;
 /**
  * Shared header and footer that connect the sites of one project family.
  * The page inside renders its own `main`, for example through `PageContent`.

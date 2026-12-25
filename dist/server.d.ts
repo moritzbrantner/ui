@@ -1,6 +1,6 @@
 export { buttonVariants } from './components/stable/button-variants.js';
 export { cn } from './lib/cn.js';
-export { l as labCatalog, s as showcaseMetadata, a as showcaseThemeScript, b as showcaseThemeStorageKey } from './showcase-theme-CRTkVCTv.js';
+export { l as labCatalog, s as showcaseMetadata, a as showcaseThemeScript, b as showcaseThemeStorageKey } from './showcase-theme-BCimtM5N.js';
 export { U as UiThemeProfile, b as builtInUiThemeNames, c as createUiTheme, a as customTheme, d as defaultUiThemeName, t as themeConfig, u as uiThemeLabels, e as uiThemeNames, f as uiThemeProfiles } from './index-CXbtxNoT.js';
 export { B as BuiltInUiThemeName, U as UiThemeConfig, a as UiThemeName } from './types-DkYZqCxU.js';
 export { U as UiThemeManifest, a as UiThemeRegistryItem, b as UiThemeRegistryItemRole, c as UiThemeTokens, d as UiTokenName, p as popThemeManifest, e as pulseThemeManifest, s as scholiaThemeManifest, u as uiThemeManifests, f as uiTokenNames } from './manifests-Bgm5Kh9T.js';
