@@ -17,6 +17,8 @@ export type ShowcaseProject = {
   topic: string;
   /** Published site. Projects without one link to their source. */
   href?: string;
+  /** Absolute URL of a 1200 by 630 image for link previews. */
+  previewHref?: string;
   sourceHref: string;
 };
 
@@ -82,15 +84,28 @@ function groupByTopic(projects: readonly ShowcaseProject[]) {
   return [...topics];
 }
 
-function ProjectLink({ project, current }: { project: ShowcaseProject; current: boolean }) {
+function ProjectLink({
+  project,
+  current,
+  compact,
+}: {
+  project: ShowcaseProject;
+  current: boolean;
+  compact: boolean;
+}) {
   return (
     <a
       href={project.href ?? project.sourceHref}
       aria-current={current ? "true" : undefined}
-      className="grid gap-0.5 rounded-md px-2 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-muted aria-[current=true]:bg-muted"
+      className={cn(
+        "grid gap-0.5 rounded-md px-2 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-muted aria-[current=true]:bg-muted",
+        compact && "max-sm:min-h-10 max-sm:content-center",
+      )}
     >
       <span className="text-sm font-medium">{project.name}</span>
-      <span className="text-xs leading-5 text-muted-foreground">{project.summary}</span>
+      <span className={cn("text-xs leading-5 text-muted-foreground", compact && "max-sm:hidden")}>
+        {project.summary}
+      </span>
     </a>
   );
 }
@@ -98,26 +113,48 @@ function ProjectLink({ project, current }: { project: ShowcaseProject; current: 
 export type ShowcaseDirectoryProps = React.ComponentPropsWithoutRef<"div"> & {
   projects: readonly ShowcaseProject[];
   currentId?: string;
+  /** On phones, lists the names only, two per row. */
+  compact?: boolean;
 };
 
 /** Lists a project family grouped by topic. */
 export function ShowcaseDirectory({
   projects,
   currentId,
+  compact = false,
   className,
   ...props
 }: ShowcaseDirectoryProps) {
   return (
     <div
       data-slot="showcase-directory"
-      className={cn("grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-4", className)}
+      className={cn(
+        "grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-4",
+        compact && "max-sm:grid-cols-2 max-sm:gap-x-2 max-sm:gap-y-0",
+        className,
+      )}
       {...props}
     >
       {groupByTopic(projects).map(([topic, entries]) => (
-        <section key={topic} className="grid content-start gap-1">
-          <h3 className="px-2 text-xs font-medium text-muted-foreground">{topic}</h3>
+        <section
+          key={topic}
+          className={cn("grid content-start gap-1", compact && "max-sm:contents")}
+        >
+          <h3
+            className={cn(
+              "px-2 text-xs font-medium text-muted-foreground",
+              compact && "max-sm:sr-only",
+            )}
+          >
+            {topic}
+          </h3>
           {entries.map((project) => (
-            <ProjectLink key={project.id} project={project} current={project.id === currentId} />
+            <ProjectLink
+              key={project.id}
+              project={project}
+              current={project.id === currentId}
+              compact={compact}
+            />
           ))}
         </section>
       ))}
@@ -178,7 +215,7 @@ function ShowcaseNav({
       data-slot="showcase-nav"
       data-more-before={hidden.before || undefined}
       data-more-after={hidden.after || undefined}
-      className="order-last flex w-full min-w-0 scroll-px-10 gap-1 overflow-x-auto data-more-after:mask-r-from-85% data-more-before:mask-l-from-85% md:order-none md:w-auto md:flex-1"
+      className="order-last col-span-2 flex min-w-0 scroll-px-10 gap-1 overflow-x-auto data-more-after:mask-r-from-85% data-more-before:mask-l-from-85% md:order-none md:flex-1"
     >
       {items.map((item) => (
         <LinkComponent
@@ -227,19 +264,19 @@ export function ShowcaseShell({
         Skip to content
       </a>
       <header className="border-b border-border">
-        <div className="mx-auto flex w-full max-w-[90rem] flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 md:px-6">
+        <div className="mx-auto grid w-full max-w-[90rem] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 px-4 py-1 md:flex md:gap-x-4 md:px-6 md:py-2">
           <LinkComponent
             href={homeHref ?? current.href ?? current.sourceHref}
-            className="flex min-h-10 items-center rounded-md font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="flex min-h-10 min-w-0 items-center rounded-md font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            {current.name}
+            <span className="truncate">{current.name}</span>
           </LinkComponent>
           {nav.length > 0 ? (
             <ShowcaseNav label={current.name} items={nav} linkComponent={LinkComponent} />
           ) : null}
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex items-center md:gap-2">
             <Popover>
-              <PopoverTrigger className="flex min-h-10 items-center gap-1 rounded-md px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-muted">
+              <PopoverTrigger className="flex min-h-10 items-center gap-1 rounded-md px-2 md:px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-muted">
                 {familyLabel}
                 <ChevronDownIcon aria-hidden="true" className="size-4" />
               </PopoverTrigger>
@@ -258,12 +295,12 @@ export function ShowcaseShell({
             </Popover>
             <a
               href={current.sourceHref}
-              className="flex min-h-10 items-center gap-1 rounded-md px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-muted"
+              className="flex min-h-10 items-center gap-1 rounded-md px-2 md:px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-muted"
             >
               Source
-              <ExternalLinkIcon aria-hidden="true" className="size-3.5" />
+              <ExternalLinkIcon aria-hidden="true" className="size-3.5 max-md:hidden" />
             </a>
-            <ThemeModeSwitch mode={theme} onModeChange={applyTheme} />
+            <ThemeModeSwitch mode={theme} onModeChange={applyTheme} className="max-md:ml-1" />
           </div>
         </div>
       </header>
@@ -271,7 +308,7 @@ export function ShowcaseShell({
         {children}
       </div>
       <footer className="border-t border-border">
-        <div className="mx-auto grid w-full max-w-[90rem] gap-8 px-4 py-8 md:px-6">
+        <div className="mx-auto grid w-full max-w-[90rem] gap-8 px-4 py-8 max-sm:gap-6 max-sm:py-6 md:px-6">
           {builtWith.length > 0 ? (
             <section className="grid gap-2">
               <h2 className="px-2 text-sm font-semibold">Built with</h2>
@@ -294,9 +331,9 @@ export function ShowcaseShell({
               </ul>
             </section>
           ) : null}
-          <section className="grid gap-3">
+          <section className="grid gap-3 max-sm:gap-1">
             <h2 className="px-2 text-sm font-semibold">{familyLabel}</h2>
-            <ShowcaseDirectory projects={projects} currentId={currentId} />
+            <ShowcaseDirectory projects={projects} currentId={currentId} compact />
           </section>
         </div>
       </footer>

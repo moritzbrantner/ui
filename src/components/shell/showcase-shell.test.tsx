@@ -116,6 +116,14 @@ describe("showcase shell", () => {
     expect(metadata.title).toEqual({ default: "3D Lab", template: "%s · 3D Lab" });
     expect(metadata.metadataBase?.href).toBe("https://moritzbrantner.github.io/3d-lab/");
     expect(metadata.openGraph.siteName).toBe("3D Lab");
+    expect(metadata.openGraph.images?.[0]).toMatchObject({
+      url: "https://moritzbrantner.github.io/ui/previews/3d-lab.png",
+      width: 1200,
+      height: 630,
+    });
+    expect(metadata.twitter.card).toBe("summary_large_image");
+    const withoutPreview = labCatalog.map((lab) => ({ ...lab, previewHref: undefined }));
+    expect(showcaseMetadata(withoutPreview, "3d-lab").twitter).toEqual({ card: "summary" });
     const svg = decodeURIComponent(metadata.icons.icon.url.replace("data:image/svg+xml,", ""));
     const icon = new DOMParser().parseFromString(svg, "image/svg+xml");
     expect(icon.querySelector("text")?.textContent).toBe("3D");
