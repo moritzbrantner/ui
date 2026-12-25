@@ -459,7 +459,7 @@ describe("@moritzbrantner/ui package-contract", () => {
     const baseStyles = readFileSync("base.css", "utf8");
     const defaultStyles = readFileSync("styles.css", "utf8");
     const themeScopesStyles = readFileSync("theme-scopes.css", "utf8");
-    const componentSources = readFileSync("component-sources.css", "utf8");
+    const componentScan = readFileSync("component-scan.css", "utf8");
 
     expect(packageJson.name).toBe("@moritzbrantner/ui");
     expect(packageJson.private).toBe(false);
@@ -472,6 +472,7 @@ describe("@moritzbrantner/ui package-contract", () => {
         "styles.css",
         "base.css",
         "component-sources.css",
+        "component-scan.css",
         "theme-scopes.css",
         "zleek",
         "bobba",
@@ -487,6 +488,9 @@ describe("@moritzbrantner/ui package-contract", () => {
     expect(packageJson.exports["./base.css"]).toBe("./base.css");
     expect(packageJson.exports["./styles.css"]).toBe("./styles.css");
     expect(packageJson.exports["./component-sources.css"]).toBe("./component-sources.css");
+    // Relative paths there would resolve against an app that inlines the import, as Vite does.
+    expect(readFileSync("component-sources.css", "utf8")).not.toMatch(/["']\.\.?\//);
+    expect(packageJson.exports["./component-scan.css"]).toBe("./component-scan.css");
     expect(packageJson.exports["./theme-scopes.css"]).toBe("./theme-scopes.css");
     expect(packageJson.exports["./zleek/styles.css"]).toBe("./zleek/styles.css");
     expect(packageJson.exports["./bobba/styles.css"]).toBe("./bobba/styles.css");
@@ -579,7 +583,7 @@ describe("@moritzbrantner/ui package-contract", () => {
     expect(baseStyles).not.toMatch(/@source\s+/);
     expect(defaultStyles).not.toMatch(/@source\s+/);
     expect(themeScopesStyles).not.toMatch(/@source\s+/);
-    expect(componentSources).toMatch(/@source\s+/);
+    expect(componentScan).toMatch(/@source\s+/);
 
     for (const themeName of [
       "zleek",

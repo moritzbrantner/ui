@@ -151,6 +151,11 @@ function verifyPackageMetadata() {
   );
   expectArrayIncludes(
     packageJson.files,
+    "component-scan.css",
+    "package files must include component-scan.css",
+  );
+  expectArrayIncludes(
+    packageJson.files,
     "theme-scopes.css",
     "package files must include theme-scopes.css",
   );
@@ -270,6 +275,11 @@ function verifyPackageMetadata() {
     "component source stylesheet must be exported",
   );
   expectEqual(
+    packageJson.exports["./component-scan.css"],
+    "./component-scan.css",
+    "component-sources.css loads component-scan.css through its package path",
+  );
+  expectEqual(
     packageJson.exports["./theme-scopes.css"],
     "./theme-scopes.css",
     "scoped theme stylesheet must be exported",
@@ -281,7 +291,7 @@ function verifyCssSourceTopology() {
     base: readFileSync(path.join(packageRoot, "base.css"), "utf8"),
     styles: readFileSync(path.join(packageRoot, "styles.css"), "utf8"),
     themeScopes: readFileSync(path.join(packageRoot, "theme-scopes.css"), "utf8"),
-    componentSources: readFileSync(path.join(packageRoot, "component-sources.css"), "utf8"),
+    componentScan: readFileSync(path.join(packageRoot, "component-scan.css"), "utf8"),
   };
 
   for (const [relativeFile, source] of [
@@ -294,8 +304,8 @@ function verifyCssSourceTopology() {
     }
   }
 
-  if (!/@source\s+/.test(cssSources.componentSources)) {
-    errors.push("component-sources.css must declare Tailwind @source");
+  if (!/@source\s+/.test(cssSources.componentScan)) {
+    errors.push("component-scan.css must declare Tailwind @source");
   }
 
   for (const themeName of [

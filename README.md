@@ -169,6 +169,13 @@ import "@moritzbrantner/ui/atlas/styles.css";
 import "@moritzbrantner/ui/component-sources.css";
 ```
 
+The same imports work from a CSS file, under Next.js and under Vite with `@tailwindcss/vite` or `@tailwindcss/postcss`:
+
+```css
+@import "@moritzbrantner/ui/atlas/styles.css";
+@import "@moritzbrantner/ui/component-sources.css";
+```
+
 Theme-only consumers can omit `component-sources.css`:
 
 ```ts
