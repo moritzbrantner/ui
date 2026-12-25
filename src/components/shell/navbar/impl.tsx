@@ -66,7 +66,7 @@ const variantConfig = {
     chrome: "flex-col gap-2",
     brand: "w-full px-3",
     groups: "w-full gap-1",
-    trigger: "min-h-12 flex-col px-2 py-1.5 text-xs",
+    trigger: "min-h-11 gap-1 px-2 text-xs",
     panel: "origin-top overflow-y-auto rounded-xl p-2",
     list: "grid gap-2",
   },
@@ -265,9 +265,14 @@ export function Navbar({
     variant === "auto" ? (isMobile ? "mobile" : "web") : variant;
   const config = variantConfig[resolvedVariant];
   const shouldCollapseMobileGroups = resolvedVariant === "mobile" && groups.length > 3;
+  // One group fits beside the brand; two or three get a row of their own.
+  const isSingleMobileRow = resolvedVariant === "mobile" && groups.length <= 1;
+  // Three labels in a phone row need the width more than their icons.
+  const showGroupIcons = resolvedVariant !== "mobile" || groups.length < 3;
   const groupListClassName = cn(
     config.groups,
-    resolvedVariant === "mobile" ? (shouldCollapseMobileGroups ? "grid" : "grid") : undefined,
+    resolvedVariant === "mobile" ? "grid" : undefined,
+    isSingleMobileRow ? "w-auto shrink-0" : undefined,
   );
   const groupListStyle: React.CSSProperties | undefined =
     resolvedVariant === "mobile" && !shouldCollapseMobileGroups
@@ -740,6 +745,11 @@ export function Navbar({
     </button>
   ) : null;
 
+  const mobileActions =
+    resolvedVariant === "mobile" && renderedActions ? (
+      <NavbarMobileActionsMenu>{renderedActions}</NavbarMobileActionsMenu>
+    ) : null;
+
   return (
     <>
       <div
@@ -760,13 +770,23 @@ export function Navbar({
           )}
           {...props}
         >
-          <div className={cn("flex min-w-0", config.chrome)}>
-            <div className={cn("flex min-w-0 items-center gap-2", config.brand)}>
+          <div
+            className={cn(
+              "flex min-w-0",
+              config.chrome,
+              isSingleMobileRow && "flex-row items-center",
+            )}
+          >
+            <div
+              className={cn(
+                "flex min-w-0 items-center gap-2",
+                config.brand,
+                isSingleMobileRow && "w-auto flex-1 pr-0",
+              )}
+            >
               <div className="min-w-0 flex-1 truncate text-sm font-semibold">{brand}</div>
               {mobileMenuTrigger}
-              {resolvedVariant === "mobile" && renderedActions ? (
-                <NavbarMobileActionsMenu>{renderedActions}</NavbarMobileActionsMenu>
-              ) : null}
+              {isSingleMobileRow ? null : mobileActions}
             </div>
 
             {!shouldCollapseMobileGroups ? (
@@ -806,7 +826,7 @@ export function Navbar({
                       {isOpen ? (
                         <span className="absolute inset-0 -z-10 rounded-md bg-primary" />
                       ) : null}
-                      {group.icon ? (
+                      {group.icon && showGroupIcons ? (
                         <span className="shrink-0 text-current">{group.icon}</span>
                       ) : null}
                       <span className="min-w-0 truncate">{group.label}</span>
@@ -823,6 +843,7 @@ export function Navbar({
             ) : null}
 
             {resolvedVariant !== "mobile" ? renderedActions : null}
+            {isSingleMobileRow ? mobileActions : null}
           </div>
         </nav>
       </div>

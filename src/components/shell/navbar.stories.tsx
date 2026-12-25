@@ -290,6 +290,16 @@ export const Mobile: Story = {
   },
 };
 
+export const MobileSingleGroup: Story = {
+  args: {
+    variant: "mobile",
+    brand: "Historical Source Atlas",
+    groups: [{ id: "explore", label: "Explore", items: navigationGroups[1].items }],
+    defaultOpenGroupId: null,
+    actionSlot: <NavbarActions languageSwitcher themeModeSwitch />,
+  },
+};
+
 export const MobileManyGroups: Story = {
   args: {
     variant: "mobile",
