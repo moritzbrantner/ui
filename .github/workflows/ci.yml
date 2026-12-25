@@ -13,6 +13,8 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# The jobs run side by side: none uses another's output.
+# `cache_bun: false`: restoring the 730 MB cache takes 15 to 25 seconds, a plain install less.
 jobs:
   findings:
     name: Deterministic Findings
@@ -31,6 +33,7 @@ jobs:
     uses: moritzbrantner/reusable-workflows/.github/workflows/fast-validation.yml@458c85c1a58cac26a5ab978e12ab8e9a27d4e0ee # workflow-standard-v1.2
     with:
       bun_version: latest
+      cache_bun: false
       format_command: bun run format:check
       lint_command: bun run lint
       typecheck_command: bun run check-types
@@ -38,6 +41,7 @@ jobs:
       unit_test_command: bun run test:unit
       timeout_minutes: 30
 
+  # `test:coverage` is not run here: under Bun it is `test:unit` again, which Fast Validation runs.
   integration-validation:
     name: Integration Validation
     permissions:
@@ -46,24 +50,24 @@ jobs:
     uses: moritzbrantner/reusable-workflows/.github/workflows/integration-validation.yml@458c85c1a58cac26a5ab978e12ab8e9a27d4e0ee # workflow-standard-v1.2
     with:
       bun_version: latest
-      integration_command: bun run test:coverage
+      cache_bun: false
       package_check_command: bun run build && bun run test:package && bun run verify:consumer && bun run verify:git-install && bun run pack:dry
       timeout_minutes: 45
 
   storybook-validation:
     name: Storybook Validation
-    needs:
-      - fast-validation
     permissions:
       contents: read
       packages: read
     uses: moritzbrantner/reusable-workflows/.github/workflows/storybook-validation.yml@458c85c1a58cac26a5ab978e12ab8e9a27d4e0ee # workflow-standard-v1.2
     with:
       bun_version: latest
+      cache_bun: false
       pre_command: bunx playwright install chromium
       storybook_build_command: bun run build-storybook
       storybook_test_command: bun run test:storybook
-      visual_command: bun run verify:consumer:editor && bun run test:visual && bun run test:mobile-usability
+      # `test:visual` runs every spec in visual/, the mobile usability audit included.
+      visual_command: bun run verify:consumer:editor && bun run test:visual
       timeout_minutes: 60
       artifact_paths: |
         storybook-static
@@ -72,16 +76,13 @@ jobs:
 
   performance-validation:
     name: Performance Validation
-    needs:
-      - fast-validation
-      - integration-validation
-      - storybook-validation
     permissions:
       contents: read
       packages: read
     uses: moritzbrantner/reusable-workflows/.github/workflows/performance-validation.yml@458c85c1a58cac26a5ab978e12ab8e9a27d4e0ee # workflow-standard-v1.2
     with:
       bun_version: latest
+      cache_bun: false
       pre_command: bunx playwright install chromium
       build_command: bun run build
       unlighthouse_command: bun run test:unlighthouse
