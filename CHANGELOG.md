@@ -16,6 +16,11 @@
 
 ### Minor Changes
 
+- `ShowcaseShell` on phones: the header is one row plus the page row, and the footer lists the projects by name in two columns (`ShowcaseDirectory` has a `compact` prop for this).
+- `showcaseMetadata` adds a link preview image when the project has a `previewHref`. Every lab in `labCatalog` has one.
+- `Navbar` on phones: a single group sits beside the brand in one row, and the arrow of each group stays beside its label. With three groups, their icons are hidden.
+- `NativeSelect` is 40px high on touch devices.
+- `component-sources.css` can be imported from CSS under Vite with `@tailwindcss/postcss`. Its relative paths moved to `component-scan.css`, which it loads; apps do not import that file.
 - `ShowcaseShell`: on narrow screens the page row opens at the current page and fades where more pages follow, focus rings are visible, and the directory keeps a margin on phones. `showcaseMetadata` (`./server`) gives a site its tab title, tab icon and link preview. `labCatalog` links to the published Compiler, Agent and Test labs.
 - Add `ShowcaseShell`, `ShowcaseDirectory`, `useShowcaseTheme` and `labCatalog` to `./shell`. They give the public project sites one header, directory and theme. `labCatalog` and `showcaseThemeScript` are also available from `./server`. See [project sites](./docs/project-sites.md).
 - The glass shine sweep on buttons, cards, page headers, surfaces and toasts is now a `transform`-animated `::after` layer instead of an animated `background-position`, so hover and open states composite instead of repainting (Zleek's measured interaction cost was dominated by the old sweep). These hosts now get `position: relative`, `isolation: isolate` and `overflow: clip`, so content overflowing a button or page header is clipped. Overlays, alerts, toolbars, navbars, action bars and dropzones keep the `background-position` sweep. Pulse and Pop buttons, interactive cards and toasts show no shine, as before.

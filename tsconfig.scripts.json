@@ -5,5 +5,6 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["scripts/**/*.ts", "unlighthouse.config.ts"]
+  "include": ["scripts/**/*.ts", "unlighthouse.config.ts"],
+  "exclude": ["scripts/generate-showcase-previews.ts"]
 }

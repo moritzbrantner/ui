@@ -33,6 +33,7 @@ const generatedArtifactFiles = [
   "base.css",
   "styles.css",
   "component-sources.css",
+  "component-scan.css",
   "theme-scopes.css",
   ...themeStylesheets,
 ];
@@ -424,11 +425,11 @@ function verifyCssSourceTopology() {
     }
   }
 
-  const componentSources = readFileSync(path.join(packageRoot, "component-sources.css"), "utf8");
+  const componentScan = readFileSync(path.join(packageRoot, "component-scan.css"), "utf8");
 
   for (const directive of componentSourceDirectives) {
-    if (!componentSources.includes(directive)) {
-      errors.push(`component-sources.css must include ${directive}`);
+    if (!componentScan.includes(directive)) {
+      errors.push(`component-scan.css must include ${directive}`);
     }
   }
 }

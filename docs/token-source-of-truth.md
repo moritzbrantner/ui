@@ -6,7 +6,7 @@ Run `bun run generate:tokens` after changing token metadata. The generator updat
 
 - `styles.css`
 - `base.css`
-- `component-sources.css`
+- `component-sources.css` and `component-scan.css`, which it loads
 - theme CSS files under `zleek/`, `bobba/`, `atlas/`, `studio/`, `paper/`, `scholia/`, `pop/`, and `pulse/`
 - `theme-scopes.css`
 - `docs/tokens.md`

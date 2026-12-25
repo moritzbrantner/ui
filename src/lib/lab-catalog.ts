@@ -10,6 +10,8 @@ function lab(id: string, name: string, topic: string, summary: string): Showcase
     summary,
     sourceHref: `https://github.com/moritzbrantner/${id}`,
     href: site(id),
+    // Drawn by scripts/generate-showcase-previews.ts when this repository's site is built.
+    previewHref: `${site("ui")}previews/${id}.png`,
   };
 }
 

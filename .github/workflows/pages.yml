@@ -28,7 +28,7 @@ jobs:
       bun_version: latest
       cache_bun: true
       use_environment_v1: false
-      setup_command: bun install --frozen-lockfile
+      setup_command: bun install --frozen-lockfile && bunx playwright install chromium
       build_command: STORYBOOK_PAGES_BUILD_ID=${{ github.sha }} bun run build-storybook:pages
       artifact_paths: storybook-static
       reuse_across_runs: true

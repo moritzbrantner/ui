@@ -453,6 +453,7 @@ const requiredPackageFiles = [
   "base.css",
   "styles.css",
   "component-sources.css",
+  "component-scan.css",
   "theme-scopes.css",
   "bobba/styles.css",
   "zleek/styles.css",

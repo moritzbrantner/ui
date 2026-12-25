@@ -12,6 +12,7 @@
     }
   },
   "include": [
+    "scripts/generate-showcase-previews.ts",
     "src/**/*.ts",
     "src/**/*.tsx",
     "examples/editor-reference/**/*.tsx",

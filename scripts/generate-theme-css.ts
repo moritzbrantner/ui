@@ -41,6 +41,7 @@ const cssFiles = {
   base: "base.css",
   styles: "styles.css",
   componentSources: "component-sources.css",
+  componentScan: "component-scan.css",
   themeScopes: "theme-scopes.css",
   docs: "docs/tokens.md",
   bobba: "bobba/styles.css",
@@ -73,6 +74,7 @@ const generatedFiles = new Map<string, string>([
   [cssFiles.base, generateBaseStyles()],
   [cssFiles.styles, generateDefaultStyles()],
   [cssFiles.componentSources, generateComponentSources()],
+  [cssFiles.componentScan, generateComponentScan()],
   [cssFiles.themeScopes, generateThemeScopes()],
   [cssFiles.docs, generateTokenDocs()],
   [cssFiles.bobba, generateThemeStyles("bobba")],
@@ -132,11 +134,23 @@ function generateBaseStyles(): string {
   ].join("\n");
 }
 
+/**
+ * Vite inlines a CSS `@import` before Tailwind runs, so relative paths in this file would resolve
+ * against the importing app. The package path resolves from both places.
+ */
 function generateComponentSources(): string {
   return [
     generatedHeader,
     '@import "tailwindcss/utilities.css" layer(utilities) source(none);',
-    '@reference "./base.css";',
+    '@reference "@moritzbrantner/ui/component-scan.css";',
+  ].join("\n");
+}
+
+/** Tailwind itself loads this file, so its relative paths stay inside the package. */
+function generateComponentScan(): string {
+  return [
+    generatedHeader,
+    '@import "./base.css";',
     "",
     '@source "./dist/**/*.{js,mjs}";',
     '@source "./src/**/*.{ts,tsx}";',

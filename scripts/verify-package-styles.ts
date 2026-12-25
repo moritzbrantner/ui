@@ -30,6 +30,7 @@ for (const packageDir of packageDirs) {
   const packageName = packageJson.name ?? path.relative(rootDir, packageDir) ?? packageDir;
   const stylesPath = path.join(packageDir, "styles.css");
   const componentSourcesPath = path.join(packageDir, "component-sources.css");
+  const componentScanPath = path.join(packageDir, "component-scan.css");
   const files = Array.isArray(packageJson.files) ? packageJson.files : [];
   const sideEffects = Array.isArray(packageJson.sideEffects) ? packageJson.sideEffects : [];
   const stylesExport = packageJson.exports?.["./styles.css"];
@@ -75,8 +76,11 @@ for (const packageDir of packageDirs) {
 
   if (!existsSync(componentSourcesPath)) {
     errors.push(`${packageName}: missing required component-sources.css export target`);
-  } else if (!/@source\s+/.test(readFileSync(componentSourcesPath, "utf8"))) {
-    errors.push(`${packageName}: component-sources.css must declare at least one Tailwind @source`);
+  } else if (
+    !existsSync(componentScanPath) ||
+    !/@source\s+/.test(readFileSync(componentScanPath, "utf8"))
+  ) {
+    errors.push(`${packageName}: component-scan.css must declare at least one Tailwind @source`);
   }
 
   if (existsSync(baseStylesPath)) {
