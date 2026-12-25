@@ -11,6 +11,11 @@ const config: StorybookConfig = {
   stories: ["../src/**/*.stories.@(ts|tsx)"],
   staticDirs: ["./public"],
   addons: ["@storybook/addon-docs", "@storybook/addon-a11y", "@storybook/addon-vitest"],
+  features: {
+    // The visual checks run against a development build: only there do interactions in play
+    // functions flush React updates (`act`), as they do on the dev server.
+    developmentModeForBuild: process.env.UI_STORYBOOK_DEVELOPMENT === "1",
+  },
   core: {
     builder: "@storybook/builder-vite",
   },
