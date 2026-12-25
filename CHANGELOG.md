@@ -12,6 +12,7 @@
   - **Gantt task bars without a `taskRenderer`:** "Discovery 40%, Apr 1 to Apr 10".
   - **AccountMenu trigger:** "AL Open account menu", the avatar text followed by the label.
   - **Calendar day buttons:** the visible day number and events, followed by react-day-picker's full date label.
+- `SelectContent` closes without an exit animation. Radix Select 2.3 and later keep the closed list mounted while one plays, which left the rest of the page `aria-hidden` and focus trapped in the list.
 
 ### Minor Changes
 
