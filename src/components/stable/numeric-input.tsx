@@ -61,6 +61,8 @@ function NumericInput({
   readOnly,
   className,
   inputClassName,
+  // The decimal keypad of an iPhone has no minus key.
+  inputMode = min !== undefined && min >= 0 ? "decimal" : "text",
   onFocus,
   onBlur,
   onKeyDown,
@@ -128,7 +130,7 @@ function NumericInput({
         form={form}
         type="text"
         role="spinbutton"
-        inputMode="decimal"
+        inputMode={inputMode}
         disabled={disabled}
         readOnly={readOnly}
         value={currentDraft?.text ?? displayValue}
