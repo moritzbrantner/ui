@@ -24,11 +24,11 @@
 
 ### Minor Changes
 
-- `Table` has `stackOnNarrow`: where the table has less than 42rem of width, each row becomes a block instead of scrolling sideways. Give the row name `<TableHead scope="row">` and every other cell a `data-label` with its column title.
+- `Table` has `stackOnNarrow`: on screens narrower than 48rem each row becomes a block instead of scrolling sideways. Give the row name `<TableHead scope="row">` and every other cell a `data-label` with its column title.
 - `ShowcaseShell` on phones: the header is one row plus the page row, and the footer lists the projects by name in two columns (`ShowcaseDirectory` has a `compact` prop for this) and the "Built with" links by name, side by side.
 - `showcaseMetadata` adds a link preview image when the project has a `previewHref`. Every lab in `labCatalog` has one.
 - `Navbar` on phones: a single group sits beside the brand in one row, and the arrow of each group stays beside its label. With three groups, their icons are hidden.
-- `NativeSelect` and `NumericInput` are 40px high on touch devices.
+- `Input`, `SelectTrigger`, `NativeSelect`, `InputGroup` and `NumericInput` have one height: the theme's `--ui-input-height`, at least 36px, and at least 40px on touch devices.
 - `component-sources.css` can be imported from CSS under Vite with `@tailwindcss/postcss`. Its relative paths moved to `component-scan.css`, which it loads; apps do not import that file.
 - `ShowcaseShell`: on narrow screens the page row opens at the current page and fades where more pages follow, focus rings are visible, and the directory keeps a margin on phones. `showcaseMetadata` (`./server`) gives a site its tab title, tab icon and link preview. `labCatalog` links to the published Compiler, Agent and Test labs.
 - Add `ShowcaseShell`, `ShowcaseDirectory`, `useShowcaseTheme` and `labCatalog` to `./shell`. They give the public project sites one header, directory and theme. `labCatalog` and `showcaseThemeScript` are also available from `./server`. See [project sites](./docs/project-sites.md).

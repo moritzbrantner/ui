@@ -123,10 +123,7 @@ function NumericInput({
   }
 
   return (
-    <InputGroup
-      data-slot="numeric-input"
-      className={cn("min-w-0 pointer-coarse:min-h-10", className)}
-    >
+    <InputGroup data-slot="numeric-input" className={className}>
       <InputGroupInput
         {...props}
         name={undefined}
@@ -143,7 +140,7 @@ function NumericInput({
         aria-valuetext={
           currentValue === null ? undefined : `${currentValue}${unit ? ` ${unit}` : ""}`
         }
-        className={cn("tabular-nums pointer-coarse:min-h-10", inputClassName)}
+        className={cn("tabular-nums", inputClassName)}
         onFocus={(event) => {
           setFocused(true);
           onFocus?.(event);
