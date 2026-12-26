@@ -21,6 +21,7 @@
 - Apps that import a theme and `component-sources.css` get the rounded corners of the Studio and Zleek themes, and the short slide of opening menus, popovers and sheets. `--spacing` and the `--radius-sm` to `--radius-4xl` variables were missing from their CSS. Remove local definitions of `--radius-md` and `--radius-xl`.
 - Studio theme: titles of dialogs, sheets, popovers, cards and alerts use the same sans-serif font as page titles. Before, they were serif.
 - A quick tap on an arrow key in a `RadioGroup` selects the next option. Before, the focus could move without selecting.
+- `Kbd` is readable in tooltips and on the highlighted item of a menu or list. Before, it took the background color of the page in a tooltip and the text color of the highlighted item in a menu.
 
 ### Minor Changes
 

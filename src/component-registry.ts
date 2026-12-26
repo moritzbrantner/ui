@@ -468,7 +468,10 @@ const componentRegistry = [
     tier: "stable",
     rootExport: true,
     publicSubpath: "@moritzbrantner/ui/components/stable/kbd",
-    storyFiles: ["src/components/stable/primitive-actions.stories.tsx"],
+    storyFiles: [
+      "src/components/stable/kbd.stories.tsx",
+      "src/components/stable/primitive-actions.stories.tsx",
+    ],
     testFiles: ["src/components/stable/stable-contract.test.tsx"],
     status: "stable",
     reason: "Reusable primitive or low-level control with stable support.",

@@ -256,6 +256,8 @@ function verifyTokenContrast() {
     ["--glass-reduced-card", "--glass-reduced-input"],
     ["--glass-reduced-popover", "--glass-reduced-input"],
   ] as const;
+  // `Kbd` keeps its own chip on every surface, also on the highlighted item of a menu.
+  const kbdSurfaces = ["--background", "--card", "--popover", "--accent"] as const;
 
   for (const themeName of builtInThemeNames) {
     for (const mode of ["light", "dark"] as const) {
@@ -286,6 +288,18 @@ function verifyTokenContrast() {
         });
       }
 
+      for (const surfaceToken of kbdSurfaces) {
+        verifyContrastPair({
+          backgroundToken: "--muted",
+          foregroundToken: "--muted-foreground",
+          minimumRatio: 4.5,
+          mode,
+          surfaceToken,
+          themeName,
+          tokens,
+        });
+      }
+
       // `--accent` fills neutral buttons and menu items under the pointer; red means destructive.
       const accent = parseOklch(tokens["--accent"]);
       const destructive = parseOklch(tokens["--destructive"]);
@@ -302,6 +316,7 @@ function verifyContrastPair({
   foregroundToken,
   minimumRatio,
   mode,
+  surfaceToken = "--background",
   themeName,
   tokens,
 }: {
@@ -309,19 +324,22 @@ function verifyContrastPair({
   foregroundToken: string;
   minimumRatio: number;
   mode: "light" | "dark";
+  /** What a translucent background sits on. */
+  surfaceToken?: string;
   themeName: string;
   tokens: Record<string, string>;
 }) {
   const page = parseOklch(tokens["--background"]);
+  const surface = parseOklch(tokens[surfaceToken]);
   const background = parseOklch(tokens[backgroundToken]);
   const foreground = parseOklch(tokens[foregroundToken]);
 
-  if (!page || !background || !foreground) {
+  if (!page || !surface || !background || !foreground) {
     return;
   }
 
   // Translucent surfaces are measured as they appear on the page background.
-  const surfaceColor = composite(background, toSrgb(page));
+  const surfaceColor = composite(background, composite(surface, toSrgb(page)));
   const ratio = contrastRatio(
     relativeLuminance(surfaceColor),
     relativeLuminance(composite(foreground, surfaceColor)),
@@ -329,7 +347,7 @@ function verifyContrastPair({
 
   if (ratio < minimumRatio) {
     errors.push(
-      `${themeName}/${mode}: ${foregroundToken} on ${backgroundToken} contrast ${ratio.toFixed(
+      `${themeName}/${mode}: ${foregroundToken} on ${backgroundToken} over ${surfaceToken} contrast ${ratio.toFixed(
         2,
       )} is below ${minimumRatio}`,
     );
