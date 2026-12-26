@@ -5,14 +5,46 @@ import { RadioGroup as RadioGroupPrimitive } from "radix-ui";
 
 import { cn } from "../../lib/cn";
 
+const arrowKeys = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);
+
+/**
+ * Radix moves the focus one task after an arrow key goes down, and selects the focused item only
+ * while the key is still down. A tap that ends before that task would move the focus alone.
+ */
+function selectAfterQuickTap(event: React.KeyboardEvent<HTMLElement>) {
+  if (!arrowKeys.has(event.key)) return;
+  const group = event.currentTarget;
+  const pressed = event.target;
+  const page = group.ownerDocument;
+  let released = false;
+  const onRelease = () => {
+    released = true;
+  };
+  page.addEventListener("keyup", onRelease, { capture: true, once: true });
+  // Queued after the task that moves the focus.
+  setTimeout(() => {
+    page.removeEventListener("keyup", onRelease, { capture: true });
+    const focused = page.activeElement;
+    if (!released || focused === pressed || !group.contains(focused)) return;
+    if (focused instanceof HTMLElement && focused.matches("[role=radio][aria-checked=false]")) {
+      focused.click();
+    }
+  });
+}
+
 function RadioGroup({
   className,
+  onKeyDown,
   ...props
 }: React.ComponentProps<typeof RadioGroupPrimitive.Root>) {
   return (
     <RadioGroupPrimitive.Root
       data-slot="radio-group"
       className={cn("grid w-full gap-2", className)}
+      onKeyDown={(event) => {
+        onKeyDown?.(event);
+        selectAfterQuickTap(event);
+      }}
       {...props}
     />
   );

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import * as React from "react";
 import { act } from "react";
 import { beforeAll, describe, expect, test, vi } from "vitest";
@@ -109,6 +109,26 @@ describe("stable form controls", () => {
     expect(onCheckedChange).toHaveBeenCalledWith(true);
     expect(onSwitchChange).toHaveBeenCalledWith(true);
     expect(onRadioChange).toHaveBeenCalledWith("compact");
+  });
+
+  test("selects the next radio button when an arrow key is released before the focus moves", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <RadioGroup aria-label="Density" defaultValue="compact" onValueChange={onValueChange}>
+        <RadioGroupItem value="compact" aria-label="Compact" />
+        <RadioGroupItem value="comfortable" aria-label="Comfortable" />
+      </RadioGroup>,
+    );
+    const compact = screen.getByRole("radio", { name: "Compact" });
+    const comfortable = screen.getByRole("radio", { name: "Comfortable" });
+
+    compact.focus();
+    fireEvent.keyDown(compact, { key: "ArrowDown" });
+    fireEvent.keyUp(compact, { key: "ArrowDown" });
+
+    await waitFor(() => expect(comfortable.getAttribute("aria-checked")).toBe("true"));
+    expect(document.activeElement).toBe(comfortable);
+    expect(onValueChange.mock.calls).toEqual([["comfortable"]]);
   });
 
   test("uses Radix data-state selectors for checked form-control styling", () => {
