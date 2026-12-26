@@ -1,1 +1,1 @@
-"use client";import{a,b}from"../../chunk-5YQ6SP53.js";import"../../chunk-QU4ARI72.js";import"../../chunk-YBZICC4T.js";import"../../chunk-OSOFZ5NO.js";export{a as AnnotationCanvas,b as AnnotationCanvasToolbar};
+"use client";import{a,b}from"../../chunk-DEVBTY7P.js";import"../../chunk-J2N7N2RT.js";import"../../chunk-GK7CV6LV.js";import"../../chunk-OSOFZ5NO.js";export{a as AnnotationCanvas,b as AnnotationCanvasToolbar};

@@ -1,1 +1,1 @@
-"use client";import{a,b}from"../../chunk-4MXAEVXH.js";import"../../chunk-BV3PQEDR.js";import"../../chunk-WGK6WYI4.js";import"../../chunk-OSOFZ5NO.js";export{b as LanguageSwitcher,a as defaultLanguageSwitcherLanguages};
+"use client";import{a,b}from"../../chunk-LH5TUWRM.js";import"../../chunk-BV3PQEDR.js";import"../../chunk-WGK6WYI4.js";import"../../chunk-OSOFZ5NO.js";export{b as LanguageSwitcher,a as defaultLanguageSwitcherLanguages};
