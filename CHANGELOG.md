@@ -18,6 +18,7 @@
 - `Surface` and the default `PageShell` clip with `overflow: clip` instead of `overflow: hidden`. They are no longer scroll containers, so `position: sticky` works inside them.
 - The open list of a `Select` takes the accessible name of its trigger. Pass `aria-label` or `aria-labelledby` to `SelectContent` to name it differently.
 - Studio theme: `--accent` is violet instead of coral, so neutral buttons and menu items no longer turn red under the pointer. Coral stays in `--editor-layer`, `--editor-playhead` and `--chart-2`.
+- Apps that import a theme and `component-sources.css` get the rounded corners of the Studio and Zleek themes, and the short slide of opening menus, popovers and sheets. `--spacing` and the `--radius-sm` to `--radius-4xl` variables were missing from their CSS. Remove local definitions of `--radius-md` and `--radius-xl`.
 - A quick tap on an arrow key in a `RadioGroup` selects the next option. Before, the focus could move without selecting.
 
 ### Minor Changes
