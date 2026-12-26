@@ -24,6 +24,7 @@
 
 ### Minor Changes
 
+- `Table` has `stackOnNarrow`: where the table has less than 42rem of width, each row becomes a block instead of scrolling sideways. Give the row name `<TableHead scope="row">` and every other cell a `data-label` with its column title.
 - `ShowcaseShell` on phones: the header is one row plus the page row, and the footer lists the projects by name in two columns (`ShowcaseDirectory` has a `compact` prop for this) and the "Built with" links by name, side by side.
 - `showcaseMetadata` adds a link preview image when the project has a `previewHref`. Every lab in `labCatalog` has one.
 - `Navbar` on phones: a single group sits beside the brand in one row, and the arrow of each group stays beside its label. With three groups, their icons are hidden.

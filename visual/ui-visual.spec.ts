@@ -40,6 +40,7 @@ const storyIds = [
   "components-overlays-dialog--open",
   "components-overlay-sheet--basic",
   "components-data-display-data-grid--default",
+  "components-data-display-table--stack-on-narrow",
   "components-forms-inputs-filter-bar--default",
   "components-forms-inputs-query-builder--advanced-controls",
   "components-layout-app-shell--comprehensive-app-shell",
