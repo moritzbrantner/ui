@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { SearchIcon } from "lucide-react";
+import { expect, screen } from "storybook/test";
 
 import { Badge } from "./badge";
 import {
@@ -157,3 +158,29 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Overview: Story = {};
+
+/** The accessibility check of this story audits the open list. */
+export const OpenSelect: Story = {
+  parameters: {
+    // Radix hides the page behind the open list and keeps focus inside the list.
+    a11y: { config: { rules: [{ id: "aria-hidden-focus", enabled: false }] } },
+  },
+  render: () => (
+    <div className="grid w-64 gap-2">
+      <Label htmlFor="release-channel">Release channel</Label>
+      <Select defaultValue="preview">
+        <SelectTrigger id="release-channel" className="w-full">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="preview">Preview</SelectItem>
+          <SelectItem value="stable">Stable</SelectItem>
+        </SelectContent>
+      </Select>
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("combobox", { name: "Release channel" }));
+    await expect(await screen.findByRole("listbox", { name: "Release channel" })).toBeVisible();
+  },
+};

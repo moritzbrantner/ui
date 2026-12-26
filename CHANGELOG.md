@@ -16,6 +16,7 @@
 - Outlines of text fields, selects, checkboxes, radio buttons and unchecked switches reach 3:1 contrast in every theme, light and dark. Before, they were as low as 1.2:1. The `--input` and `--glass-reduced-input` tokens changed for this, and component fills that tint with `bg-input` use half the opacity they had. An app with its own `bg-input/30` fill needs `bg-input/15` for the same look.
 - `NumericInput` shows phones the full keyboard when `min` is missing or below zero, because the decimal keypad of an iPhone has no minus key. With `min` at zero or above it keeps the decimal keypad. The caller can now set `inputMode`.
 - `Surface` and the default `PageShell` clip with `overflow: clip` instead of `overflow: hidden`. They are no longer scroll containers, so `position: sticky` works inside them.
+- The open list of a `Select` takes the accessible name of its trigger. Pass `aria-label` or `aria-labelledby` to `SelectContent` to name it differently.
 
 ### Minor Changes
 

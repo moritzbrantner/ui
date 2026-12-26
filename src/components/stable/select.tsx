@@ -175,13 +175,45 @@ function SelectTrigger({
   );
 }
 
+type ListboxName = Pick<React.AriaAttributes, "aria-label" | "aria-labelledby">;
+
+/** The name of the trigger that opened the listbox: its ARIA name, or else the text of its label. */
+function readTriggerName(listbox: HTMLElement): ListboxName | undefined {
+  const triggers = listbox.ownerDocument.querySelectorAll<HTMLButtonElement>(
+    "button[role=combobox][aria-controls]",
+  );
+  const trigger = Array.from(triggers).find(
+    (element) => element.getAttribute("aria-controls") === listbox.id,
+  );
+  if (!trigger) return undefined;
+  const labelledBy = trigger.getAttribute("aria-labelledby");
+  if (labelledBy) return { "aria-labelledby": labelledBy };
+  const label =
+    trigger.getAttribute("aria-label") ??
+    Array.from(trigger.labels, (element) => element.textContent.trim()).join(" ");
+  return label ? { "aria-label": label } : undefined;
+}
+
 function SelectContent({
   className,
   children,
   position = "item-aligned",
   align = "center",
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Content>) {
+  const [triggerName, setTriggerName] = React.useState<ListboxName>();
+  // Radix leaves the listbox without a name. The viewport mounts inside it each time it opens.
+  const nameListbox = React.useCallback((viewport: HTMLDivElement | null) => {
+    const listbox = viewport?.closest<HTMLElement>("[role=listbox]");
+    if (listbox) setTriggerName(readTriggerName(listbox));
+  }, []);
+  const name =
+    ariaLabel || ariaLabelledBy
+      ? { "aria-label": ariaLabel, "aria-labelledby": ariaLabelledBy }
+      : triggerName;
+
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Content
@@ -198,10 +230,12 @@ function SelectContent({
         )}
         position={position}
         align={align}
+        {...name}
         {...props}
       >
         <SelectScrollUpButton />
         <SelectPrimitive.Viewport
+          ref={nameListbox}
           data-position={position}
           className={cn(
             "data-[position=popper]:h-(--radix-select-trigger-height) data-[position=popper]:w-full data-[position=popper]:min-w-(--radix-select-trigger-width)",

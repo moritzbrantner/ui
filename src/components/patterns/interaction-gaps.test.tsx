@@ -90,7 +90,8 @@ describe("@moritzbrantner/ui primitive interaction gaps", () => {
       </Select>,
     );
 
-    fireEvent.click(await screen.findByRole("option", { name: "Beta" }));
+    expect(await screen.findByRole("listbox", { name: "Package status" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("option", { name: "Beta" }));
 
     expect(onValueChange).toHaveBeenCalledWith("beta");
   });
