@@ -322,7 +322,7 @@ function MotionTabsTrigger({ className, value, children, ...props }: MotionTabsT
         <motion.span
           data-slot="motion-tabs-indicator"
           aria-hidden="true"
-          className="absolute inset-0 -z-10 rounded-[inherit] bg-background shadow-sm dark:border dark:border-input dark:bg-input/30"
+          className="absolute inset-0 -z-10 rounded-[inherit] bg-background shadow-sm dark:border dark:border-input/50 dark:bg-input/15"
           layoutId={context.indicatorId}
           transition={context.recipe.indicator.transition}
         />

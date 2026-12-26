@@ -204,30 +204,36 @@ export const SurfaceVariants: Story = {
 
 export const StickyActionBar: Story = {
   render: () => (
-    <PageShell background="none" maxWidth="default">
-      <Surface>
+    <PageShell maxWidth="default">
+      <Surface aria-label="Release settings" className="pb-0">
         <SurfaceHeader>
           <SurfaceTitle>Release settings</SurfaceTitle>
           <SurfaceDescription>
             Sticky actions remain available after a long form or review panel.
           </SurfaceDescription>
         </SurfaceHeader>
-        <SurfaceContent className="mt-4 grid gap-3">
+        <SurfaceContent className="my-4 grid gap-3">
           {["Package metadata", "Visual review", "Compatibility notes"].map((item) => (
-            <div key={item} className="border border-border/60 bg-muted/25 p-3">
+            <div key={item} className="min-h-screen border border-border/60 bg-muted/25 p-3">
               {item}
             </div>
           ))}
         </SurfaceContent>
-        <SurfaceFooter>
-          <ActionBar sticky className="w-full">
-            <Button variant="outline">Cancel</Button>
-            <Button>Save changes</Button>
-          </ActionBar>
-        </SurfaceFooter>
+        <ActionBar sticky>
+          <Button variant="outline">Cancel</Button>
+          <Button>Save changes</Button>
+        </ActionBar>
       </Surface>
     </PageShell>
   ),
+  play: async ({ canvas, canvasElement }) => {
+    const view = canvasElement.ownerDocument.defaultView ?? window;
+    const surface = canvas.getByRole("region", { name: "Release settings" });
+    await expect(surface.getBoundingClientRect().bottom).toBeGreaterThan(view.innerHeight);
+    await expect(
+      canvas.getByRole("button", { name: "Save changes" }).getBoundingClientRect().bottom,
+    ).toBeLessThanOrEqual(view.innerHeight);
+  },
 };
 
 export const ComprehensiveAppShell: Story = {

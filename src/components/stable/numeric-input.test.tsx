@@ -58,6 +58,21 @@ describe("NumericInput", () => {
     },
   );
 
+  test("offers a keyboard with a minus key unless the value cannot be negative", () => {
+    render(
+      <>
+        <NumericInput aria-label="Offset" />
+        <NumericInput aria-label="Velocity" min={-4} max={4} />
+        <NumericInput aria-label="Opacity" min={0} max={1} />
+        <NumericInput aria-label="Count" min={0} inputMode="numeric" />
+      </>,
+    );
+    const modes = ["Offset", "Velocity", "Opacity", "Count"].map((name) =>
+      screen.getByRole("spinbutton", { name }).getAttribute("inputmode"),
+    );
+    expect(modes).toEqual(["text", "text", "decimal", "numeric"]);
+  });
+
   test("commits bounded drafts explicitly and cancels them without fabricated edits", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();

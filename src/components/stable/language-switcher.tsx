@@ -187,7 +187,7 @@ function LanguageSwitcher({
           data-open={menuOpen ? true : undefined}
           disabled={disabled || !firstAvailableLanguage}
           className={cn(
-            "group/language-switcher inline-flex h-10 w-14 shrink-0 items-center justify-center gap-1 rounded-md border border-border bg-background text-foreground shadow-[0_10px_24px_-18px_rgb(15_23_42_/_0.42)] transition-[background-color,border-color,box-shadow,transform] duration-150 outline-none hover:-translate-y-[1px] hover:border-primary/35 hover:bg-accent/45 hover:shadow-[0_16px_30px_-20px_rgb(15_23_42_/_0.5)] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 data-[open=true]:border-primary/45 data-[open=true]:bg-accent data-[open=true]:shadow-[0_16px_30px_-20px_rgb(15_23_42_/_0.5)] dark:bg-input/30 dark:hover:bg-input/50",
+            "group/language-switcher inline-flex h-10 w-14 shrink-0 items-center justify-center gap-1 rounded-md border border-border bg-background text-foreground shadow-[0_10px_24px_-18px_rgb(15_23_42_/_0.42)] transition-[background-color,border-color,box-shadow,transform] duration-150 outline-none hover:-translate-y-[1px] hover:border-primary/35 hover:bg-accent/45 hover:shadow-[0_16px_30px_-20px_rgb(15_23_42_/_0.5)] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 data-[open=true]:border-primary/45 data-[open=true]:bg-accent data-[open=true]:shadow-[0_16px_30px_-20px_rgb(15_23_42_/_0.5)] dark:bg-input/15 dark:hover:bg-input/25",
             className,
           )}
         >

@@ -61,6 +61,8 @@ function NumericInput({
   readOnly,
   className,
   inputClassName,
+  // The decimal keypad of an iPhone has no minus key.
+  inputMode = min !== undefined && min >= 0 ? "decimal" : "text",
   onFocus,
   onBlur,
   onKeyDown,
@@ -121,14 +123,17 @@ function NumericInput({
   }
 
   return (
-    <InputGroup data-slot="numeric-input" className={cn("min-w-0", className)}>
+    <InputGroup
+      data-slot="numeric-input"
+      className={cn("min-w-0 pointer-coarse:min-h-10", className)}
+    >
       <InputGroupInput
         {...props}
         name={undefined}
         form={form}
         type="text"
         role="spinbutton"
-        inputMode="decimal"
+        inputMode={inputMode}
         disabled={disabled}
         readOnly={readOnly}
         value={currentDraft?.text ?? displayValue}
@@ -138,7 +143,7 @@ function NumericInput({
         aria-valuetext={
           currentValue === null ? undefined : `${currentValue}${unit ? ` ${unit}` : ""}`
         }
-        className={cn("tabular-nums", inputClassName)}
+        className={cn("tabular-nums pointer-coarse:min-h-10", inputClassName)}
         onFocus={(event) => {
           setFocused(true);
           onFocus?.(event);

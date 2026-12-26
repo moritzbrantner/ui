@@ -162,7 +162,7 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "flex w-fit min-h-9 items-center justify-between gap-[var(--ui-control-gap)] rounded-[var(--ui-input-radius,var(--ui-radius-control))] border border-input bg-transparent py-2 pr-2 pl-[var(--ui-input-padding-x,var(--ui-control-padding-x-sm))] text-sm whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-[var(--ui-focus-ring-width)] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-[var(--ui-focus-ring-width)] aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground data-[size=default]:h-[var(--ui-input-height,var(--ui-control-height-md))] data-[size=sm]:h-9 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-[var(--ui-control-gap)] dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "flex w-fit min-h-9 items-center justify-between gap-[var(--ui-control-gap)] rounded-[var(--ui-input-radius,var(--ui-radius-control))] border border-input bg-transparent py-2 pr-2 pl-[var(--ui-input-padding-x,var(--ui-control-padding-x-sm))] text-sm whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-[var(--ui-focus-ring-width)] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-[var(--ui-focus-ring-width)] aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground data-[size=default]:h-[var(--ui-input-height,var(--ui-control-height-md))] data-[size=sm]:h-9 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-[var(--ui-control-gap)] dark:bg-input/15 dark:hover:bg-input/25 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}
@@ -175,13 +175,45 @@ function SelectTrigger({
   );
 }
 
+type ListboxName = Pick<React.AriaAttributes, "aria-label" | "aria-labelledby">;
+
+/** The name of the trigger that opened the listbox: its ARIA name, or else the text of its label. */
+function readTriggerName(listbox: HTMLElement): ListboxName | undefined {
+  const triggers = listbox.ownerDocument.querySelectorAll<HTMLButtonElement>(
+    "button[role=combobox][aria-controls]",
+  );
+  const trigger = Array.from(triggers).find(
+    (element) => element.getAttribute("aria-controls") === listbox.id,
+  );
+  if (!trigger) return undefined;
+  const labelledBy = trigger.getAttribute("aria-labelledby");
+  if (labelledBy) return { "aria-labelledby": labelledBy };
+  const label =
+    trigger.getAttribute("aria-label") ??
+    Array.from(trigger.labels, (element) => element.textContent.trim()).join(" ");
+  return label ? { "aria-label": label } : undefined;
+}
+
 function SelectContent({
   className,
   children,
   position = "item-aligned",
   align = "center",
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Content>) {
+  const [triggerName, setTriggerName] = React.useState<ListboxName>();
+  // Radix leaves the listbox without a name. The viewport mounts inside it each time it opens.
+  const nameListbox = React.useCallback((viewport: HTMLDivElement | null) => {
+    const listbox = viewport?.closest<HTMLElement>("[role=listbox]");
+    if (listbox) setTriggerName(readTriggerName(listbox));
+  }, []);
+  const name =
+    ariaLabel || ariaLabelledBy
+      ? { "aria-label": ariaLabel, "aria-labelledby": ariaLabelledBy }
+      : triggerName;
+
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Content
@@ -198,10 +230,12 @@ function SelectContent({
         )}
         position={position}
         align={align}
+        {...name}
         {...props}
       >
         <SelectScrollUpButton />
         <SelectPrimitive.Viewport
+          ref={nameListbox}
           data-position={position}
           className={cn(
             "data-[position=popper]:h-(--radix-select-trigger-height) data-[position=popper]:w-full data-[position=popper]:min-w-(--radix-select-trigger-width)",

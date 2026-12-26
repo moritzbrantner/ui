@@ -8,7 +8,7 @@ const pageShellVariants = cva("min-h-screen bg-background text-foreground", {
   variants: {
     background: {
       default:
-        "relative overflow-hidden [background-image:radial-gradient(circle_at_15%_18%,color-mix(in_oklch,var(--primary)_16%,transparent)_0%,transparent_30%),radial-gradient(circle_at_84%_10%,color-mix(in_oklch,var(--chart-2)_14%,transparent)_0%,transparent_26%)]",
+        "relative min-w-0 overflow-clip [background-image:radial-gradient(circle_at_15%_18%,color-mix(in_oklch,var(--primary)_16%,transparent)_0%,transparent_30%),radial-gradient(circle_at_84%_10%,color-mix(in_oklch,var(--chart-2)_14%,transparent)_0%,transparent_26%)]",
       muted: "bg-muted/30",
       none: "bg-transparent",
     },
@@ -141,8 +141,10 @@ function PageContent({ className, ...props }: React.ComponentProps<"main">) {
   return <main data-slot="page-content" className={cn("grid gap-6", className)} {...props} />;
 }
 
+// Clips without becoming a scroll container, so sticky content inside keeps working. The zero
+// minimum sizes let the surface still shrink in a grid or flex layout, as a scroll container would.
 const surfaceVariants = cva(
-  "group/surface relative isolate overflow-hidden rounded-[var(--ui-radius-surface)] border text-sm shadow-[var(--ui-shadow-surface)]",
+  "group/surface relative isolate min-h-0 min-w-0 overflow-clip rounded-[var(--ui-radius-surface)] border text-sm shadow-[var(--ui-shadow-surface)]",
   {
     variants: {
       variant: {

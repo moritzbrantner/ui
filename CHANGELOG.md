@@ -13,13 +13,19 @@
   - **AccountMenu trigger:** "AL Open account menu", the avatar text followed by the label.
   - **Calendar day buttons:** the visible day number and events, followed by react-day-picker's full date label.
 - `SelectContent` closes without an exit animation. Radix Select 2.3 and later keep the closed list mounted while one plays, which left the rest of the page `aria-hidden` and focus trapped in the list.
+- Outlines of text fields, selects, checkboxes, radio buttons and unchecked switches reach 3:1 contrast in every theme, light and dark. Before, they were as low as 1.2:1. The `--input` and `--glass-reduced-input` tokens changed for this, and component fills that tint with `bg-input` use half the opacity they had. An app with its own `bg-input/30` fill needs `bg-input/15` for the same look.
+- `NumericInput` shows phones the full keyboard when `min` is missing or below zero, because the decimal keypad of an iPhone has no minus key. With `min` at zero or above it keeps the decimal keypad. The caller can now set `inputMode`.
+- `Surface` and the default `PageShell` clip with `overflow: clip` instead of `overflow: hidden`. They are no longer scroll containers, so `position: sticky` works inside them.
+- The open list of a `Select` takes the accessible name of its trigger. Pass `aria-label` or `aria-labelledby` to `SelectContent` to name it differently.
+- Studio theme: `--accent` is violet instead of coral, so neutral buttons and menu items no longer turn red under the pointer. Coral stays in `--editor-layer`, `--editor-playhead` and `--chart-2`.
+- A quick tap on an arrow key in a `RadioGroup` selects the next option. Before, the focus could move without selecting.
 
 ### Minor Changes
 
-- `ShowcaseShell` on phones: the header is one row plus the page row, and the footer lists the projects by name in two columns (`ShowcaseDirectory` has a `compact` prop for this).
+- `ShowcaseShell` on phones: the header is one row plus the page row, and the footer lists the projects by name in two columns (`ShowcaseDirectory` has a `compact` prop for this) and the "Built with" links by name, side by side.
 - `showcaseMetadata` adds a link preview image when the project has a `previewHref`. Every lab in `labCatalog` has one.
 - `Navbar` on phones: a single group sits beside the brand in one row, and the arrow of each group stays beside its label. With three groups, their icons are hidden.
-- `NativeSelect` is 40px high on touch devices.
+- `NativeSelect` and `NumericInput` are 40px high on touch devices.
 - `component-sources.css` can be imported from CSS under Vite with `@tailwindcss/postcss`. Its relative paths moved to `component-scan.css`, which it loads; apps do not import that file.
 - `ShowcaseShell`: on narrow screens the page row opens at the current page and fades where more pages follow, focus rings are visible, and the directory keeps a margin on phones. `showcaseMetadata` (`./server`) gives a site its tab title, tab icon and link preview. `labCatalog` links to the published Compiler, Agent and Test labs.
 - Add `ShowcaseShell`, `ShowcaseDirectory`, `useShowcaseTheme` and `labCatalog` to `./shell`. They give the public project sites one header, directory and theme. `labCatalog` and `showcaseThemeScript` are also available from `./server`. See [project sites](./docs/project-sites.md).

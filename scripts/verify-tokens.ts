@@ -247,6 +247,15 @@ function verifyTokenContrast() {
     ["--card", "--ring"],
     ["--popover", "--ring"],
   ] as const;
+  // The outline is all that identifies an empty checkbox, radio button or text field (WCAG 1.4.11).
+  const controlBoundaryPairs = [
+    ["--background", "--input"],
+    ["--card", "--input"],
+    ["--popover", "--input"],
+    ["--muted", "--input"],
+    ["--glass-reduced-card", "--glass-reduced-input"],
+    ["--glass-reduced-popover", "--glass-reduced-input"],
+  ] as const;
 
   for (const themeName of builtInThemeNames) {
     for (const mode of ["light", "dark"] as const) {
@@ -263,7 +272,10 @@ function verifyTokenContrast() {
         });
       }
 
-      for (const [backgroundToken, foregroundToken] of focusContrastPairs) {
+      for (const [backgroundToken, foregroundToken] of [
+        ...focusContrastPairs,
+        ...controlBoundaryPairs,
+      ]) {
         verifyContrastPair({
           backgroundToken,
           foregroundToken,
@@ -272,6 +284,14 @@ function verifyTokenContrast() {
           themeName,
           tokens,
         });
+      }
+
+      // `--accent` fills neutral buttons and menu items under the pointer; red means destructive.
+      const accent = parseOklch(tokens["--accent"]);
+      const destructive = parseOklch(tokens["--destructive"]);
+
+      if (accent && destructive && Math.abs(accent.h - destructive.h) < 20) {
+        errors.push(`${themeName}/${mode}: --accent has the hue of --destructive`);
       }
     }
   }
@@ -292,14 +312,20 @@ function verifyContrastPair({
   themeName: string;
   tokens: Record<string, string>;
 }) {
-  const background = parseOpaqueOklch(tokens[backgroundToken]);
-  const foreground = parseOpaqueOklch(tokens[foregroundToken]);
+  const page = parseOklch(tokens["--background"]);
+  const background = parseOklch(tokens[backgroundToken]);
+  const foreground = parseOklch(tokens[foregroundToken]);
 
-  if (!background || !foreground) {
+  if (!page || !background || !foreground) {
     return;
   }
 
-  const ratio = contrastRatio(relativeLuminance(background), relativeLuminance(foreground));
+  // Translucent surfaces are measured as they appear on the page background.
+  const surfaceColor = composite(background, toSrgb(page));
+  const ratio = contrastRatio(
+    relativeLuminance(surfaceColor),
+    relativeLuminance(composite(foreground, surfaceColor)),
+  );
 
   if (ratio < minimumRatio) {
     errors.push(
@@ -310,7 +336,10 @@ function verifyContrastPair({
   }
 }
 
-function parseOpaqueOklch(value: string | undefined): { l: number; c: number; h: number } | null {
+type OklchColor = { l: number; c: number; h: number; alpha: number };
+type SrgbColor = readonly [red: number, green: number, blue: number];
+
+function parseOklch(value: string | undefined): OklchColor | null {
   if (!value) {
     return null;
   }
@@ -322,11 +351,7 @@ function parseOpaqueOklch(value: string | undefined): { l: number; c: number; h:
     return null;
   }
 
-  const alpha = match[4]?.trim();
-
-  if (alpha && alpha !== "1" && alpha !== "100%") {
-    return null;
-  }
+  const alpha = match[4]?.trim() ?? "1";
 
   const lightness = match[1].endsWith("%")
     ? Number.parseFloat(match[1]) / 100
@@ -336,10 +361,11 @@ function parseOpaqueOklch(value: string | undefined): { l: number; c: number; h:
     l: lightness,
     c: Number.parseFloat(match[2]),
     h: Number.parseFloat(match[3]),
+    alpha: alpha.endsWith("%") ? Number.parseFloat(alpha) / 100 : Number.parseFloat(alpha),
   };
 }
 
-function relativeLuminance(color: { l: number; c: number; h: number }): number {
+function toSrgb(color: OklchColor): SrgbColor {
   const hueRadians = (color.h * Math.PI) / 180;
   const a = color.c * Math.cos(hueRadians);
   const b = color.c * Math.sin(hueRadians);
@@ -359,7 +385,27 @@ function relativeLuminance(color: { l: number; c: number; h: number }): number {
     -0.0041960863 * longLinear - 0.7034186147 * mediumLinear + 1.707614701 * shortLinear,
   );
 
-  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+  return [encodeSrgb(red), encodeSrgb(green), encodeSrgb(blue)];
+}
+
+function composite(color: OklchColor, backdrop: SrgbColor): SrgbColor {
+  const [red, green, blue] = toSrgb(color);
+  const blend = (channel: number, below: number) =>
+    channel * color.alpha + below * (1 - color.alpha);
+
+  return [blend(red, backdrop[0]), blend(green, backdrop[1]), blend(blue, backdrop[2])];
+}
+
+function encodeSrgb(channel: number): number {
+  return channel <= 0.0031308 ? 12.92 * channel : 1.055 * channel ** (1 / 2.4) - 0.055;
+}
+
+function decodeSrgb(channel: number): number {
+  return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+}
+
+function relativeLuminance([red, green, blue]: SrgbColor): number {
+  return 0.2126 * decodeSrgb(red) + 0.7152 * decodeSrgb(green) + 0.0722 * decodeSrgb(blue);
 }
 
 function contrastRatio(left: number, right: number): number {

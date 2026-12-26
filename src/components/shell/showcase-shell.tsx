@@ -310,18 +310,19 @@ export function ShowcaseShell({
       <footer className="border-t border-border">
         <div className="mx-auto grid w-full max-w-[90rem] gap-8 px-4 py-8 max-sm:gap-6 max-sm:py-6 md:px-6">
           {builtWith.length > 0 ? (
-            <section className="grid gap-2">
+            <section className="grid gap-2 max-sm:gap-1">
               <h2 className="px-2 text-sm font-semibold">Built with</h2>
-              <ul className="grid gap-1 sm:grid-cols-2 lg:grid-cols-4">
+              {/* On phones, the names only, side by side. */}
+              <ul className="grid gap-1 max-sm:flex max-sm:flex-wrap max-sm:gap-0 sm:grid-cols-2 lg:grid-cols-4">
                 {builtWith.map((link) => (
-                  <li key={link.href}>
+                  <li key={`${link.label} ${link.href}`}>
                     <a
                       href={link.href}
-                      className="grid gap-0.5 rounded-md px-2 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-muted"
+                      className="grid gap-0.5 rounded-md px-2 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-muted max-sm:min-h-10 max-sm:min-w-10 max-sm:content-center"
                     >
                       <span className="text-sm font-medium">{link.label}</span>
                       {link.description ? (
-                        <span className="text-xs leading-5 text-muted-foreground">
+                        <span className="text-xs leading-5 text-muted-foreground max-sm:hidden">
                           {link.description}
                         </span>
                       ) : null}
