@@ -30,6 +30,21 @@ export const Labs: Story = {
         href: "https://github.com/moritzbrantner/ui",
         description: "Components, themes and this shell.",
       },
+      {
+        label: "rust-kernels",
+        href: "https://github.com/moritzbrantner/rust-kernels",
+        description: "Compares the replicas after each delivery.",
+      },
+      {
+        label: "charts",
+        href: "https://github.com/moritzbrantner/charts",
+        description: "The charts of the benchmarks.",
+      },
+      {
+        label: "tables",
+        href: "https://github.com/moritzbrantner/tables",
+        description: "The table of all counts.",
+      },
     ],
     children: (
       <PageShell background="none">

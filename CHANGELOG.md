@@ -20,7 +20,7 @@
 
 ### Minor Changes
 
-- `ShowcaseShell` on phones: the header is one row plus the page row, and the footer lists the projects by name in two columns (`ShowcaseDirectory` has a `compact` prop for this).
+- `ShowcaseShell` on phones: the header is one row plus the page row, and the footer lists the projects by name in two columns (`ShowcaseDirectory` has a `compact` prop for this) and the "Built with" links by name, side by side.
 - `showcaseMetadata` adds a link preview image when the project has a `previewHref`. Every lab in `labCatalog` has one.
 - `Navbar` on phones: a single group sits beside the brand in one row, and the arrow of each group stays beside its label. With three groups, their icons are hidden.
 - `NativeSelect` and `NumericInput` are 40px high on touch devices.
