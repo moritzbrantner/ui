@@ -1,4 +1,4 @@
-import { readFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -83,6 +83,7 @@ verifyCssImportTopology();
 verifyCssSourceTopology();
 verifySimpleThemeStylesheets();
 verifyTokenContrast();
+verifyForegroundTokensExist();
 
 const baseTokens = readTokens(path.join(packageRoot, "styles.css"));
 const requiredTokens = intersection(baseTokens.root, baseTokens.dark);
@@ -235,6 +236,7 @@ function verifyTokenContrast() {
     ["--primary", "--primary-foreground"],
     ["--secondary", "--secondary-foreground"],
     ["--accent", "--accent-foreground"],
+    ["--destructive", "--destructive-foreground"],
     ["--success", "--success-foreground"],
     ["--warning", "--warning-foreground"],
     ["--info", "--info-foreground"],
@@ -256,6 +258,8 @@ function verifyTokenContrast() {
     ["--glass-reduced-card", "--glass-reduced-input"],
     ["--glass-reduced-popover", "--glass-reduced-input"],
   ] as const;
+  // `Kbd` keeps its own chip on every surface, also on the highlighted item of a menu.
+  const kbdSurfaces = ["--background", "--card", "--popover", "--accent"] as const;
 
   for (const themeName of builtInThemeNames) {
     for (const mode of ["light", "dark"] as const) {
@@ -286,6 +290,32 @@ function verifyTokenContrast() {
         });
       }
 
+      for (const surfaceToken of kbdSurfaces) {
+        verifyContrastPair({
+          backgroundToken: "--muted",
+          foregroundToken: "--muted-foreground",
+          minimumRatio: 4.5,
+          mode,
+          surfaceToken,
+          themeName,
+          tokens,
+        });
+      }
+
+      // A destructive button under the pointer lets 10% of its surface through.
+      for (const surfaceToken of ["--background", "--card", "--popover"]) {
+        verifyContrastPair({
+          backgroundOpacity: 0.9,
+          backgroundToken: "--destructive",
+          foregroundToken: "--destructive-foreground",
+          minimumRatio: 4.5,
+          mode,
+          surfaceToken,
+          themeName,
+          tokens,
+        });
+      }
+
       // `--accent` fills neutral buttons and menu items under the pointer; red means destructive.
       const accent = parseOklch(tokens["--accent"]);
       const destructive = parseOklch(tokens["--destructive"]);
@@ -297,31 +327,68 @@ function verifyTokenContrast() {
   }
 }
 
+/**
+ * Tailwind writes no rule for a colour without a token, and an undefined `var()` inherits, so a
+ * misspelled or missing foreground token shows up only as text in the wrong colour.
+ */
+function verifyForegroundTokensExist() {
+  const tokenNames = new Set<string>(uiTokenNames);
+  const componentsDirectory = path.join(packageRoot, "src/components");
+
+  for (const file of readdirSync(componentsDirectory, { encoding: "utf8", recursive: true })) {
+    if (!/\.tsx?$/.test(file) || /\.(test|stories)\.tsx?$/.test(file)) {
+      continue;
+    }
+
+    const source = readFileSync(path.join(componentsDirectory, file), "utf8");
+    const uses = source.matchAll(
+      /(?:var\(--|\b(?:text|bg|border(?:-[bltrxy])?|ring|fill|stroke)-)((?:[a-z]+-)*foreground)\b/g,
+    );
+
+    for (const token of new Set([...uses].map((match) => `--${match[1]}`))) {
+      // A component may define a variable of its own, as in `[--tone-foreground:…]`.
+      if (!tokenNames.has(token) && !source.includes(`[${token}:`)) {
+        errors.push(`src/components/${file}: uses ${token}, which no theme defines`);
+      }
+    }
+  }
+}
+
 function verifyContrastPair({
+  backgroundOpacity = 1,
   backgroundToken,
   foregroundToken,
   minimumRatio,
   mode,
+  surfaceToken = "--background",
   themeName,
   tokens,
 }: {
+  /** The opacity in a class such as `bg-destructive/90`. */
+  backgroundOpacity?: number;
   backgroundToken: string;
   foregroundToken: string;
   minimumRatio: number;
   mode: "light" | "dark";
+  /** What a translucent background sits on. */
+  surfaceToken?: string;
   themeName: string;
   tokens: Record<string, string>;
 }) {
   const page = parseOklch(tokens["--background"]);
+  const surface = parseOklch(tokens[surfaceToken]);
   const background = parseOklch(tokens[backgroundToken]);
   const foreground = parseOklch(tokens[foregroundToken]);
 
-  if (!page || !background || !foreground) {
+  if (!page || !surface || !background || !foreground) {
     return;
   }
 
   // Translucent surfaces are measured as they appear on the page background.
-  const surfaceColor = composite(background, toSrgb(page));
+  const surfaceColor = composite(
+    { ...background, alpha: background.alpha * backgroundOpacity },
+    composite(surface, toSrgb(page)),
+  );
   const ratio = contrastRatio(
     relativeLuminance(surfaceColor),
     relativeLuminance(composite(foreground, surfaceColor)),
@@ -329,7 +396,7 @@ function verifyContrastPair({
 
   if (ratio < minimumRatio) {
     errors.push(
-      `${themeName}/${mode}: ${foregroundToken} on ${backgroundToken} contrast ${ratio.toFixed(
+      `${themeName}/${mode}: ${foregroundToken} on ${backgroundToken} over ${surfaceToken} contrast ${ratio.toFixed(
         2,
       )} is below ${minimumRatio}`,
     );

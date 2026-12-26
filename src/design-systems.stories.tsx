@@ -386,13 +386,14 @@ function ThemePersonalityPreview({ system }: { system: SystemProfile }) {
 
 function StatusSwatches() {
   const tokens = [
+    ["Destructive", "var(--destructive)", "var(--destructive-foreground)"],
     ["Success", "var(--success)", "var(--success-foreground)"],
     ["Warning", "var(--warning)", "var(--warning-foreground)"],
     ["Info", "var(--info)", "var(--info-foreground)"],
   ] as const;
 
   return (
-    <div className="grid grid-cols-3 gap-2">
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
       {tokens.map(([label, background, foreground]) => (
         <div
           key={label}

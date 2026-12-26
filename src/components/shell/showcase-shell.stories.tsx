@@ -88,6 +88,30 @@ export const ManyPages: Story = {
   },
 };
 
+/** Eight links with the longest names of the labs. On phones they start in two lines. */
+export const ManyBuildingBlocks: Story = {
+  args: {
+    projects: labCatalog,
+    currentId: "cloth-lab",
+    familyLabel: "Labs",
+    builtWith: [
+      "three-d-renderer",
+      "physics-engine",
+      "audio-analysis",
+      "rust-kernels",
+      "3D Lab crates",
+      "charts",
+      "tables",
+      "ui",
+    ].map((label) => ({
+      label,
+      href: `https://github.com/moritzbrantner/${label}`,
+      description: "What it contributes here.",
+    })),
+    children: <main className="p-6">Fabric</main>,
+  },
+};
+
 export const OtherFamily: Story = {
   args: {
     projects: [
