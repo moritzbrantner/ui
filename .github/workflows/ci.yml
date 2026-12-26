@@ -9,15 +9,38 @@ on:
 permissions:
   contents: read
 
+# A new push to a pull request ends the run of the one before. A run that has started on main finishes.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-# The jobs run side by side: none uses another's output.
+# The validation jobs run side by side: none uses another's output.
 # `cache_bun: false`: restoring the 730 MB cache takes 15 to 25 seconds, a plain install less.
 jobs:
+  # A merge leaves the files its pull request was just validated on; then nothing is run again on main.
+  tree:
+    name: Passed Tree
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      hit: ${{ steps.passed.outputs.hit }}
+      key: ${{ steps.passed.outputs.key }}
+      run_url: ${{ steps.passed.outputs.run_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 2
+      - id: passed
+        uses: moritzbrantner/reusable-workflows/.github/actions/passed-before@fba1176f2e1d9dcb5c0ceada4eb082bcdf04dae9
+        with:
+          mode: tree
+
   findings:
     name: Deterministic Findings
+    needs: tree
+    if: ${{ needs.tree.outputs.hit != 'true' }}
     permissions:
       contents: read
     uses: moritzbrantner/reusable-workflows/.github/workflows/coding-tooling-validation.yml@159701da0842f885d786fc8109c1de32f7dc0128
@@ -27,6 +50,8 @@ jobs:
 
   fast-validation:
     name: Fast Validation
+    needs: tree
+    if: ${{ needs.tree.outputs.hit != 'true' }}
     permissions:
       contents: read
       packages: read
@@ -44,6 +69,8 @@ jobs:
   # `test:coverage` is not run here: under Bun it is `test:unit` again, which Fast Validation runs.
   integration-validation:
     name: Integration Validation
+    needs: tree
+    if: ${{ needs.tree.outputs.hit != 'true' }}
     permissions:
       contents: read
       packages: read
@@ -56,6 +83,8 @@ jobs:
 
   storybook-validation:
     name: Storybook Validation
+    needs: tree
+    if: ${{ needs.tree.outputs.hit != 'true' }}
     permissions:
       contents: read
       packages: read
@@ -77,6 +106,8 @@ jobs:
 
   performance-validation:
     name: Performance Validation
+    needs: tree
+    if: ${{ needs.tree.outputs.hit != 'true' }}
     permissions:
       contents: read
       packages: read
@@ -102,6 +133,7 @@ jobs:
     if: ${{ always() }}
     needs:
       [
+        "tree",
         "findings",
         "fast-validation",
         "integration-validation",
@@ -110,7 +142,8 @@ jobs:
       ]
     runs-on: ubuntu-latest
     steps:
-      - uses: moritzbrantner/reusable-workflows/.github/actions/merge-ready@b0f25f241d76af2584dfc9e375084ff5c5cb97da
+      - uses: moritzbrantner/reusable-workflows/.github/actions/merge-ready@fba1176f2e1d9dcb5c0ceada4eb082bcdf04dae9
         with:
           needs: ${{ toJSON(needs) }}
           required: '["findings", "fast-validation", "integration-validation", "storybook-validation", "performance-validation"]'
+          passed-tree: tree
