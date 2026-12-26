@@ -176,6 +176,8 @@ The same imports work from a CSS file, under Next.js and under Vite with `@tailw
 @import "@moritzbrantner/ui/component-sources.css";
 ```
 
+With these two imports, `var()` in your own CSS can read the theme tokens (`var(--primary)`), `--spacing` and the `--radius-sm` to `--radius-4xl` steps. Tailwind does not write out its other theme variables, so use `var(--primary)` instead of `var(--color-primary)`. Classes such as `bg-primary` work as usual.
+
 Theme-only consumers can omit `component-sources.css`:
 
 ```ts

@@ -1,12 +1,20 @@
 import * as React from 'react';
 
 declare function TableContainer({ className, ...props }: React.ComponentProps<"div">): React.JSX.Element;
-declare function Table({ className, ...props }: React.ComponentProps<"table">): React.JSX.Element;
+declare function Table({ className, stackOnNarrow, ...props }: React.ComponentProps<"table"> & {
+    /**
+     * On screens below the `md` breakpoint, shows each row as a block instead of scrolling sideways. The
+     * row name (`<TableHead scope="row">`, or a cell without `data-label`) gets its own line. Every
+     * other cell stands below its `data-label`, two in a line. The header row is then only there for
+     * screen readers, so it must not hold controls.
+     */
+    stackOnNarrow?: boolean;
+}): React.JSX.Element;
 declare function TableHeader({ className, ...props }: React.ComponentProps<"thead">): React.JSX.Element;
 declare function TableBody({ className, ...props }: React.ComponentProps<"tbody">): React.JSX.Element;
 declare function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">): React.JSX.Element;
 declare function TableRow({ className, ...props }: React.ComponentProps<"tr">): React.JSX.Element;
-declare function TableHead({ className, ...props }: React.ComponentProps<"th">): React.JSX.Element;
+declare function TableHead({ className, scope, ...props }: React.ComponentProps<"th">): React.JSX.Element;
 declare function TableCell({ className, ...props }: React.ComponentProps<"td">): React.JSX.Element;
 declare function TableCaption({ className, ...props }: React.ComponentProps<"caption">): React.JSX.Element;
 

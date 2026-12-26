@@ -1,1 +1,1 @@
-import{a,b,c,d,e,f,g,h,i}from"../../chunk-3KIAVEOZ.js";import"../../chunk-OSOFZ5NO.js";export{b as Table,d as TableBody,i as TableCaption,h as TableCell,a as TableContainer,e as TableFooter,g as TableHead,c as TableHeader,f as TableRow};
+"use client";import{a,b,c,d,e,f,g,h,i}from"../../chunk-VYZO7BQQ.js";import"../../chunk-OSOFZ5NO.js";export{b as Table,d as TableBody,i as TableCaption,h as TableCell,a as TableContainer,e as TableFooter,g as TableHead,c as TableHeader,f as TableRow};

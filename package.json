@@ -23,7 +23,8 @@
     "scholia",
     "pop",
     "pulse",
-    "examples/editor-reference"
+    "examples/editor-reference",
+    "docs/project-sites.md"
   ],
   "type": "module",
   "sideEffects": [
