@@ -18,14 +18,17 @@
 - `Surface` and the default `PageShell` clip with `overflow: clip` instead of `overflow: hidden`. They are no longer scroll containers, so `position: sticky` works inside them.
 - The open list of a `Select` takes the accessible name of its trigger. Pass `aria-label` or `aria-labelledby` to `SelectContent` to name it differently.
 - Studio theme: `--accent` is violet instead of coral, so neutral buttons and menu items no longer turn red under the pointer. Coral stays in `--editor-layer`, `--editor-playhead` and `--chart-2`.
+- Apps that import a theme and `component-sources.css` get the rounded corners of the Studio and Zleek themes, and the short slide of opening menus, popovers and sheets. `--spacing` and the `--radius-sm` to `--radius-4xl` variables were missing from their CSS. Remove local definitions of `--radius-md` and `--radius-xl`.
+- Studio theme: titles of dialogs, sheets, popovers, cards and alerts use the same sans-serif font as page titles. Before, they were serif.
 - A quick tap on an arrow key in a `RadioGroup` selects the next option. Before, the focus could move without selecting.
 
 ### Minor Changes
 
+- `Table` has `stackOnNarrow`: on screens narrower than 48rem each row becomes a block instead of scrolling sideways. Give the row name `<TableHead scope="row">` and every other cell a `data-label` with its column title.
 - `ShowcaseShell` on phones: the header is one row plus the page row, and the footer lists the projects by name in two columns (`ShowcaseDirectory` has a `compact` prop for this) and the "Built with" links by name, side by side.
 - `showcaseMetadata` adds a link preview image when the project has a `previewHref`. Every lab in `labCatalog` has one.
 - `Navbar` on phones: a single group sits beside the brand in one row, and the arrow of each group stays beside its label. With three groups, their icons are hidden.
-- `NativeSelect` and `NumericInput` are 40px high on touch devices.
+- `Input`, `SelectTrigger`, `NativeSelect`, `InputGroup` and `NumericInput` have one height: the theme's `--ui-input-height`, at least 36px, and at least 40px on touch devices.
 - `component-sources.css` can be imported from CSS under Vite with `@tailwindcss/postcss`. Its relative paths moved to `component-scan.css`, which it loads; apps do not import that file.
 - `ShowcaseShell`: on narrow screens the page row opens at the current page and fades where more pages follow, focus rings are visible, and the directory keeps a margin on phones. `showcaseMetadata` (`./server`) gives a site its tab title, tab icon and link preview. `labCatalog` links to the published Compiler, Agent and Test labs.
 - Add `ShowcaseShell`, `ShowcaseDirectory`, `useShowcaseTheme` and `labCatalog` to `./shell`. They give the public project sites one header, directory and theme. `labCatalog` and `showcaseThemeScript` are also available from `./server`. See [project sites](./docs/project-sites.md).

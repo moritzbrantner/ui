@@ -70,6 +70,16 @@ type ThemeMotionExtraConfig = {
   flowBackground: string;
 };
 
+const radiusSteps = [
+  ["--radius-sm", "calc(var(--radius) - 4px)"],
+  ["--radius-md", "calc(var(--radius) - 2px)"],
+  ["--radius-lg", "var(--radius)"],
+  ["--radius-xl", "calc(var(--radius) + 4px)"],
+  ["--radius-2xl", "calc(var(--radius) + 8px)"],
+  ["--radius-3xl", "calc(var(--radius) + 12px)"],
+  ["--radius-4xl", "calc(var(--radius) + 16px)"],
+] as const;
+
 const generatedFiles = new Map<string, string>([
   [cssFiles.base, generateBaseStyles()],
   [cssFiles.styles, generateDefaultStyles()],
@@ -128,9 +138,29 @@ function generateBaseStyles(): string {
     "",
     generateTailwindThemeBlock(),
     "",
+    generateThemeVariables(":where(:root)", [["--spacing", "0.25rem"], ...radiusSteps]),
+    "",
     generateShadcnCompat(),
     "",
     extractBaseStaticCss(),
+  ].join("\n");
+}
+
+/**
+ * Writes out the Tailwind theme variables that shipped CSS reads with `var()`. Tailwind does not:
+ * the `@reference` in component-sources.css marks the whole theme as reference-only. The low
+ * specificity lets an app's own `@theme` values win.
+ */
+function generateThemeVariables(
+  selector: string,
+  variables: readonly (readonly [string, string])[],
+): string {
+  return [
+    "@layer theme {",
+    `  ${selector} {`,
+    ...variables.map(([name, value]) => `    ${name}: ${value};`),
+    "  }",
+    "}",
   ].join("\n");
 }
 
@@ -237,6 +267,9 @@ function generateThemeScopes(): string {
     generatedHeader,
     '@import "./base.css";',
     "",
+    // Each scope has its own `--radius`, so the steps are computed again there.
+    generateThemeVariables("[data-ui-theme]", radiusSteps),
+    "",
     ...lightBlocks.flatMap((block) => [block, ""]),
     ...darkBlocks.flatMap((block) => [block, ""]),
     ...scopedMotionExtras.flatMap((block) => [block, ""]),
@@ -302,13 +335,7 @@ function generateTailwindThemeBlock(): string {
           [`--text-ui-${role}--letter-spacing`, `var(--ui-text-${role}-tracking)`],
         ] as const;
       }),
-    ["--radius-sm", "calc(var(--radius) - 4px)"],
-    ["--radius-md", "calc(var(--radius) - 2px)"],
-    ["--radius-lg", "var(--radius)"],
-    ["--radius-xl", "calc(var(--radius) + 4px)"],
-    ["--radius-2xl", "calc(var(--radius) + 8px)"],
-    ["--radius-3xl", "calc(var(--radius) + 12px)"],
-    ["--radius-4xl", "calc(var(--radius) + 16px)"],
+    ...radiusSteps,
   ];
 
   return [
@@ -1215,7 +1242,7 @@ function generateThemeMotionExtras(
 
 function extractStaticCss(relativeFile: string): string {
   const source = readFileSync(path.join(packageRoot, relativeFile), "utf8");
-  const layerIndex = source.indexOf("@layer ");
+  const layerIndex = source.indexOf("@layer base ");
 
   if (layerIndex === -1) {
     return "";

@@ -36,4 +36,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
 Pages export their own `title` and `description`; the title becomes "Skeletons · 3D Lab". Next.js does not apply the layout's title template to `app/page.tsx`, so the home page either omits `title` or sets the whole one: `title: { absolute: "Lessons · 3D Lab" }`. A page that sets its own `openGraph` replaces the shared one, including the image.
 
+## Content security policy
+
+A site with a strict policy needs two entries for these parts:
+
+- `img-src 'self' data:`, because `showcaseMetadata` puts the tab icon into the page as a `data:` image. Without `data:` the tab has no icon and the console reports a blocked image.
+- The hash of `showcaseThemeScript` in `script-src`, because the script is inline. Without it every page opens in the theme written in the HTML and ignores the visitor's choice.
+
+## Page content
+
 Each page renders one `main`, for example `PageContent`, with its `PageHeader` inside it; the shell already provides the page banner.
