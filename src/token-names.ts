@@ -97,6 +97,7 @@ const uiTokenNames = [
   "--accent",
   "--accent-foreground",
   "--destructive",
+  "--destructive-foreground",
   "--success",
   "--success-foreground",
   "--warning",

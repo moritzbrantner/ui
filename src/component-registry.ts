@@ -868,7 +868,10 @@ const componentRegistry = [
     tier: "stable",
     rootExport: true,
     publicSubpath: "@moritzbrantner/ui/components/stable/toast",
-    storyFiles: ["src/components/stable/primitive-overlays.stories.tsx"],
+    storyFiles: [
+      "src/components/stable/primitive-overlays.stories.tsx",
+      "src/components/stable/toast.stories.tsx",
+    ],
     testFiles: ["src/components/stable/stable-contract.test.tsx"],
     status: "stable",
     reason: "Reusable primitive or low-level control with stable support.",

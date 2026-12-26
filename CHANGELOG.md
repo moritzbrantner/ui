@@ -22,6 +22,9 @@
 - Studio theme: titles of dialogs, sheets, popovers, cards and alerts use the same sans-serif font as page titles. Before, they were serif.
 - A quick tap on an arrow key in a `RadioGroup` selects the next option. Before, the focus could move without selecting.
 - `Kbd` is readable in tooltips and on the highlighted item of a menu or list. Before, it took the background color of the page in a tooltip and the text color of the highlighted item in a menu.
+- `--destructive-foreground` is defined in every theme: white in light mode, near black in dark mode. Components used it without a definition, so the badges of `MobileAppNavigation` and the name in a destructive `LiveCursor` fell back to an inherited color; that name was red on red.
+- A destructive `Toast` has a red surface, as its class names always said. Before, a theme rule gave it the surface of a card, with only a red border. An app that defined the token itself can remove it. An app that sets its own `--destructive` should check this token against it.
+- Light `--destructive` is slightly darker in Atlas, Studio and Pulse, so white text on a destructive button keeps 4.5:1 contrast under the pointer.
 
 ### Minor Changes
 

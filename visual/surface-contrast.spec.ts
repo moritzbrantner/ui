@@ -7,6 +7,18 @@ const minimumTextContrast = 4.5;
 const cases = [
   { storyId: "components-stable-kbd--surfaces", selector: '[data-slot="kbd"]', count: 10 },
   { storyId: "components-stable-kbd--in-dialog", selector: '[data-slot="kbd"]', count: 2 },
+  {
+    storyId: "components-stable-toast--destructive",
+    selector: ["title", "description", "action"]
+      .map((part) => `[data-slot="toast-${part}"]`)
+      .join(),
+    count: 3,
+  },
+  {
+    storyId: "components-collaboration-live-overlays--shared-canvas",
+    selector: '[data-slot="live-cursor"] > span',
+    count: 2,
+  },
 ] as const;
 
 for (const { storyId, selector, count } of cases) {
