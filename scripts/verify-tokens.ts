@@ -285,6 +285,14 @@ function verifyTokenContrast() {
           tokens,
         });
       }
+
+      // `--accent` fills neutral buttons and menu items under the pointer; red means destructive.
+      const accent = parseOklch(tokens["--accent"]);
+      const destructive = parseOklch(tokens["--destructive"]);
+
+      if (accent && destructive && Math.abs(accent.h - destructive.h) < 20) {
+        errors.push(`${themeName}/${mode}: --accent has the hue of --destructive`);
+      }
     }
   }
 }

@@ -17,6 +17,7 @@
 - `NumericInput` shows phones the full keyboard when `min` is missing or below zero, because the decimal keypad of an iPhone has no minus key. With `min` at zero or above it keeps the decimal keypad. The caller can now set `inputMode`.
 - `Surface` and the default `PageShell` clip with `overflow: clip` instead of `overflow: hidden`. They are no longer scroll containers, so `position: sticky` works inside them.
 - The open list of a `Select` takes the accessible name of its trigger. Pass `aria-label` or `aria-labelledby` to `SelectContent` to name it differently.
+- Studio theme: `--accent` is violet instead of coral, so neutral buttons and menu items no longer turn red under the pointer. Coral stays in `--editor-layer`, `--editor-playhead` and `--chart-2`.
 
 ### Minor Changes
 
