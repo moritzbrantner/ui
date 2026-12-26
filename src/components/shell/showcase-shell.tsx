@@ -231,6 +231,61 @@ function ShowcaseNav({
   );
 }
 
+/** Six names fit in two lines of a phone. With more, five and the "more" button do. */
+const phoneBuiltWithLimit = 6;
+const phoneBuiltWithFolded = 5;
+
+/** On phones, the names only, side by side in two lines. Wider screens show every link. */
+function BuiltWith({ links }: { links: readonly ShowcaseLink[] }) {
+  const [expanded, setExpanded] = React.useState(false);
+  const firstRevealed = React.useRef<HTMLAnchorElement>(null);
+  const shown =
+    expanded || links.length <= phoneBuiltWithLimit ? links.length : phoneBuiltWithFolded;
+
+  // The button is gone after the press, so the focus moves on to the first new link.
+  React.useEffect(() => {
+    if (expanded) firstRevealed.current?.focus();
+  }, [expanded]);
+
+  return (
+    <section data-slot="showcase-built-with" className="grid gap-2 max-sm:gap-1">
+      <h2 className="px-2 text-sm font-semibold">Built with</h2>
+      <ul className="grid gap-1 max-sm:flex max-sm:flex-wrap max-sm:gap-0 max-sm:px-0.5 sm:grid-cols-2 lg:grid-cols-4">
+        {links.map((link, index) => (
+          <li
+            key={`${link.label} ${link.href}`}
+            className={index < shown ? undefined : "max-sm:hidden"}
+          >
+            <a
+              ref={index === phoneBuiltWithFolded ? firstRevealed : undefined}
+              href={link.href}
+              className="grid gap-0.5 rounded-md px-2 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-muted max-sm:min-h-10 max-sm:min-w-10 max-sm:content-center max-sm:px-1.5"
+            >
+              <span className="text-sm font-medium">{link.label}</span>
+              {link.description ? (
+                <span className="text-xs leading-5 text-muted-foreground max-sm:hidden">
+                  {link.description}
+                </span>
+              ) : null}
+            </a>
+          </li>
+        ))}
+        {shown < links.length ? (
+          <li className="sm:hidden">
+            <button
+              type="button"
+              onClick={() => setExpanded(true)}
+              className="min-h-10 rounded-md px-1.5 text-sm text-muted-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring hover:text-foreground"
+            >
+              and {links.length - shown} more
+            </button>
+          </li>
+        ) : null}
+      </ul>
+    </section>
+  );
+}
+
 /**
  * Shared header and footer that connect the sites of one project family.
  * The page inside renders its own `main`, for example through `PageContent`.
@@ -309,29 +364,7 @@ export function ShowcaseShell({
       </div>
       <footer className="border-t border-border">
         <div className="mx-auto grid w-full max-w-[90rem] gap-8 px-4 py-8 max-sm:gap-6 max-sm:py-6 md:px-6">
-          {builtWith.length > 0 ? (
-            <section className="grid gap-2 max-sm:gap-1">
-              <h2 className="px-2 text-sm font-semibold">Built with</h2>
-              {/* On phones, the names only, side by side. */}
-              <ul className="grid gap-1 max-sm:flex max-sm:flex-wrap max-sm:gap-0 sm:grid-cols-2 lg:grid-cols-4">
-                {builtWith.map((link) => (
-                  <li key={`${link.label} ${link.href}`}>
-                    <a
-                      href={link.href}
-                      className="grid gap-0.5 rounded-md px-2 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-muted max-sm:min-h-10 max-sm:min-w-10 max-sm:content-center"
-                    >
-                      <span className="text-sm font-medium">{link.label}</span>
-                      {link.description ? (
-                        <span className="text-xs leading-5 text-muted-foreground max-sm:hidden">
-                          {link.description}
-                        </span>
-                      ) : null}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
+          {builtWith.length > 0 ? <BuiltWith links={builtWith} /> : null}
           <section className="grid gap-3 max-sm:gap-1">
             <h2 className="px-2 text-sm font-semibold">{familyLabel}</h2>
             <ShowcaseDirectory projects={projects} currentId={currentId} compact />

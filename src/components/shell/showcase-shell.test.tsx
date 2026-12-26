@@ -43,6 +43,31 @@ describe("showcase shell", () => {
     );
   });
 
+  test("folds a long list of building blocks on phones and reveals it on request", () => {
+    const links = Array.from({ length: 8 }, (_, index) => ({
+      label: `part-${index + 1}`,
+      href: `https://github.com/moritzbrantner/part-${index + 1}`,
+    }));
+    const { rerender } = render(
+      <ShowcaseShell projects={labCatalog} currentId="cloth-lab" builtWith={links} />,
+    );
+    // Wider screens show all of them, so they stay in the document.
+    expect(screen.getAllByRole("link", { name: /^part-/ })).toHaveLength(8);
+    fireEvent.click(screen.getByRole("button", { name: "and 3 more" }));
+    expect(screen.queryByRole("button", { name: /more$/ })).toBeNull();
+    expect(document.activeElement).toBe(screen.getByRole("link", { name: "part-6" }));
+
+    rerender(
+      <ShowcaseShell
+        key="six"
+        projects={labCatalog}
+        currentId="cloth-lab"
+        builtWith={links.slice(0, 6)}
+      />,
+    );
+    expect(screen.queryByRole("button", { name: /more$/ })).toBeNull();
+  });
+
   test("renders home and page links with the given component, other sites as plain links", () => {
     const Link = (props: React.ComponentProps<"a">) => <a data-router="" {...props} />;
     const { container } = render(
