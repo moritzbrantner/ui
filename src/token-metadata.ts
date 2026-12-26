@@ -1367,7 +1367,6 @@ const uiThemeTokenValues = {
   studio: {
     light: {
       ...bobbaLightTokens,
-      "--font-heading-app": 'ui-serif, Georgia, Cambria, "Times New Roman", Times, serif',
       "--radius": "0.5rem",
       "--ui-radius-control": "var(--radius-md)",
       "--ui-radius-surface": "var(--radius-xl)",
@@ -1446,7 +1445,6 @@ const uiThemeTokenValues = {
     },
     dark: {
       ...bobbaDarkTokens,
-      "--font-heading-app": 'ui-serif, Georgia, Cambria, "Times New Roman", Times, serif',
       "--radius": "0.5rem",
       "--ui-radius-control": "var(--radius-md)",
       "--ui-radius-surface": "var(--radius-xl)",
