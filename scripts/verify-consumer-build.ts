@@ -20,14 +20,15 @@ const rootBudget = {
   // Compatibility smoke test: root imports intentionally exercise the broad public surface.
   maxChunkBytes: 750 * 1024,
   maxTotalBytes: 900 * 1024,
-  maxCssBytes: 330 * 1024,
+  // 328 KB before the Studio radius and spacing variables were defined, 330.4 KB with them.
+  maxCssBytes: 340 * 1024,
 };
 const subpathBudget = {
   // Bundle-sensitive fixture: scoped theme metadata + DataGrid + Dialog is about 409 KB.
   // Keep the hard budget close enough to catch regressions while preserving current behavior.
   maxChunkBytes: 450 * 1024,
   maxTotalBytes: 465 * 1024,
-  maxCssBytes: 330 * 1024,
+  maxCssBytes: 340 * 1024,
 };
 const singleThemeBudget = {
   // Minimal React app + one theme wrapper. This catches accidental broad UI package imports.
