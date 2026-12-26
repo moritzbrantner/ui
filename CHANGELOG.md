@@ -13,6 +13,7 @@
   - **AccountMenu trigger:** "AL Open account menu", the avatar text followed by the label.
   - **Calendar day buttons:** the visible day number and events, followed by react-day-picker's full date label.
 - `SelectContent` closes without an exit animation. Radix Select 2.3 and later keep the closed list mounted while one plays, which left the rest of the page `aria-hidden` and focus trapped in the list.
+- Outlines of text fields, selects, checkboxes, radio buttons and unchecked switches reach 3:1 contrast in every theme, light and dark. Before, they were as low as 1.2:1. The `--input` and `--glass-reduced-input` tokens changed for this, and component fills that tint with `bg-input` use half the opacity they had. An app with its own `bg-input/30` fill needs `bg-input/15` for the same look.
 
 ### Minor Changes
 

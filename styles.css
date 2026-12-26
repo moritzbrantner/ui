@@ -82,7 +82,7 @@
   --glass-reduced-card: oklch(1 0 0);
   --glass-reduced-popover: oklch(1 0 0);
   --glass-reduced-border: oklch(0.88 0.008 255);
-  --glass-reduced-input: oklch(0.86 0.008 255);
+  --glass-reduced-input: oklch(0.61 0.012 255);
   --glass-saturation: 100%;
   --glass-surface-gradient: none;
   --glass-overlay-gradient: none;
@@ -113,7 +113,7 @@
   --info: oklch(0.48 0.1 235);
   --info-foreground: oklch(0.985 0 0);
   --border: oklch(0.88 0.008 255);
-  --input: oklch(0.86 0.008 255);
+  --input: oklch(0.62 0.012 255);
   --ring: oklch(0.56 0.09 252);
   --chart-1: oklch(0.52 0.16 254);
   --chart-2: oklch(0.6 0.13 178);
@@ -259,7 +259,7 @@
   --glass-reduced-card: oklch(0.21 0.01 255);
   --glass-reduced-popover: oklch(0.21 0.01 255);
   --glass-reduced-border: oklch(1 0 0 / 10%);
-  --glass-reduced-input: oklch(1 0 0 / 15%);
+  --glass-reduced-input: oklch(0.57 0.012 255);
   --glass-saturation: 100%;
   --glass-surface-gradient: none;
   --glass-overlay-gradient: none;
@@ -290,7 +290,7 @@
   --info: oklch(0.74 0.12 235);
   --info-foreground: oklch(0.14 0.018 245);
   --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
+  --input: oklch(0.55 0.012 255);
   --ring: oklch(0.72 0.08 252);
   --chart-1: oklch(0.74 0.13 254);
   --chart-2: oklch(0.76 0.12 178);
