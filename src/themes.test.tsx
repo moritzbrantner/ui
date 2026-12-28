@@ -455,6 +455,7 @@ describe("@moritzbrantner/ui theme-contract", () => {
     expect(uiTokenNames).not.toContain("--glass-background-size");
     expect(uiTokenNames).toContain("--glass-shine-duration");
     expect(uiTokenNames).toContain("--success");
+    expect(uiTokenNames).toContain("--destructive-foreground");
     expect(uiTokenNames).toContain("--success-foreground");
     expect(uiTokenNames).toContain("--warning");
     expect(uiTokenNames).toContain("--warning-foreground");

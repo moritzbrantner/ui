@@ -29,6 +29,7 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-warning: var(--warning);
@@ -344,7 +345,7 @@
     [data-slot="page-header"],
     [data-slot="card"],
     [data-slot="surface"],
-    [data-slot="toast"]
+    [data-slot="toast"]:not(.destructive)
   ) {
     background-image: var(--glass-surface-gradient) !important;
     background-repeat: no-repeat;
@@ -535,7 +536,7 @@
     [data-slot="alert"],
     [data-slot="surface"],
     [data-slot="action-bar"],
-    [data-slot="toast"],
+    [data-slot="toast"]:not(.destructive),
     [data-slot="toolbar"],
     [data-slot="dropzone"],
     [data-slot="navbar"]

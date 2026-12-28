@@ -6,15 +6,15 @@ Generated from `src/token-metadata.ts` by `bun run generate:tokens`.
 
 | Theme   | Light tokens | Dark tokens |
 | ------- | -----------: | ----------: |
-| bobba   |          236 |         236 |
-| custom  |          236 |         236 |
-| zleek   |          236 |         236 |
-| atlas   |          236 |         236 |
-| studio  |          236 |         236 |
-| paper   |          236 |         236 |
-| scholia |          236 |         236 |
-| pop     |          236 |         236 |
-| pulse   |          236 |         236 |
+| bobba   |          237 |         237 |
+| custom  |          237 |         237 |
+| zleek   |          237 |         237 |
+| atlas   |          237 |         237 |
+| studio  |          237 |         237 |
+| paper   |          237 |         237 |
+| scholia |          237 |         237 |
+| pop     |          237 |         237 |
+| pulse   |          237 |         237 |
 
 ## Tokens
 
@@ -39,6 +39,7 @@ Generated from `src/token-metadata.ts` by `bun run generate:tokens`.
 | `--accent`                               | color      | Accent surface background color.                                                                |
 | `--accent-foreground`                    | color      | Accent foreground color.                                                                        |
 | `--destructive`                          | color      | Destructive action color.                                                                       |
+| `--destructive-foreground`               | color      | Foreground color on destructive backgrounds.                                                    |
 | `--success`                              | color      | Success state color.                                                                            |
 | `--success-foreground`                   | color      | Foreground color on success backgrounds.                                                        |
 | `--warning`                              | color      | Warning state color.                                                                            |

@@ -21,11 +21,15 @@
 - Apps that import a theme and `component-sources.css` get the rounded corners of the Studio and Zleek themes, and the short slide of opening menus, popovers and sheets. `--spacing` and the `--radius-sm` to `--radius-4xl` variables were missing from their CSS. Remove local definitions of `--radius-md` and `--radius-xl`.
 - Studio theme: titles of dialogs, sheets, popovers, cards and alerts use the same sans-serif font as page titles. Before, they were serif.
 - A quick tap on an arrow key in a `RadioGroup` selects the next option. Before, the focus could move without selecting.
+- `Kbd` is readable in tooltips and on the highlighted item of a menu or list. Before, it took the background color of the page in a tooltip and the text color of the highlighted item in a menu.
+- `--destructive-foreground` is defined in every theme: white in light mode, near black in dark mode. Components used it without a definition, so the badges of `MobileAppNavigation` and the name in a destructive `LiveCursor` fell back to an inherited color; that name was red on red.
+- A destructive `Toast` has a red surface, as its class names always said. Before, a theme rule gave it the surface of a card, with only a red border. An app that defined the token itself can remove it. An app that sets its own `--destructive` should check this token against it.
+- Light `--destructive` is slightly darker in Atlas, Studio and Pulse, so white text on a destructive button keeps 4.5:1 contrast under the pointer.
 
 ### Minor Changes
 
 - `Table` has `stackOnNarrow`: on screens narrower than 48rem each row becomes a block instead of scrolling sideways. Give the row name `<TableHead scope="row">` and every other cell a `data-label` with its column title.
-- `ShowcaseShell` on phones: the header is one row plus the page row, and the footer lists the projects by name in two columns (`ShowcaseDirectory` has a `compact` prop for this) and the "Built with" links by name, side by side.
+- `ShowcaseShell` on phones: the header is one row plus the page row, and the footer lists the projects by name in two columns (`ShowcaseDirectory` has a `compact` prop for this) and the "Built with" links by name, side by side. With more than six of them, it shows five and a button for the rest.
 - `showcaseMetadata` adds a link preview image when the project has a `previewHref`. Every lab in `labCatalog` has one.
 - `Navbar` on phones: a single group sits beside the brand in one row, and the arrow of each group stays beside its label. With three groups, their icons are hidden.
 - `Input`, `SelectTrigger`, `NativeSelect`, `InputGroup` and `NumericInput` have one height: the theme's `--ui-input-height`, at least 36px, and at least 40px on touch devices.
