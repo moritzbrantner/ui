@@ -207,7 +207,6 @@
   --ui-control-gap: 0.625rem;
   --ui-table-row-height: var(--ui-space-11);
   --ui-table-cell-padding-x: var(--ui-space-3);
-  --ui-filter-control-height: var(--ui-control-height-md);
   --ui-sidebar-compact-width: 16rem;
   --ui-surface-padding-sm: 0.875rem;
   --ui-surface-padding-md: 1.125rem;
@@ -226,23 +225,11 @@
   --ui-shadow-surface: 0 8px 20px oklch(0.2 0.05 255 / 0.09);
   --ui-shadow-interactive:
     0 10px 24px oklch(0.68 0.18 195 / 0.12), 0 5px 14px oklch(0.56 0.22 325 / 0.08);
-  --ui-button-height-xs: var(--ui-control-height-xs);
-  --ui-button-height-sm: var(--ui-control-height-sm);
-  --ui-button-height-md: var(--ui-control-height-md);
-  --ui-button-height-lg: var(--ui-control-height-lg);
   --ui-button-padding-x-xs: var(--ui-space-2);
-  --ui-button-padding-x-sm: var(--ui-control-padding-x-sm);
-  --ui-button-padding-x-md: var(--ui-control-padding-x-md);
   --ui-button-padding-x-lg: 1.5rem;
   --ui-button-radius: var(--ui-radius-control);
-  --ui-input-height: var(--ui-control-height-md);
-  --ui-input-padding-x: var(--ui-control-padding-x-sm);
   --ui-input-radius: var(--ui-radius-control);
-  --ui-card-padding: var(--ui-surface-padding-md);
-  --ui-card-gap: var(--ui-surface-gap);
   --ui-card-radius: var(--ui-radius-surface);
-  --ui-overlay-padding: var(--ui-surface-padding-md);
-  --ui-overlay-gap: var(--ui-surface-gap);
   --ui-overlay-radius: var(--ui-radius-overlay);
   --ui-menu-padding: var(--ui-space-1);
   --ui-menu-item-padding-x: 0.375rem;
@@ -250,7 +237,6 @@
   --ui-menu-item-radius: var(--ui-radius-control);
   --ui-toolbar-padding-x: var(--ui-space-3);
   --ui-toolbar-padding-y: var(--ui-space-2);
-  --ui-toolbar-gap: var(--ui-control-gap);
   --ui-toolbar-min-height: 3rem;
   --ui-tabs-list-padding: 3px;
   --ui-tabs-trigger-padding-x: 0.625rem;
@@ -262,6 +248,24 @@
   --ui-theme-mode-switch-thumb-translate: 1.75rem;
   --ui-theme-mode-switch-radius: var(--ui-radius-pill);
   --ui-theme-mode-switch-thumb-radius: var(--ui-radius-pill);
+}
+
+:root,
+:where([data-ui-density]) {
+  --ui-filter-control-height: var(--ui-control-height-md);
+  --ui-button-height-xs: var(--ui-control-height-xs);
+  --ui-button-height-sm: var(--ui-control-height-sm);
+  --ui-button-height-md: var(--ui-control-height-md);
+  --ui-button-height-lg: var(--ui-control-height-lg);
+  --ui-button-padding-x-sm: var(--ui-control-padding-x-sm);
+  --ui-button-padding-x-md: var(--ui-control-padding-x-md);
+  --ui-input-height: var(--ui-control-height-md);
+  --ui-input-padding-x: var(--ui-control-padding-x-sm);
+  --ui-card-padding: var(--ui-surface-padding-md);
+  --ui-card-gap: var(--ui-surface-gap);
+  --ui-overlay-padding: var(--ui-surface-padding-md);
+  --ui-overlay-gap: var(--ui-surface-gap);
+  --ui-toolbar-gap: var(--ui-control-gap);
 }
 
 .dark {

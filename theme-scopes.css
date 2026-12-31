@@ -5352,3 +5352,174 @@
   --ui-surface-padding-md: var(--ui-space-6);
   --ui-surface-gap: var(--ui-space-5);
 }
+
+@scope ([data-ui-theme="bobba"]) to ([data-ui-theme]) {
+  [data-ui-density] {
+    --ui-filter-control-height: var(--ui-control-height-md);
+    --ui-button-height-xs: var(--ui-control-height-xs);
+    --ui-button-height-sm: var(--ui-control-height-sm);
+    --ui-button-height-md: var(--ui-control-height-md);
+    --ui-button-height-lg: var(--ui-control-height-lg);
+    --ui-button-padding-x-sm: var(--ui-control-padding-x-sm);
+    --ui-button-padding-x-md: var(--ui-control-padding-x-md);
+    --ui-input-height: var(--ui-control-height-md);
+    --ui-input-padding-x: var(--ui-control-padding-x-sm);
+    --ui-card-padding: var(--ui-surface-padding-md);
+    --ui-card-gap: var(--ui-surface-gap);
+    --ui-overlay-padding: var(--ui-surface-padding-md);
+    --ui-overlay-gap: var(--ui-space-4);
+    --ui-toolbar-gap: var(--ui-control-gap);
+  }
+}
+
+@scope ([data-ui-theme="custom"]) to ([data-ui-theme]) {
+  [data-ui-density] {
+    --ui-filter-control-height: var(--ui-control-height-md);
+    --ui-button-height-xs: var(--ui-control-height-xs);
+    --ui-button-height-sm: var(--ui-control-height-sm);
+    --ui-button-height-md: var(--ui-control-height-md);
+    --ui-button-height-lg: var(--ui-control-height-lg);
+    --ui-button-padding-x-sm: var(--ui-control-padding-x-sm);
+    --ui-button-padding-x-md: var(--ui-control-padding-x-md);
+    --ui-input-height: var(--ui-control-height-md);
+    --ui-input-padding-x: var(--ui-control-padding-x-sm);
+    --ui-card-padding: var(--ui-surface-padding-md);
+    --ui-card-gap: var(--ui-surface-gap);
+    --ui-overlay-padding: var(--ui-surface-padding-md);
+    --ui-overlay-gap: var(--ui-space-4);
+    --ui-toolbar-gap: var(--ui-control-gap);
+  }
+}
+
+@scope ([data-ui-theme="zleek"]) to ([data-ui-theme]) {
+  [data-ui-density] {
+    --ui-filter-control-height: var(--ui-control-height-md);
+    --ui-button-height-xs: var(--ui-control-height-xs);
+    --ui-button-height-sm: var(--ui-control-height-sm);
+    --ui-button-height-md: var(--ui-control-height-md);
+    --ui-button-height-lg: var(--ui-control-height-lg);
+    --ui-button-padding-x-sm: var(--ui-control-padding-x-sm);
+    --ui-button-padding-x-md: var(--ui-control-padding-x-md);
+    --ui-input-height: var(--ui-control-height-md);
+    --ui-input-padding-x: var(--ui-control-padding-x-sm);
+    --ui-card-padding: var(--ui-surface-padding-md);
+    --ui-card-gap: var(--ui-surface-gap);
+    --ui-overlay-padding: var(--ui-surface-padding-md);
+    --ui-overlay-gap: var(--ui-surface-gap);
+    --ui-toolbar-gap: var(--ui-control-gap);
+  }
+}
+
+@scope ([data-ui-theme="atlas"]) to ([data-ui-theme]) {
+  [data-ui-density] {
+    --ui-filter-control-height: 1.875rem;
+    --ui-button-height-xs: var(--ui-control-height-xs);
+    --ui-button-height-sm: var(--ui-control-height-sm);
+    --ui-button-height-md: var(--ui-control-height-md);
+    --ui-button-height-lg: var(--ui-control-height-lg);
+    --ui-button-padding-x-sm: var(--ui-control-padding-x-sm);
+    --ui-button-padding-x-md: var(--ui-control-padding-x-md);
+    --ui-input-height: var(--ui-control-height-md);
+    --ui-input-padding-x: var(--ui-control-padding-x-sm);
+    --ui-card-padding: var(--ui-surface-padding-md);
+    --ui-card-gap: var(--ui-surface-gap);
+    --ui-overlay-padding: var(--ui-surface-padding-md);
+    --ui-overlay-gap: var(--ui-surface-gap);
+    --ui-toolbar-gap: var(--ui-control-gap);
+  }
+}
+
+@scope ([data-ui-theme="studio"]) to ([data-ui-theme]) {
+  [data-ui-density] {
+    --ui-filter-control-height: var(--ui-control-height-md);
+    --ui-button-height-xs: var(--ui-control-height-xs);
+    --ui-button-height-sm: var(--ui-control-height-sm);
+    --ui-button-height-md: var(--ui-control-height-md);
+    --ui-button-height-lg: var(--ui-control-height-lg);
+    --ui-button-padding-x-sm: var(--ui-control-padding-x-sm);
+    --ui-button-padding-x-md: var(--ui-control-padding-x-md);
+    --ui-input-height: var(--ui-control-height-md);
+    --ui-input-padding-x: var(--ui-control-padding-x-sm);
+    --ui-card-padding: var(--ui-surface-padding-md);
+    --ui-card-gap: var(--ui-surface-gap);
+    --ui-overlay-padding: var(--ui-surface-padding-md);
+    --ui-overlay-gap: var(--ui-surface-gap);
+    --ui-toolbar-gap: var(--ui-control-gap);
+  }
+}
+
+@scope ([data-ui-theme="paper"]) to ([data-ui-theme]) {
+  [data-ui-density] {
+    --ui-filter-control-height: var(--ui-control-height-md);
+    --ui-button-height-xs: var(--ui-control-height-xs);
+    --ui-button-height-sm: var(--ui-control-height-sm);
+    --ui-button-height-md: var(--ui-control-height-md);
+    --ui-button-height-lg: var(--ui-control-height-lg);
+    --ui-button-padding-x-sm: var(--ui-control-padding-x-sm);
+    --ui-button-padding-x-md: var(--ui-control-padding-x-md);
+    --ui-input-height: var(--ui-control-height-md);
+    --ui-input-padding-x: var(--ui-control-padding-x-sm);
+    --ui-card-padding: var(--ui-surface-padding-md);
+    --ui-card-gap: var(--ui-surface-gap);
+    --ui-overlay-padding: var(--ui-surface-padding-md);
+    --ui-overlay-gap: var(--ui-surface-gap);
+    --ui-toolbar-gap: var(--ui-control-gap);
+  }
+}
+
+@scope ([data-ui-theme="scholia"]) to ([data-ui-theme]) {
+  [data-ui-density] {
+    --ui-filter-control-height: 2rem;
+    --ui-button-height-xs: var(--ui-control-height-xs);
+    --ui-button-height-sm: var(--ui-control-height-sm);
+    --ui-button-height-md: var(--ui-control-height-md);
+    --ui-button-height-lg: var(--ui-control-height-lg);
+    --ui-button-padding-x-sm: var(--ui-control-padding-x-sm);
+    --ui-button-padding-x-md: var(--ui-control-padding-x-md);
+    --ui-input-height: var(--ui-control-height-md);
+    --ui-input-padding-x: var(--ui-control-padding-x-sm);
+    --ui-card-padding: var(--ui-surface-padding-md);
+    --ui-card-gap: var(--ui-surface-gap);
+    --ui-overlay-padding: var(--ui-surface-padding-md);
+    --ui-overlay-gap: var(--ui-surface-gap);
+    --ui-toolbar-gap: var(--ui-control-gap);
+  }
+}
+
+@scope ([data-ui-theme="pop"]) to ([data-ui-theme]) {
+  [data-ui-density] {
+    --ui-filter-control-height: var(--ui-control-height-md);
+    --ui-button-height-xs: var(--ui-control-height-xs);
+    --ui-button-height-sm: var(--ui-control-height-sm);
+    --ui-button-height-md: var(--ui-control-height-md);
+    --ui-button-height-lg: var(--ui-control-height-lg);
+    --ui-button-padding-x-sm: var(--ui-control-padding-x-sm);
+    --ui-button-padding-x-md: var(--ui-control-padding-x-md);
+    --ui-input-height: var(--ui-control-height-md);
+    --ui-input-padding-x: var(--ui-control-padding-x-sm);
+    --ui-card-padding: var(--ui-surface-padding-md);
+    --ui-card-gap: var(--ui-surface-gap);
+    --ui-overlay-padding: var(--ui-surface-padding-md);
+    --ui-overlay-gap: var(--ui-surface-gap);
+    --ui-toolbar-gap: var(--ui-control-gap);
+  }
+}
+
+@scope ([data-ui-theme="pulse"]) to ([data-ui-theme]) {
+  [data-ui-density] {
+    --ui-filter-control-height: var(--ui-control-height-md);
+    --ui-button-height-xs: var(--ui-control-height-xs);
+    --ui-button-height-sm: var(--ui-control-height-sm);
+    --ui-button-height-md: var(--ui-control-height-md);
+    --ui-button-height-lg: var(--ui-control-height-lg);
+    --ui-button-padding-x-sm: var(--ui-control-padding-x-sm);
+    --ui-button-padding-x-md: var(--ui-control-padding-x-md);
+    --ui-input-height: var(--ui-control-height-md);
+    --ui-input-padding-x: var(--ui-control-padding-x-sm);
+    --ui-card-padding: var(--ui-surface-padding-md);
+    --ui-card-gap: var(--ui-surface-gap);
+    --ui-overlay-padding: var(--ui-surface-padding-md);
+    --ui-overlay-gap: var(--ui-surface-gap);
+    --ui-toolbar-gap: var(--ui-control-gap);
+  }
+}
