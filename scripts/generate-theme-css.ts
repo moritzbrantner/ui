@@ -192,7 +192,7 @@ function generateDefaultStyles(): string {
     generatedHeader,
     '@import "./base.css";',
     "",
-    generateTokenBlock(":root", uiThemeTokenValues.bobba.light),
+    generateRootTokenBlocks("bobba"),
     "",
     generateDarkTokenBlock(".dark", uiThemeTokenValues.bobba.dark),
     "",
@@ -205,7 +205,7 @@ function generateThemeStyles(themeName: (typeof builtInThemeNames)[number]): str
     generatedHeader,
     '@import "../base.css";',
     "",
-    generateTokenBlock(":root", uiThemeTokenValues[themeName].light),
+    generateRootTokenBlocks(themeName),
     "",
     generateDarkTokenBlock(".dark", uiThemeTokenValues[themeName].dark),
   ];
@@ -238,6 +238,92 @@ function generateDensityBlocks(): string {
       ].join("\n");
     })
     .join("\n\n");
+}
+
+/**
+ * The tokens that follow the density: some theme computes them from a density token, directly or
+ * through another such token, for example `--ui-input-height: var(--ui-control-height-md)`. The
+ * result holds this theme's values for all of them, also where its own value is a constant. Every
+ * theme then declares the same set, and the formula of one theme cannot fill a gap in another
+ * where two theme stylesheets meet in one document, as they do in Storybook.
+ */
+function collectDensityDerivedTokens(themeName: (typeof scopedThemeNames)[number]): UiThemeTokens {
+  const { light, dark } = uiThemeTokenValues[themeName];
+  const densityTokenNames = new Set(
+    uiDensityNames.flatMap((density) => Object.keys(uiDensityTokenValues[density])),
+  );
+  const derived = new Set<string>();
+  let previousSize = -1;
+
+  while (derived.size !== previousSize) {
+    previousSize = derived.size;
+
+    for (const { name } of uiTokenMetadata) {
+      const references = scopedThemeNames.flatMap((otherThemeName) => [
+        ...(uiThemeTokenValues[otherThemeName].light[name] ?? "").matchAll(/var\(\s*(--[\w-]+)/g),
+      ]);
+
+      if (
+        !densityTokenNames.has(name) &&
+        references.some(
+          ([, reference]) => densityTokenNames.has(reference) || derived.has(reference),
+        )
+      ) {
+        derived.add(name);
+      }
+    }
+  }
+
+  return Object.fromEntries(
+    uiTokenMetadata
+      .filter(({ name }) => derived.has(name))
+      .map(({ name }) => {
+        if (dark[name] !== light[name]) {
+          throw new Error(
+            `${themeName}: ${name} follows the density but differs in dark mode, which the density rule does not cover`,
+          );
+        }
+
+        return [name, light[name]];
+      }),
+  );
+}
+
+/**
+ * A custom property is computed where it is declared. If `:root` alone declared the tokens that a
+ * theme derives from the density tokens, an element with `data-ui-density` below the root would
+ * inherit the root's results. The second rule therefore declares them for that element as well.
+ * `:where()` keeps that part below every other rule, so a theme scope or an app rule on the same
+ * element still wins.
+ */
+function generateRootTokenBlocks(themeName: (typeof builtInThemeNames)[number]): string {
+  const derived = collectDensityDerivedTokens(themeName);
+  const otherNames = new Set(
+    uiTokenMetadata.map(({ name }) => name).filter((name) => !(name in derived)),
+  );
+
+  return [
+    generateTokenBlock(":root", uiThemeTokenValues[themeName].light, otherNames),
+    "",
+    generateTokenBlock(":root,\n:where([data-ui-density])", derived, new Set(Object.keys(derived))),
+  ].join("\n");
+}
+
+/**
+ * The same for an element with `data-ui-density` inside a theme scope of `theme-scopes.css`. The
+ * rule ends at the next theme scope, so every such element gets the formulas of its nearest theme,
+ * which a descendant selector cannot say. A scope element that carries the attribute itself needs
+ * no rule: its own block declares these tokens. That block keeps its copy of them, so a browser
+ * without `@scope` loses only the density of elements below the scope.
+ */
+function generateScopedDensityDerivedBlock(themeName: (typeof scopedThemeNames)[number]): string {
+  const derived = collectDensityDerivedTokens(themeName);
+
+  return [
+    `@scope ([data-ui-theme="${themeName}"]) to ([data-ui-theme]) {`,
+    generateTokenBlock("[data-ui-density]", derived, new Set(Object.keys(derived))),
+    "}",
+  ].join("\n");
 }
 
 function generateThemeScopes(): string {
@@ -274,6 +360,7 @@ function generateThemeScopes(): string {
     ...darkBlocks.flatMap((block) => [block, ""]),
     ...scopedMotionExtras.flatMap((block) => [block, ""]),
     generateDensityBlocks(),
+    ...scopedThemeNames.flatMap((themeName) => ["", generateScopedDensityDerivedBlock(themeName)]),
   ].join("\n");
 }
 
