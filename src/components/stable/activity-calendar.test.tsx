@@ -18,6 +18,34 @@ describe("activity calendar", () => {
     expect(beforeMidnight).not.toContain("data-date");
   });
 
+  test.each([
+    // 00:30 on 2 January in Berlin, still 1 January in UTC.
+    { timeZone: "Europe/Berlin", now: "2026-01-01T23:30:00Z", today: "2026-01-02" },
+    // 20:00 on 1 January in New York, already 2 January in UTC.
+    { timeZone: "America/New_York", now: "2026-01-02T01:00:00Z", today: "2026-01-01" },
+  ])(
+    "ends an implicit date range on the reader's local day in $timeZone",
+    ({ timeZone, now, today }) => {
+      vi.stubEnv("TZ", timeZone);
+      vi.useFakeTimers();
+      vi.setSystemTime(new Date(now));
+
+      try {
+        const { container } = render(<ActivityCalendar data={[]} variant="compact" />);
+        // The grid lists days weekday by weekday, so sort them to find the last one.
+        const dates = Array.from(container.querySelectorAll("[data-date]"), (day) =>
+          day.getAttribute("data-date"),
+        ).sort();
+
+        expect(dates).toHaveLength(91);
+        expect(dates.at(-1)).toBe(today);
+      } finally {
+        vi.useRealTimers();
+        vi.unstubAllEnvs();
+      }
+    },
+  );
+
   test("renders a date-indexed intensity calendar with generic labels", () => {
     render(
       <ActivityCalendar
