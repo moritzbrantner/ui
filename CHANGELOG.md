@@ -21,6 +21,7 @@
 - Apps that import a theme and `component-sources.css` get the rounded corners of the Studio and Zleek themes, and the short slide of opening menus, popovers and sheets. `--spacing` and the `--radius-sm` to `--radius-4xl` variables were missing from their CSS. Remove local definitions of `--radius-md` and `--radius-xl`.
 - Studio theme: titles of dialogs, sheets, popovers, cards and alerts use the same sans-serif font as page titles. Before, they were serif.
 - A quick tap on an arrow key in a `RadioGroup` selects the next option. Before, the focus could move without selecting.
+- `data-ui-density` on part of a page changes buttons, fields, cards, overlays and toolbars there. Before, they kept the density of the root element or theme scope, and only table rows and the gaps and paddings that read the rhythm tokens directly changed. A value an app sets on the root for a token such as `--ui-input-height` no longer reaches into an element with `data-ui-density`; set it on that element as well. Inside the scopes of `theme-scopes.css` this needs a browser with `@scope`.
 - `ActivityCalendar` without `startDate` and `endDate` ends on today in the reader's time zone. Before, it ended on the UTC day: east of UTC the current day was missing after midnight, and west of UTC an empty tomorrow appeared in the evening.
 
 ### Minor Changes

@@ -167,7 +167,10 @@ function readTokens(filePath: string): { root: Set<string>; dark: Set<string> } 
   const source = readFileSync(filePath, "utf8");
 
   return {
-    root: extractCustomProperties(extractBlock(source, ":root")),
+    // The second rule holds the tokens that an element with `data-ui-density` computes again.
+    root: extractCustomProperties(
+      extractBlock(source, ":root") + extractBlock(source, ":root,\n:where([data-ui-density])"),
+    ),
     dark: extractCustomProperties(extractBlock(source, ".dark")),
   };
 }

@@ -41,6 +41,11 @@ Three density profiles override the semantic control, table, and surface rhythm 
 
 Opt in with `data-ui-density="compact" | "default" | "comfortable"` on any element. Put the attribute on or inside a `data-ui-theme` scope, since a nested theme scope restates its own rhythm. Without the attribute, each theme keeps its own default rhythm: Atlas and Scholia are compact; Paper, Studio, Pop, and Pulse are comfortable; Bobba and Zleek are default. Paper deliberately uses taller controls and more padding by default; dense consumers can explicitly choose `compact`. Scholia keeps its archival, compact rhythm; reading surfaces can opt into `comfortable`. Studio can mix compact controls with spacious canvases by putting `data-ui-density="compact"` on its tool panels.
 
+A theme derives component tokens from this rhythm, for example `--ui-input-height` and `--ui-button-height-md` from `--ui-control-height-md`, and `--ui-card-padding` from `--ui-surface-padding-md`. The element with the attribute computes them again from the theme's own formulas, so buttons, fields, cards, overlays and toolbars follow the density of the nearest element that sets one. Two limits:
+
+- A value an app sets for such a derived token on the root or on a theme scope does not reach into an element with `data-ui-density`. Set it on that element as well.
+- In `theme-scopes.css` the rule uses `@scope`, so that the nearest theme scope decides. A browser without `@scope` applies the density inside a theme scope to the rhythm tokens only, unless the attribute sits on the scope element itself.
+
 ## Typography ladder
 
 A small reusable ladder replaces component-specific font sizes. Each role defines `--ui-text-<role>-size`, `-leading`, `-weight`, and `-tracking`, and is available as the Tailwind utility `text-ui-<role>`:
