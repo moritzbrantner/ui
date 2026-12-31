@@ -133,6 +133,19 @@ export function parseDateKey(date: string) {
   return parsed;
 }
 
+/**
+ * The date key of the calendar day `date` falls on for the reader, in the time zone of their
+ * device. Use it to turn "now" into a key: `toISOString` would give the UTC day instead, which is
+ * the day before or after for part of every day outside UTC.
+ */
+export function toLocalDateKey(date: Date) {
+  const year = String(date.getFullYear()).padStart(4, "0");
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
 function resolveActivityCalendarRange(
   requestedStart: string | undefined,
   requestedEnd: string | undefined,
@@ -201,6 +214,7 @@ function addDays(date: Date, amount: number) {
   return new Date(date.getTime() + amount * DAY_MS);
 }
 
+/** Date keys are held as UTC midnight inside the model, so this reads the UTC day back. */
 function toDateKey(date: Date) {
   return date.toISOString().slice(0, 10);
 }

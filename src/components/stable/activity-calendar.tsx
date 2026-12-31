@@ -9,6 +9,7 @@ import {
   buildActivityCalendarModel,
   isDateKeyWithinRange,
   parseDateKey,
+  toLocalDateKey,
   type ActivityCalendarVariant,
 } from "./activity-calendar/model";
 
@@ -25,7 +26,9 @@ type ActivityCalendarLegendLabels = {
 
 type ActivityCalendarProps = Omit<React.ComponentProps<"div">, "children"> & {
   data: readonly ActivityCalendarDay[];
+  /** First day shown, as `YYYY-MM-DD`. */
   startDate?: string;
+  /** Last day shown, as `YYYY-MM-DD`. Without either date the range ends on the reader's today. */
   endDate?: string;
   levels?: number;
   weekStartsOn?: 0 | 1;
@@ -411,7 +414,7 @@ function defaultFormatValue(value: number) {
 }
 
 function getTodayDateKey() {
-  return new Date().toISOString().slice(0, 10);
+  return toLocalDateKey(new Date());
 }
 
 export { ActivityCalendar };
